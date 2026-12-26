@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>טור דה ביפורטיין | 10–16 ביולי 2027 | קבוצת 8 מבוגרים</title>
+  <meta name="description" content="מדריך שיתופי לתכנון טרק טור דה ביפורטיין (Tour du Beaufortain) ב-10–16 ביולי 2027 ל-8 מבוגרים: מפה טופוגרפית, פרופיל גבהים, מסלול יומי, בקתות ומחירים, מחולל מיילים בצרפתית, תקציב ורשימת ציוד.">
+  <meta property="og:title" content="טור דה ביפורטיין | 10–16 ביולי 2027">
+  <meta property="og:description" content="כל מה שצריך לטיול של 8 מבוגרים בביפורטיין: מפה, גבהים, בקתות (כולל עקיפת Croix du Bonhomme הסגורה), תקציב וציוד.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <style>
+    :root {
+      --bg-paper: #F6F7F5;
+      --bg-panel: #FFFFFF;
+      --bg-soft: #EDF1EF;
+      --bg-deep: #162421;
+      --bg-deep-2: #1E322E;
+      --ink: #1B2624;
+      --ink-muted: #51615C;
+      --ink-light: #E8EFEC;
+      --lac: #1B7A8C;
+      --lac-soft: #E2F1F4;
+      --lac-dark: #135A67;
+      --pine: #2F5D50;
+      --pine-soft: #E5EFEA;
+      --grp-red: #B93228;
+      --grp-red-soft: #FBE9E7;
+      --grp-yellow: #E5B526;
+      --grp-yellow-soft: #FDF5DB;
+      --line: #D4DDD9;
+      --line-strong: #B6C3BD;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-sans: 'Heebo', system-ui, -apple-system, sans-serif;
+      --font-display: 'Frank Ruhl Libre', Georgia, serif;
+      --shadow-sm: 0 1px 3px rgba(22, 36, 33, 0.06);
+      --shadow-md: 0 8px 24px rgba(22, 36, 33, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.62;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--lac-dark);
+      text-decoration: underline;
+      text-decoration-color: rgba(27, 122, 140, 0.35);
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--lac);
+      text-decoration-color: var(--lac);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--lac);
+      outline-offset: 2px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, var(--bg-deep) 0%, #1F3530 58%, #163940 100%);
+      color: var(--ink-light);
+      overflow: hidden;
+      padding: 56px 0 44px;
+    }
+
+    .hero-topo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .grp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #D2DFDB;
+      margin-bottom: 14px;
+    }
+
+    .grp-blaze {
+      display: inline-flex;
+      flex-direction: column;
+      width: 26px;
+      height: 14px;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    .grp-blaze .y { flex: 1; background: var(--grp-yellow); }
+    .grp-blaze .r { flex: 1; background: var(--grp-red); }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.4vw, 4.1rem);
+      font-weight: 900;
+      line-height: 1.06;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: #CFE0DC;
+      max-width: 60ch;
+      margin: 0 0 26px;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      max-width: 680px;
+    }
+
+    .hero-stat {
+      background: rgba(22, 36, 33, 0.55);
+      padding: 13px 16px;
+    }
+    .hero-stat .val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stat .lbl {
+      font-size: 0.78rem;
+      color: #B6CBC5;
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 196px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--grp-yellow);
+      color: #162421;
+    }
+    .btn-primary:hover {
+      background: #F0C644;
+      color: #162421;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.09);
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.22);
+    }
+    .btn-ghost-dark:hover {
+      background: rgba(255,255,255,0.16);
+      color: #FFFFFF;
+    }
+
+    .btn-lac {
+      background: var(--lac);
+      color: #FFFFFF;
+    }
+    .btn-lac:hover {
+      background: var(--lac-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--lac);
+    }
+
+    /* ================= CRITICAL ALERT STRIP ================= */
+    .alert-strip {
+      background: var(--grp-red-soft);
+      border-bottom: 1px solid rgba(185, 50, 40, 0.25);
+      color: #5C1A14;
+      padding: 14px 0;
+    }
+
+    .alert-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .alert-item strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--grp-red);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .alert-item p {
+      margin: 0;
+      color: #4D211D;
+      line-height: 1.48;
+      font-size: 0.88rem;
+    }
+
+    /* ================= STICKY NAV ================= */
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(246, 247, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .subnav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 54px;
+    }
+
+    .subnav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .subnav-links::-webkit-scrollbar { display: none; }
+
+    .subnav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .subnav-links a:hover, .subnav-links a.active {
+      background: var(--bg-deep);
+      color: #FFFFFF;
+    }
+
+    .subnav-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .share-pill {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      background: var(--lac-soft);
+      color: var(--lac-dark);
+      border: 1px solid rgba(27, 122, 140, 0.25);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .share-pill:hover {
+      background: var(--lac);
+      color: #FFFFFF;
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 46px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      margin: 0;
+      color: var(--bg-deep);
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 60ch;
+    }
+
+    /* ================= MAP + ELEVATION WORKSPACE ================= */
+    .map-workspace {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .pill:hover {
+      border-color: var(--lac);
+    }
+    .pill.active {
+      background: var(--bg-deep);
+      border-color: var(--bg-deep);
+      color: #FFFFFF;
+    }
+
+    .variant-toggle {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .variant-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .variant-toggle button.active {
+      background: var(--lac);
+      color: #FFFFFF;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      min-height: 460px;
+    }
+
+    #map {
+      width: 100%;
+      height: 460px;
+      background: #DDE5E2;
+      z-index: 1;
+    }
+
+    .leaflet-popup-content {
+      font-family: var(--font-sans);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.45;
+      margin: 10px 12px;
+    }
+    .leaflet-popup-content h4 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: var(--bg-deep);
+    }
+    .leaflet-popup-content .meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .map-sidebar {
+      border-right: 1px solid var(--line);
+      background: #FAFBFB;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .active-stage-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0 0 6px;
+      color: var(--bg-deep);
+      line-height: 1.25;
+    }
+    .stage-date-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--lac-soft);
+      color: var(--lac-dark);
+      margin-bottom: 8px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .mini-stat {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+    .mini-stat .v {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--bg-deep);
+    }
+    .mini-stat .k {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .stage-note-text {
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .stage-warn {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--grp-yellow-soft);
+      border: 1px solid rgba(229, 181, 38, 0.45);
+      color: #5C4305;
+      line-height: 1.4;
+    }
+    .stage-warn.danger {
+      background: var(--grp-red-soft);
+      border-color: rgba(185, 50, 40, 0.3);
+      color: #6B1F18;
+    }
+
+    .map-legend {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .leg-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .leg-x {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: var(--grp-red);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .leg-line {
+      width: 16px;
+      height: 0;
+      border-top: 2px dashed var(--grp-red);
+      flex-shrink: 0;
+    }
+
+    /* Elevation Chart */
+    .elev-wrap {
+      border-top: 1px solid var(--line);
+      padding: 16px 20px 14px;
+      background: #FFFFFF;
+    }
+
+    .elev-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .elev-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bg-deep);
+    }
+    .elev-readout {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      min-height: 22px;
+    }
+    .elev-readout strong {
+      color: var(--bg-deep);
+    }
+
+    .elev-svg-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+    }
+    .elev-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    .map-disclaimer {
+      padding: 10px 20px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Custom Leaflet Markers */
+    .hut-pin {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hut-pin.start { background: var(--pine); width: 26px; height: 26px; }
+    .hut-pin.closed { background: var(--grp-red); border-radius: 4px; width: 24px; height: 24px; }
+    .hut-pin.alt { background: var(--lac); }
+    .poi-pin {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--grp-yellow);
+      border: 2px solid #162421;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    /* ================= DAILY ITINERARY ================= */
+    .stages-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .stage-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .stage-card.highlighted {
+      border-color: var(--lac);
+      box-shadow: 0 0 0 2px rgba(27, 122, 140, 0.14);
+    }
+
+    .stage-summary {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 74px 1fr auto 24px;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 18px;
+      border: none;
+      background: transparent;
+      text-align: right;
+      cursor: pointer;
+      color: inherit;
+    }
+    .stage-summary:hover {
+      background: #F9FBFA;
+    }
+
+    .stage-day-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      padding: 7px 6px;
+      color: #FFFFFF;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .stage-day-badge .d { font-size: 0.76rem; opacity: 0.9; font-weight: 500; }
+    .stage-day-badge .dt { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+
+    .stage-main-info h3 {
+      margin: 0 0 3px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--bg-deep);
+    }
+    .stage-main-info .route-sub {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+
+    .stage-metrics {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .stage-metrics .up { color: var(--pine); }
+    .stage-metrics .dn { color: var(--grp-red); }
+
+    .stage-chevron {
+      color: var(--ink-muted);
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+    .stage-card.open .stage-chevron {
+      transform: rotate(180deg);
+    }
+
+    .stage-details {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--line);
+      background: #FAFCFB;
+    }
+    .stage-card.open .stage-details {
+      display: block;
+    }
+
+    .stage-detail-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      padding-top: 14px;
+    }
+
+    .stage-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fact-chip {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .fact-chip.warn {
+      background: var(--grp-red-soft);
+      border-color: rgba(185, 50, 40, 0.25);
+      color: #6B1F18;
+    }
+    .fact-chip.gold {
+      background: var(--grp-yellow-soft);
+      border-color: rgba(229, 181, 38, 0.45);
+      color: #5C4305;
+    }
+
+    /* ================= REFUGES TABLE ================= */
+    .table-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      text-align: right;
+      background: var(--bg-soft);
+      color: var(--bg-deep);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.closed-row {
+      background: #FCF3F2;
+      color: #6B322C;
+    }
+
+    .status-select {
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .status-select[data-state="sent"] {
+      background: var(--grp-yellow-soft);
+      border-color: var(--grp-yellow);
+      color: #5C4305;
+    }
+    .status-select[data-state="confirmed"] {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .cap-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .cap-bar {
+      width: 58px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .cap-bar span {
+      display: block;
+      height: 100%;
+      background: var(--lac);
+    }
+    .cap-bar.tight span { background: var(--grp-red); }
+
+    .booking-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .bt-step {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--lac);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .bt-step.urgent { border-top-color: var(--grp-red); }
+    .bt-step.done-color { border-top-color: var(--pine); }
+    .bt-step .when {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--lac-dark);
+      margin-bottom: 4px;
+    }
+    .bt-step.urgent .when { color: var(--grp-red); }
+    .bt-step.done-color .when { color: var(--pine); }
+    .bt-step h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      color: var(--bg-deep);
+    }
+    .bt-step p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* ================= TWO-COL TOOLS (EMAIL + BUDGET) ================= */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      margin: 0 0 6px;
+      color: var(--bg-deep);
+    }
+    .panel .panel-desc {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .field input, .field select, .field textarea {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .email-preview {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: #F9FBFA;
+      color: var(--ink);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+      font-family: var(--font-sans);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Budget */
+    .budget-row {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .budget-row label {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .budget-row small {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+    }
+    .budget-row input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .budget-totals {
+      margin-top: 16px;
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .budget-totals .lbl {
+      font-size: 0.78rem;
+      color: #B6CBC5;
+    }
+    .budget-totals .big {
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .budget-totals .sub {
+      font-size: 0.84rem;
+      color: var(--grp-yellow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= LOGISTICS CARDS ================= */
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card ul {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .info-card li + li {
+      margin-top: 6px;
+    }
+
+    /* ================= CHECKLIST ================= */
+    .check-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pine);
+      transition: width 0.2s ease;
+    }
+    .progress-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--pine);
+      white-space: nowrap;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .check-cat {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .check-cat h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--bg-deep);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 5px 0;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* ================= GROUP DECISIONS ================= */
+    .decisions-box {
+      background: var(--bg-deep);
+      color: var(--ink-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .decisions-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+    .decisions-box ol {
+      margin: 12px 0 0;
+      padding-right: 20px;
+      color: #D2DFDB;
+      font-size: 0.95rem;
+    }
+    .decisions-box li + li { margin-top: 6px; }
+    .decisions-cta {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .decisions-cta p {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: #CFE0DC;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      padding: 28px 0 40px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 2000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+      .alert-strip-inner { grid-template-columns: 1fr; gap: 12px; }
+      .map-grid { grid-template-columns: 1fr; }
+      .map-sidebar { border-right: none; border-top: 1px solid var(--line); }
+      .tools-grid { grid-template-columns: 1fr; }
+      .booking-timeline { grid-template-columns: repeat(2, 1fr); }
+      .logistics-grid { grid-template-columns: 1fr; }
+      .checklist-grid { grid-template-columns: repeat(2, 1fr); }
+      .decisions-box { grid-template-columns: 1fr; }
+      .stage-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 40px 0 32px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      #map { height: 360px; }
+      .stage-summary { grid-template-columns: 64px 1fr 20px; gap: 10px; }
+      .stage-metrics { grid-column: 1 / -1; justify-content: flex-start; padding-top: 4px; }
+      .stage-chevron { grid-row: 1; grid-column: 3; }
+      .booking-timeline { grid-template-columns: 1fr; }
+      .checklist-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .subnav-meta .hide-sm { display: none; }
+    }
+
+    /* Print */
+    @media print {
+      .subnav, .hero-actions, .map-toolbar, .btn-row, .toast, .share-pill { display: none !important; }
+      body { background: #FFFFFF; }
+      .hero { background: #162421 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .stage-details { display: block !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <svg class="hero-topo" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#B7D0C9" stroke-width="1.1">
+        <path d="M-80,350 C140,260 280,330 460,210 C620,100 840,210 1280,60" />
+        <path d="M-80,310 C120,220 260,295 450,175 C610,75 830,180 1280,30" />
+        <path d="M-80,270 C110,180 245,255 435,140 C600,45 815,150 1280,0" />
+        <path d="M-80,390 C160,300 310,365 490,250 C650,145 865,245 1280,100" />
+        <path d="M120,440 C260,340 420,390 610,275 C780,170 960,260 1280,150" />
+        <path d="M290,440 C420,350 560,380 740,280 C900,190 1050,255 1280,195" />
+        <path d="M460,440 C580,360 720,385 880,300 C1020,225 1130,270 1280,235" />
+        <ellipse cx="940" cy="180" rx="180" ry="62" transform="rotate(-14 940 180)" />
+        <ellipse cx="940" cy="180" rx="125" ry="42" transform="rotate(-14 940 180)" />
+        <ellipse cx="940" cy="180" rx="68" ry="22" transform="rotate(-14 940 180)" />
+        <ellipse cx="260" cy="120" rx="140" ry="48" transform="rotate(10 260 120)" />
+        <ellipse cx="260" cy="120" rx="86" ry="28" transform="rotate(10 260 120)" />
+      </g>
+    </svg>
+
+    <div class="container hero-inner">
+      <div>
+        <div class="grp-badge">
+          <span class="grp-blaze" aria-hidden="true"><span class="y"></span><span class="r"></span></span>
+          <span>GRP Tour du Beaufortain · האלפים הצרפתיים (Savoie)</span>
+        </div>
+        <h1>טור דה ביפורטיין</h1>
+        <p class="hero-sub">מדריך תכנון משותף ל-8 מבוגרים שיוצאים ב-10 ביולי 2027. מסלול מעגלי של 7 ימים בין אגמי טורקיז, מרעי גבינת בופור ופסגות גרניט — כולל ההתאמות ההכרחיות לקיץ 2027.</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="val">10–16/7</div>
+            <div class="lbl">7 ימי הליכה (2027)</div>
+          </div>
+          <div class="hero-stat">
+            <div class="val">8</div>
+            <div class="lbl">מבוגרים בקבוצה</div>
+          </div>
+          <div class="hero-stat">
+            <div class="val">~100 ק״מ</div>
+            <div class="lbl">+6,080 מ׳ טיפוס מצטבר</div>
+          </div>
+          <div class="hero-stat">
+            <div class="val">2,671 מ׳</div>
+            <div class="lbl">שיא: Col du Grand Fond</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#map-section" class="btn btn-primary">למפה ולפרופיל הגבהים</a>
+        <a href="#refuges-section" class="btn btn-ghost-dark">מצב בקתות והזמנות</a>
+        <button type="button" class="btn btn-ghost-dark" id="heroCopyBtn">העתק קישור לשיתוף</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CRITICAL 2027 ALERTS -->
+  <div class="alert-strip">
+    <div class="container alert-strip-inner">
+      <div class="alert-item">
+        <strong>⚠ Croix du Bonhomme סגורה עד 2029</strong>
+        <p>הבקתה המרכזית (2,443 מ׳) נסגרה לשיפוץ מקיף באוגוסט 2026. אין בה לינה, אוכל, מים או מחסה חירום — המסלול שלנו עוקף דרך <strong>Les Chapieux</strong> (או Plan de la Lai).</p>
+      </div>
+      <div class="alert-item">
+        <strong>⚠ בקתות קטנות + יום הבסטיליה (14/7)</strong>
+        <p>בקתות כמו Plan de la Lai (19 מיטות), Arolles (20) ו-Coire (22) קטנות משמעותית מ-TMB. 8 מבוגרים = עד 42% מבקתה שלמה — חייבים להזמין מיד עם פתיחת ההרשמה (פברואר–אפריל).</p>
+      </div>
+      <div class="alert-item">
+        <strong>❄ שלג פוטנציאלי בתחילת יולי</strong>
+        <p>במעבר Col du Grand Fond (2,671 מ׳) וב-Crête des Gittes עשויים להישאר כתמי שלג קפואים בבוקר. לברר מול שומרי הבקתות שבוע לפני היציאה ולשקול מיקרוספייקס.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAV -->
+  <nav class="subnav" aria-label="ניווט בעמוד">
+    <div class="container subnav-inner">
+      <div class="subnav-links">
+        <a href="#map-section" class="active">מפה וגבהים</a>
+        <a href="#stages-section">תוכנית יומית</a>
+        <a href="#refuges-section">בקתות והזמנות</a>
+        <a href="#tools-section">מיילים ותקציב</a>
+        <a href="#logistics-section">הגעה ולוגיסטיקה</a>
+        <a href="#checklist-section">רשימת ציוד</a>
+        <a href="#decisions-section">לסגירה בקבוצה</a>
+      </div>
+      <div class="subnav-meta">
+        <button type="button" class="share-pill" id="navPrintBtn">הדפסה / PDF</button>
+        <button type="button" class="share-pill hide-sm" id="navCopyBtn">העתק קישור</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ================= MAP + ELEVATION PROFILE ================= -->
+    <section id="map-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>מפת המסלול ופרופיל גבהים</h2>
+          <p>לחצו על יום כדי להתמקד בו במפה ובטבלת השלבים. ריחוף על פרופיל הגבהים מציג את המיקום המדויק על המפה הטופוגרפית.</p>
+        </div>
+
+        <div class="map-workspace">
+          <div class="map-toolbar">
+            <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
+            <div class="variant-toggle" role="group" aria-label="בחירת חלופת יום 3">
+              <button type="button" class="active" data-variant="chapieux">חלופת Les Chapieux (מומלץ ל-8)</button>
+              <button type="button" data-variant="plandelalai">חלופת Plan de la Lai</button>
+            </div>
+          </div>
+
+          <div class="map-grid">
+            <div id="map" aria-label="מפה טופוגרפית של טור דה ביפורטיין"></div>
+
+            <aside class="map-sidebar">
+              <div class="active-stage-box" id="activeStageBox"></div>
+
+              <div class="map-legend">
+                <div class="legend-row"><span class="leg-dot" style="background: var(--pine);"></span><span>נקודת יציאה/סיום (Queige)</span></div>
+                <div class="legend-row"><span class="leg-dot" style="background: var(--bg-deep);"></span><span>בקתת לינה ממוספרת</span></div>
+                <div class="legend-row"><span class="leg-x">✕</span><span>Refuge de la Croix du Bonhomme — סגורה</span></div>
+                <div class="legend-row"><span class="leg-dot" style="background: var(--grp-yellow); border: 1.5px solid #162421;"></span><span>מעבר הרים / נקודת עניין</span></div>
+                <div class="legend-row"><span class="leg-line"></span><span>עקיפה חלופית (הרחק מהבקתה הסגורה)</span></div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="elev-wrap">
+            <div class="elev-header">
+              <h3>פרופיל גבהים לכל אורך המסלול (מטר מעל פני הים)</h3>
+              <div class="elev-readout" id="elevReadout">העבירו את העכבר מעל הגרף כדי לראות ק״מ, גובה ומיקום על המפה</div>
+            </div>
+            <div class="elev-svg-box" id="elevBox"></div>
+          </div>
+
+          <div class="map-disclaimer">
+            <span><strong>דיוק המפה:</strong> הנקודות מבוססות על קואורדינטות GPS מאומתות של הבקתות, הפסגות והמעברים. לניווט שטח מדויק יש להוריד קובץ GPX רשמי ולשאת מפת IGN Top 25 <code>3532OT</code>.</span>
+            <a href="https://www.tour-du-beaufortain.com/" target="_blank" rel="noopener">הורדת GPX ב-tour-du-beaufortain.com ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DAILY ITINERARY ================= -->
+    <section id="stages-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>תוכנית יומית (10–16 ביולי 2027)</h2>
+          <p>לחצו על כל יום לפרטי השטח, קיבולת הבקתה, אפשרויות תשלום ודגשים מיוחדים. נתוני המרחקים והטיפוסים הקלאסיים מבוססים על 7 הימים מ-Queige.</p>
+        </div>
+
+        <div class="stages-list" id="stagesList"></div>
+      </div>
+    </section>
+
+    <!-- ================= REFUGES BOOKING MATRIX ================= -->
+    <section id="refuges-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>בקתות, קיבולת וסטטוס הזמנה</h2>
+          <p>הסטטוס שאתם בוחרים נשמר בדפדפן שלכם (למעקב אישי בזמן סבב המיילים). מחירי חצי הפנסיון (demi-pension) הם הערכות לפי תעריפי העונות האחרונות — לאימות לפני 2027.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>לילה</th>
+                  <th>בקתה וגובה</th>
+                  <th>קיבולת (למול 8)</th>
+                  <th>חצי פנסיון משוער</th>
+                  <th>אשראי / חשמל</th>
+                  <th>הזמנה וקשר</th>
+                  <th>סטטוס מעקב</th>
+                </tr>
+              </thead>
+              <tbody id="refugesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="booking-timeline">
+          <div class="bt-step urgent">
+            <div class="when">עכשיו – ינואר 2027</div>
+            <h4>סוגרים מסלול ושולחים גישושים</h4>
+            <p>שואלים כל בקתה פרטית מתי נפתחת ההרשמה ל-2027 לקבוצה של 8 (ובודקים Auberge de la Nova כבר פתוחה/נפתחת מוקדם).</p>
+          </div>
+          <div class="bt-step">
+            <div class="when">פברואר – מרץ 2027</div>
+            <h4>גל ההזמנות הראשון</h4>
+            <p>סוגרים את הבקתות הפרטיות הקטנות (Roselette, Coire, Arolles / Alpage, Lachat) — צוואר הבקבוק הכי קריטי ל-8.</p>
+          </div>
+          <div class="bt-step">
+            <div class="when">מרץ – אפריל 2027</div>
+            <h4>פתיחת FFCAM (Presset &amp; Lai)</h4>
+            <p>תופסים מיד 8 מיטות ב-Refuge de Presset (30 מיטות בלבד!) דרך אתר FFCAM, לפני שחופשת 14/7 מתמלאת.</p>
+          </div>
+          <div class="bt-step done-color">
+            <div class="when">יוני – תחילת יולי 2027</div>
+            <h4>בדיקת שלג + עדכון תזונה</h4>
+            <p>מתקשרים/שולחים מייל שבוע לפני היציאה לבדוק תנאי שלג ב-Col du Grand Fond ומאשרים כמות צמחוניים/רגישויות.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS: FRENCH EMAIL + BUDGET ================= -->
+    <section id="tools-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>מחולל מיילים בצרפתית ומחשבון תקציב</h2>
+          <p>בצרפת תגובה מהירה ואדיבה בצרפתית עושה פלאים עם שומרי הבקתות — במיוחד כשמבקשים חצי דורמיטור לקבוצה של 8.</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- French Email Generator -->
+          <div class="panel">
+            <h3>מחולל מייל הזמנה בצרפתית</h3>
+            <p class="panel-desc">בחרו בקתה, התאימו פרטים — וקבלו מייל מוכן להעתקה או לפתיחה ישירה בתוכנת המייל.</p>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="emRefuge">בקתה</label>
+                <select id="emRefuge"></select>
+              </div>
+              <div class="field">
+                <label for="emGroupSize">מספר מטיילים</label>
+                <input type="number" id="emGroupSize" value="8" min="1" max="20">
+              </div>
+              <div class="field">
+                <label for="emDate">תאריך לילה</label>
+                <input type="text" id="emDate" class="ltr" value="10/07/2027">
+              </div>
+              <div class="field">
+                <label for="emSender">שם השולח</label>
+                <input type="text" id="emSender" placeholder="למשל: Daniel">
+              </div>
+              <div class="field">
+                <label for="emDiet">תזונה / הערות (אופציונלי)</label>
+                <select id="emDiet">
+                  <option value="none">ללא מגבלות מיוחדות</option>
+                  <option value="veg">יש צמחונים בקבוצה (להשלים כמות)</option>
+                  <option value="gf">ללא גלוטן בקבוצה</option>
+                  <option value="kosher">מבקשים מנות צמחוניות / דג פשוט (שומרי כשרות)</option>
+                </select>
+              </div>
+            </div>
+
+            <textarea id="emPreview" class="email-preview" readonly aria-label="נוסח המייל בצרפתית"></textarea>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-lac" id="emCopyBtn">העתק נוסח מייל</button>
+              <a href="#" class="btn btn-outline" id="emMailtoBtn">פתח באפליקציית מייל</a>
+            </div>
+          </div>
+
+          <!-- Budget Calculator -->
+          <div class="panel">
+            <h3>מחשבון תקציב משוער</h3>
+            <p class="panel-desc">שנו את המספרים לפי מחירי הטיסות וסגנון ההגעה. ברירת המחדל ל-8 מבוגרים ו-6 לילות בבקתות + לילה בעמק.</p>
+
+            <div id="budgetInputs">
+              <div class="budget-row">
+                <label for="bFlight">טיסה הלוך-חזור (לנפש, €)<small>ת״א ↔ ז׳נבה (GVA) או ליון (LYS)</small></label>
+                <input type="number" id="bFlight" value="420" min="0" step="10">
+              </div>
+              <div class="budget-row">
+                <label for="bTransfer">העברות הלוך-חזור (לנפש, €)<small>מיניבוס פרטי מחולק ב-8 ≈ 110–140 €</small></label>
+                <input type="number" id="bTransfer" value="125" min="0" step="5">
+              </div>
+              <div class="budget-row">
+                <label for="bHuts">6 לילות בקתות חצי פנסיון (€)<small>ממוצע ~63 € ללילה (כולל מס תייר)</small></label>
+                <input type="number" id="bHuts" value="380" min="0" step="10">
+              </div>
+              <div class="budget-row">
+                <label for="bValley">לילה בעמק לפני/אחרי (€)<small>Beaufort / Albertville / ז׳נבה</small></label>
+                <input type="number" id="bValley" value="95" min="0" step="5">
+              </div>
+              <div class="budget-row">
+                <label for="bLunch">צהריים / פיקניקים (7 ימים, €)<small>סנדוויצ׳ים, גבינת בופור, חטיפים</small></label>
+                <input type="number" id="bLunch" value="105" min="0" step="5">
+              </div>
+              <div class="budget-row">
+                <label for="bExtras">אקסטרות, שתייה ומזומן בבקתות (€)<small>בירה, מקלחת חמה, קפה, מים</small></label>
+                <input type="number" id="bExtras" value="90" min="0" step="5">
+              </div>
+              <div class="budget-row">
+                <label for="bIns">ביטוח טיולים + חילוץ אלפיני (€)<small>חשוב לוודא כיסוי עד 3,000 מ׳</small></label>
+                <input type="number" id="bIns" value="45" min="0" step="5">
+              </div>
+              <div class="budget-row" style="border-bottom: none;">
+                <label for="bRate">שער אירו (₪ ל-1 €)</label>
+                <input type="number" id="bRate" value="3.95" min="2" max="6" step="0.05">
+              </div>
+            </div>
+
+            <div class="budget-totals">
+              <div>
+                <div class="lbl">לאדם (משוער)</div>
+                <div class="big" id="bPerEur">1,260 €</div>
+                <div class="sub" id="bPerIls">≈ 4,977 ₪</div>
+              </div>
+              <div>
+                <div class="lbl">סה״כ ל-8 מבוגרים</div>
+                <div class="big" id="bTotEur">10,080 €</div>
+                <div class="sub" id="bTotIls">≈ 39,816 ₪</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOGISTICS & SAFETY ================= -->
+    <section id="logistics-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>הגעה, לוגיסטיקה ובטיחות בתחילת יולי</h2>
+          <p>כל הפרטים התפעוליים שצריך לדעת על הגעה לאזור, יום הבסטיליה, שלג ומספרי חירום.</p>
+        </div>
+
+        <div class="logistics-grid">
+          <div class="info-card">
+            <h3>🚐 הגעה ויציאה (Queige)</h3>
+            <ul>
+              <li><strong>הכי נוח ל-8:</strong> מיניבוס/טרנספר פרטי משדה התעופה <strong>ז׳נבה (GVA)</strong> או <strong>ליון (LYS)</strong> ישירות ל-Queige / Beaufort.</li>
+              <li><strong>בתחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> (חינמי/מופחת ביולי–אוגוסט) ל-Queige, Beaufort ו-Arêches.</li>
+              <li><strong>אחסון ציוד עודף:</strong> אם ממשיכים לטייל אחרי הטרק, כדאי להשאיר מזוודות במלון של לילת הפתיחה/סיום ב-Albertville או ז׳נבה.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>❄ תנאי שטח, שלג ומים</h3>
+            <ul>
+              <li><strong>שלג ביולי:</strong> המעברים הגבוהים (במיוחד <strong>Col du Grand Fond, 2,671 מ׳</strong> ו-Crête des Gittes) עשויים לשמור כתמי שלג קפואים בבוקר — חובה מקלות הליכה ולשקול מיקרוספייקס קלים.</li>
+              <li><strong>יום הבסטיליה (14/7):</strong> חג לאומי בצרפת. השבילים והבקתות עמוסים יותר — להגיע מוקדם לבקתה ולוודא הזמנות מודפסות/במייל.</li>
+              <li><strong>מזג אוויר אלפיני:</strong> סופות רעמים נוטות להתפתח אחר הצהריים. כדאי לצאת מוקדם (07:00–07:30) כדי לחצות פסים חשופים לפני הצהריים.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>🧭 ניווט, מזומן וחירום</h3>
+            <ul>
+              <li><strong>מפת נייר חובה:</strong> <span class="ltr">IGN Top 25: 3532OT Massif du Beaufortain</span> + אפליקציית אופליין עם GPX.</li>
+              <li><strong>מזומן באירו:</strong> חובה לכל מטייל (ב-<strong>Refuge de la Coire</strong> וב-<strong>Auberge de la Nova</strong> לא מקבלים אשראי!). מומלץ ~150–250 € במזומן לאקסטרות/פיקניקים או תשלום מלא במקום שדורש זאת.</li>
+              <li><strong>חירום בהרים בצרפת:</strong> חיוג <strong class="ltr">112</strong> (חירום אירופאי, עובד גם בלי קליטה מקומית של המפעיל שלכם) — מגיע ל-PGHM (יחידת החילוץ ההררית).</li>
+              <li><strong>סגירת Croix du Bonhomme:</strong> אין לעצור באתר הבנייה ואין לסמוך על מחסה או מים שם.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE CHECKLIST ================= -->
+    <section id="checklist-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>רשימת ציוד והכנות (נשמר אוטומטית)</h2>
+          <p>תוכלו לסמן לעצמכם פריטים ישירות בעמוד — הבחירות נשמרות מקומית בדפדפן שלכם ולא משפיעות על אחרים.</p>
+        </div>
+
+        <div class="check-top">
+          <div class="progress-bar-wrap">
+            <div class="progress-track"><div class="progress-fill" id="checkProgressFill"></div></div>
+            <div class="progress-label" id="checkProgressLabel">0 / 0 (0%)</div>
+          </div>
+          <button type="button" class="btn btn-outline" id="checkResetBtn">אפס סימונים</button>
+        </div>
+
+        <div class="checklist-grid" id="checklistGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= GROUP DECISIONS ================= -->
+    <section id="decisions-section">
+      <div class="container">
+        <div class="decisions-box">
+          <div>
+            <h2>מה צריך לסגור ביחד בקבוצה?</h2>
+            <p style="margin: 0; color: #CFE0DC;">ברגע שתענו על 4 השאלות האלו, אפשר לעבור משלב התכנון לשליחת מיילים והזמנת טיסות:</p>
+            <ol>
+              <li><strong>קצב ומשך:</strong> 7 ימים (המסלול שכאן), מרווח ל-8 ימים, או מהיר ב-6 ימים?</li>
+              <li><strong>סגנון לינה:</strong> כולם סבבה עם דורמיטורים משותפים, או שחלק רוצים חדרים פרטיים/אוהל איפה שאפשר?</li>
+              <li><strong>שדה תעופה ותאריכי טיסה:</strong> ז׳נבה (GVA) או ליון (LYS)? האם יש לילה לפני/אחרי הטרק?</li>
+              <li><strong>תזונה מיוחדת:</strong> מי צמחוני, טבעוני, ללא גלוטן או שומר כשרות — כדי להודיע לבקתות מראש.</li>
+            </ol>
+          </div>
+          <div class="decisions-cta">
+            <p>רוצים לאסוף תשובות מהר? לחצו כאן והעתיקו שאלון קצר ומוכן להדבקה בקבוצת הווטסאפ של הטיול.</p>
+            <button type="button" class="btn btn-primary" style="width: 100%;" id="copyWaBtn">העתק שאלון לקבוצת הווטסאפ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>טור דה ביפורטיין 2027 · מדריך תכנון שיתופי ל-8 מבוגרים · נבנה לשימוש הקבוצה.</div>
+      <div>מומלץ לאמת זמינות, תאריכי פתיחה ומחירים ישירות מול הבקתות לפני ביצוע הזמנה.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= VERIFIED DATA =================
+      const STAGES = [
+        {
+          id: 1,
+          date: '10/7',
+          title: 'Queige ← Refuge du Lachat',
+          short: 'יום 1',
+          color: '#2F5D50',
+          distance: 15.4,
+          dPlus: 1300,
+          dMinus: 340,
+          hours: '5.5–6.5 ש׳',
+          start: 'Queige (583 מ׳)',
+          end: 'Refuge du Lachat (1,555 מ׳)',
+          endElev: 1555,
+          capacity: '32 מיטות (דורמים של 6 + חדרי 2–4)',
+          highlight: 'פתיחה ירוקה דרך יערות ועמקי ביפורטיין, עם נופים פתוחים לכיוון Aravis והמון בלאן.',
+          note: 'יום עלייה רציף של כ-1,300 מ׳ — כדאי לצאת מוקדם ולשמור קצב נוח כדי להיכנס לעניינים.',
+          warn: null,
+          warnType: 'normal',
+          chips: ['חצי פנסיון זמין', 'גישה נוחה מ-Albertville', 'חימום ונוחות גבוהה']
+        },
+        {
+          id: 2,
+          date: '11/7',
+          title: 'Refuge du Lachat ← Refuge de la Roselette',
+          short: 'יום 2',
+          color: '#1B7A8C',
+          distance: 21.5,
+          dPlus: 1030,
+          dMinus: 700,
+          hours: '6.5–7.5 ש׳',
+          start: 'Refuge du Lachat (1,555 מ׳)',
+          end: 'Refuge de la Roselette (1,871 מ׳)',
+          endElev: 1871,
+          capacity: '18 מיטות בדורם (+ אוהלי גלמפינג / ביבק ~10–12)',
+          highlight: 'היום הארוך ביותר: רמה אלפינית דרך Les Saisies, Mont Clocher ו-Col du Joly עם מבטים אדירים על המון בלאן.',
+          note: 'מאחר שיש רק כ-18 מיטות בדורם הפנימי, מומלץ לברר מוקדם אם כל ה-8 ישנים יחד או משלבים אוהלים מאובזרים.',
+          warn: 'היום הארוך בטיול (21.5 ק״מ) + קיבולת פנימית קטנה ב-Roselette.',
+          warnType: 'normal',
+          chips: ['~65 € חצי פנסיון בדורם', '45 € ביבק', 'אפשר להצטייד ב-Les Saisies']
+        },
+        {
+          id: 3,
+          date: '12/7',
+          title: 'Roselette ← עקיפת Croix du Bonhomme ← Les Chapieux',
+          titleAlt: 'Roselette ← Crête des Gittes ← Plan de la Lai',
+          short: 'יום 3',
+          color: '#C06C28',
+          distance: 13.0,
+          distanceAlt: 15.0,
+          dPlus: 890,
+          dPlusAlt: 1020,
+          dMinus: 1200,
+          dMinusAlt: 1070,
+          hours: '5–6 ש׳',
+          hoursAlt: '5.5–6.5 ש׳',
+          start: 'Refuge de la Roselette (1,871 מ׳)',
+          end: 'Auberge de la Nova, Les Chapieux (1,554 מ׳)',
+          endAlt: 'Refuge du Plan de la Lai (1,818 מ׳)',
+          endElev: 1554,
+          capacity: '55–61 מקומות (Auberge de la Nova)',
+          capacityAlt: '19 מיטות + יורט של 6 (Plan de la Lai — FFCAM)',
+          highlight: 'עלייה ל-Col du Bonhomme (2,329 מ׳) ולמעבר Croix du Bonhomme, ואז ירידה לעמק הקסום של Les Chapieux (במקום לישון בבקתה הסגורה).',
+          highlightAlt: 'חציית המרפסת הדרמטית של Crête des Gittes (2,538 מ׳) וירידה לכיוון אגם רוזלנד ו-Plan de la Lai.',
+          note: 'המרחק/טיפוס של יום 3–4 משוער לפי הוספת הירידה ל-Les Chapieux (כ-2.5–3 ק״מ וירידה של כ-890 מ׳ מהפאס); יש לאמת מול GPX.',
+          warn: 'Refuge de la Croix du Bonhomme סגורה לחלוטין לשיפוץ (עד קיץ 2029) — אין בה מים, אוכל או מחסה!',
+          warnType: 'danger',
+          chips: ['Auberge de la Nova: ~72 € חצי פנסיון', 'ללא אשראי ב-Nova', 'לשאת מים ואוכל מלאים']
+        },
+        {
+          id: 4,
+          date: '13/7',
+          title: 'Les Chapieux ← Col du Grand Fond ← Presset',
+          titleAlt: 'Plan de la Lai ← Col du Grand Fond ← Presset',
+          short: 'יום 4',
+          color: '#7A4E99',
+          distance: 15.5,
+          distanceAlt: 10.5,
+          dPlus: 1380,
+          dPlusAlt: 950,
+          dMinus: 420,
+          dMinusAlt: 260,
+          hours: '6–7 ש׳',
+          hoursAlt: '4.5–5.5 ש׳',
+          start: 'Les Chapieux (1,554 מ׳)',
+          startAlt: 'Refuge du Plan de la Lai (1,818 מ׳)',
+          end: 'Refuge de Presset (2,514 מ׳)',
+          endElev: 2514,
+          capacity: '30 מיטות ב-5 דורמים (FFCAM)',
+          highlight: 'טיפוס לנקודת השיא של הטיול — Col du Grand Fond (2,671 מ׳) — וירידה אל Lac de Presset למרגלות צוק ה-Pierra Menta (2,714 מ׳).',
+          note: 'חלק מהיום עובר ב-Combe de la Neuva, אמפיתיאטרון אלפיני סלעי. המראה של ה-Pierra Menta בשקיעה ממרפסת הבקתה נחשב לשיא הטרק.',
+          warn: 'בדיקת שלג חובה! Col du Grand Fond (2,671 מ׳) הוא הנקודה המאתגרת ביותר בתחילת יולי.',
+          warnType: 'normal',
+          chips: ['FFCAM — להזמין מיד במרץ/אפריל', 'מזומן לתוספות', 'נקודת שיא: 2,671 מ׳']
+        },
+        {
+          id: 5,
+          date: '14/7',
+          title: 'Refuge de Presset ← Refuge de la Coire',
+          short: 'יום 5',
+          color: '#B93228',
+          distance: 8.3,
+          dPlus: 420,
+          dMinus: 870,
+          hours: '3.5–4.5 ש׳',
+          start: 'Refuge de Presset (2,514 מ׳)',
+          end: 'Refuge de la Coire (2,059 מ׳)',
+          endElev: 2059,
+          capacity: '22 מיטות בדורמים',
+          highlight: 'יום קצר ומפנק יחסית דרך Col du Bresson (2,469 מ׳), אגם Lac d’Amour (2,248 מ׳) ו-Col du Coin (2,398 מ׳) אל מרעי הגבינה של La Coire.',
+          note: 'בקתה אינטימית ומקסימה בלב שטחי מרעה של גבינת Beaufort AOP. חשמל סולארי מוגבל — ללא שקעי טעינה!',
+          warn: 'יום הבסטיליה (14/7) בצרפת! עומס גבוה בשבילים. בנוסף: אין קבלת כרטיסי אשראי ב-La Coire.',
+          warnType: 'danger',
+          chips: ['~56 € חצי פנסיון (מזומן בלבד)', 'ללא טעינה — להביא Power Bank', 'Lac d’Amour']
+        },
+        {
+          id: 6,
+          date: '15/7',
+          title: 'Refuge de la Coire ← Refuge des Arolles',
+          short: 'יום 6',
+          color: '#3D7A57',
+          distance: 15.0,
+          dPlus: 770,
+          dMinus: 930,
+          hours: '5–6 ש׳',
+          start: 'Refuge de la Coire (2,059 מ׳)',
+          end: 'Refuge des Arolles (1,900 מ׳)',
+          endElev: 1900,
+          capacity: '20 מיטות (חלופה גדולה יותר: Refuge de l’Alpage — 28 מקומות)',
+          highlight: 'ירידה אל עמק אגם Lac de Saint-Guérin (כולל הגשר התלוי!) וחציית מדרונות אלפיניים ל-Arolles מעל Arêches-Beaufort.',
+          note: 'אם אין 8 מיטות פנויות ב-Refuge des Arolles, שמרו את Refuge de l’Alpage (1,991 מ׳, 28 מקומות) כגיבוי מושלם בדרך.',
+          warn: 'Arolles קטנה מאוד (20 מיטות) — הזמינו מוקדם או סגרו ב-l’Alpage.',
+          warnType: 'normal',
+          chips: ['מ-50 € חצי פנסיון (Arolles)', 'גשר תלוי ב-Saint-Guérin', 'גיבוי: Refuge de l’Alpage']
+        },
+        {
+          id: 7,
+          date: '16/7',
+          title: 'Refuge des Arolles ← Queige',
+          short: 'יום 7',
+          color: '#465F73',
+          distance: 16.3,
+          dPlus: 710,
+          dMinus: 2030,
+          hours: '5.5–6.5 ש׳',
+          start: 'Refuge des Arolles (1,900 מ׳)',
+          end: 'Queige (583 מ׳)',
+          endElev: 583,
+          capacity: 'חזרה לעמק (מלונות/ג׳יט ב-Beaufort או Albertville)',
+          highlight: 'יום סיום ירוק עם נופים אחרונים על רכס הביפורטיין וירידה ארוכה (2,030 מ׳-) בחזרה לנקודת ההתחלה ב-Queige.',
+          note: 'הירידה הגדולה מאתגרת את הברכיים — מקלות הליכה משנים את המשחק! שקלו לילה נינוח ב-Beaufort או Albertville לפני טיסה.',
+          warn: null,
+          warnType: 'normal',
+          chips: ['ירידה של 2,030 מ׳', 'אוטובוס Alti 21 חזרה ל-Albertville', 'קניית גבינת בופור ב-Beaufort!']
+        }
+      ];
+
+      const REFUGES = [
+        {
+          id: 'lachat',
+          night: 'לילה 1 · 10/7',
+          name: 'Refuge du Lachat',
+          alt: '1,555 מ׳',
+          cap: 32,
+          capNote: 'דורמים של 6 + חדרי 2–4',
+          price: 'משתנה לפי עונה',
+          payment: 'פרטי · שווה לאמת אשראי',
+          website: 'https://refugedulachat.com/',
+          email: '',
+          phone: '+33 4 79 31 87 36',
+          openingHint: 'פרטי — נפתח לרוב פב׳–אפר׳',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'roselette',
+          night: 'לילה 2 · 11/7',
+          name: 'Refuge de la Roselette',
+          alt: '1,871 מ׳',
+          cap: 18,
+          capNote: '18 בדורם + ~10–12 אוהלים/ביבק',
+          price: '~65 € (דורם) / ~45 € (ביבק)',
+          payment: 'פרטי · לאמת מראש',
+          website: 'https://www.laroselette.com/',
+          email: 'laroselette@repaires.com',
+          phone: '+33 4 50 47 13 31',
+          openingHint: 'נפתח לרוב פב׳–מרץ',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'bonhomme',
+          night: 'סגור · 12/7',
+          name: 'Refuge de la Croix du Bonhomme',
+          alt: '2,443 מ׳',
+          cap: 0,
+          capNote: 'סגור לשיפוץ עד קיץ 2029',
+          price: '—',
+          payment: 'אין שירותים ואין מחסה',
+          website: 'https://www.ffcam.fr/',
+          email: '',
+          phone: '',
+          openingHint: 'סגור!',
+          defaultStatus: 'closed',
+          closed: true
+        },
+        {
+          id: 'nova',
+          night: 'לילה 3 · 12/7 (מומלץ)',
+          name: 'Auberge-Refuge de la Nova (Les Chapieux)',
+          alt: '1,554 מ׳',
+          cap: 58,
+          capNote: '55–61 מקומות (דורם + חדרים)',
+          price: '~72 € דורם / ~94–110+ € חדר',
+          payment: 'ללא כרטיסי אשראי! מזומן',
+          website: 'https://refugelanova.com/',
+          email: 'info@refugelanova.com',
+          phone: '+33 9 82 12 64 35',
+          openingHint: 'נפתח מוקדם (חלק מ-TMB)! לבדוק מיד',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'plandelalai',
+          night: 'חלופה ללילה 3',
+          name: 'Refuge du Plan de la Lai',
+          alt: '1,818 מ׳',
+          cap: 19,
+          capNote: '19 מיטות + יורט של 6',
+          price: 'תעריף FFCAM',
+          payment: 'מזומן מומלץ לתוספות',
+          website: 'https://chaletplandelalai.ffcam.fr/',
+          email: '',
+          phone: '+33 4 79 89 07 78',
+          openingHint: 'FFCAM — מרץ–אפריל',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'presset',
+          night: 'לילה 4 · 13/7',
+          name: 'Refuge de Presset',
+          alt: '2,514 מ׳',
+          cap: 30,
+          capNote: '30 מיטות ב-5 דורמים',
+          price: 'תעריף FFCAM (~55–70 €)',
+          payment: 'מזומן מומלץ לתוספות',
+          website: 'https://refugedepresset.ffcam.fr/',
+          email: 'refugedepresset@ffcam.fr',
+          phone: '+33 6 87 54 09 18',
+          openingHint: 'FFCAM — קריטי! מרץ–אפריל',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'coire',
+          night: 'לילה 5 · 14/7 (חג!)',
+          name: 'Refuge de la Coire',
+          alt: '2,059 מ׳',
+          cap: 22,
+          capNote: '22 מיטות בדורמים',
+          price: 'מ-~56 € חצי פנסיון',
+          payment: 'ללא אשראי! ללא טעינת סלולרי',
+          website: 'https://www.refugedelacoire.fr/',
+          email: 'bonjour@refugedelacoire.fr',
+          phone: '+33 6 87 69 98 09',
+          openingHint: 'פרטי — פב׳–אפר׳',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'arolles',
+          night: 'לילה 6 · 15/7',
+          name: 'Refuge des Arolles',
+          alt: '1,900 מ׳',
+          cap: 20,
+          capNote: '20 מיטות בדורמים/חדרים',
+          price: 'מ-50 € חצי פנסיון (פיקניק 14 €)',
+          payment: 'מזומן מומלץ',
+          website: 'https://lesarolles.org/',
+          email: 'restaurantrefugelesarolles@gmail.com',
+          phone: '+33 4 79 38 12 63',
+          openingHint: 'הזמנה במייל/טלפון',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'alpage',
+          night: 'גיבוי ללילה 6',
+          name: 'Refuge de l’Alpage',
+          alt: '1,991 מ׳',
+          cap: 28,
+          capNote: '28 מקומות (דורם + cab’tentes)',
+          price: 'ישיר באתר',
+          payment: 'לאמת אשראי בהזמנה',
+          website: 'https://www.refuge-alpage.com/',
+          email: '',
+          phone: '+33 4 79 38 18 46',
+          openingHint: 'הזמנה אונליין ישירה',
+          defaultStatus: 'not_open',
+          closed: false
+        }
+      ];
+
+      // Verified GPS waypoints [lat, lon, elev_m, label, stageId]
+      const ROUTES = {
+        chapieux: [
+          // Stage 1
+          [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
+          [45.7440, 6.4950, 1140, 'יערות ומעלה ל-Lachat', 1],
+          [45.7573, 6.5387, 1650, 'Les Saisies', 1],
+          [45.7830, 6.5282, 1555, 'Refuge du Lachat', 1],
+          // Stage 2
+          [45.7718, 6.5911, 1976, 'Mont Clocher', 2],
+          [45.7790, 6.6350, 1890, 'מעבר רכס לעבר Col du Joly', 2],
+          [45.7839, 6.6739, 1989, 'Col du Joly', 2],
+          [45.7806, 6.6872, 1871, 'Refuge de la Roselette', 2],
+          // Stage 3 (bypassing closed Croix du Bonhomme to Les Chapieux)
+          [45.7580, 6.6990, 2110, 'טיפוס ל-Col du Bonhomme', 3],
+          [45.7350, 6.7067, 2329, 'Col du Bonhomme', 3],
+          [45.7221, 6.7173, 2443, 'Col de la Croix du Bonhomme (הבקתה סגורה)', 3],
+          [45.6970, 6.7339, 1554, 'Les Chapieux — Auberge de la Nova', 3],
+          // Stage 4
+          [45.6911, 6.6906, 1968, 'Cormet de Roselend', 4],
+          [45.6720, 6.6810, 2240, 'Combe de la Neuva', 4],
+          [45.6522, 6.6694, 2671, 'Col du Grand Fond (שיא הגובה)', 4],
+          [45.6483, 6.6638, 2514, 'Refuge de Presset', 4],
+          // Stage 5
+          [45.6450, 6.6570, 2469, 'Col du Bresson', 5],
+          [45.6363, 6.6398, 2248, 'Lac d’Amour', 5],
+          [45.6300, 6.6250, 2398, 'Col du Coin', 5],
+          [45.6172, 6.6031, 2108, 'Cormet d’Arêches', 5],
+          [45.6183, 6.6086, 2059, 'Refuge de la Coire', 5],
+          // Stage 6
+          [45.6360, 6.5940, 1790, 'ירידה לעמק Saint-Guérin', 6],
+          [45.6500, 6.5792, 1559, 'Lac de Saint-Guérin', 6],
+          [45.6492, 6.5649, 1991, 'Refuge de l’Alpage (גיבוי)', 6],
+          [45.6571, 6.5335, 1900, 'Refuge des Arolles', 6],
+          // Stage 7
+          [45.6780, 6.5060, 1590, 'רכסי Arêches', 7],
+          [45.7020, 6.4820, 1080, 'ירידה ל-Queige', 7],
+          [45.7203, 6.4597, 583, 'Queige (סיום)', 7]
+        ],
+        plandelalai: [
+          [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
+          [45.7440, 6.4950, 1140, 'יערות ומעלה ל-Lachat', 1],
+          [45.7573, 6.5387, 1650, 'Les Saisies', 1],
+          [45.7830, 6.5282, 1555, 'Refuge du Lachat', 1],
+          [45.7718, 6.5911, 1976, 'Mont Clocher', 2],
+          [45.7790, 6.6350, 1890, 'מעבר רכס לעבר Col du Joly', 2],
+          [45.7839, 6.6739, 1989, 'Col du Joly', 2],
+          [45.7806, 6.6872, 1871, 'Refuge de la Roselette', 2],
+          [45.7580, 6.6990, 2110, 'טיפוס ל-Col du Bonhomme', 3],
+          [45.7350, 6.7067, 2329, 'Col du Bonhomme', 3],
+          [45.7221, 6.7173, 2443, 'Col de la Croix du Bonhomme (הבקתה סגורה)', 3],
+          [45.7119, 6.7083, 2538, 'Crête des Gittes', 3],
+          [45.7117, 6.6950, 2307, 'Col de la Sauce', 3],
+          [45.6933, 6.6691, 1818, 'Refuge du Plan de la Lai', 3],
+          [45.6911, 6.6906, 1968, 'Cormet de Roselend', 4],
+          [45.6720, 6.6810, 2240, 'Combe de la Neuva', 4],
+          [45.6522, 6.6694, 2671, 'Col du Grand Fond (שיא הגובה)', 4],
+          [45.6483, 6.6638, 2514, 'Refuge de Presset', 4],
+          [45.6450, 6.6570, 2469, 'Col du Bresson', 5],
+          [45.6363, 6.6398, 2248, 'Lac d’Amour', 5],
+          [45.6300, 6.6250, 2398, 'Col du Coin', 5],
+          [45.6172, 6.6031, 2108, 'Cormet d’Arêches', 5],
+          [45.6183, 6.6086, 2059, 'Refuge de la Coire', 5],
+          [45.6360, 6.5940, 1790, 'ירידה לעמק Saint-Guérin', 6],
+          [45.6500, 6.5792, 1559, 'Lac de Saint-Guérin', 6],
+          [45.6492, 6.5649, 1991, 'Refuge de l’Alpage (גיבוי)', 6],
+          [45.6571, 6.5335, 1900, 'Refuge des Arolles', 6],
+          [45.6780, 6.5060, 1590, 'רכסי Arêches', 7],
+          [45.7020, 6.4820, 1080, 'ירידה ל-Queige', 7],
+          [45.7203, 6.4597, 583, 'Queige (סיום)', 7]
+        ]
+      };
+
+      const CHECKLIST = [
+        {
+          cat: 'חובה לבקתות (צרפת)',
+          items: [
+            'ציפת שינה דקה (drap-sac) — חובה בכל הבקתות',
+            'אטמי אוזניים + כיסוי עיניים (דורמיטורים!)',
+            'מגבת מיקרופייבר קלה',
+            'כפכפים / סנדלים דקים לבקתה (חובה להוריד נעלי הליכה)',
+            'מזומן באירו (~150–250 € לאקסטרות / מקומות ללא אשראי)',
+            'סוללת גיבוי (Power Bank) + כבל טעינה',
+            'כרטיס FFCAM (אופציונלי — נותן הנחה ב-Presset ו-Plan de la Lai)'
+          ]
+        },
+        {
+          cat: 'שלג, בטיחות ומזג אוויר (יולי)',
+          items: [
+            'מקלות הליכה מתכווננים (מעולה גם בירידה של 2,030 מ׳)',
+            'מיקרוספייקס קלים (לבדוק מצב שלג ב-Grand Fond לפני יציאה)',
+            'מעיל גשם/רוח איכותי (Gore-Tex / 3 שכבות)',
+            'מכנסי גשם קלים או כיסוי תרמיל',
+            'פליז / מעיל פוך קל לערב ב-2,500 מ׳',
+            'כובע שמש + משקפי שמש (קטגוריה 3) + קרם הגנה',
+            'שכמיית/שקית חירום (bivy/blanket) + פנס ראש'
+          ]
+        },
+        {
+          cat: 'הליכה, מים וביגוד',
+          items: [
+            'תרמיל יום-לילה 30–40 ליטר (מכוון לגב)',
+            'נעלי הרים משופשפות וגבוהות/חצי-גבוהות (לא חדשות!)',
+            '3 זוגות גרבי מרינו + פלסטרים לשלפוחיות (Compeed)',
+            '2–3 חולצות נושמות + מכנסי טיול (ארוך + קצר)',
+            'שקית שתייה / בקבוקים (סה״כ 2–2.5 ליטר)',
+            'כדורי טיהור / פילטר מים קטן',
+            'סכין קלה + שקית אשפה אישית'
+          ]
+        },
+        {
+          cat: 'מסמכים, ניווט ותרופות',
+          items: [
+            'דרכון + העתק דיגיטלי בטלפון',
+            'אישורי הזמנת בקתות (מודפסים או שמורים אופליין!)',
+            'פוליסת ביטוח נסיעות עם חילוץ אלפיני (עד 3,000 מ׳)',
+            'מפת IGN Top 25 3532OT Massif du Beaufortain',
+            'אפליקציית מפות אופליין + קובץ GPX של הטור',
+            'ערכת עזרה ראשונה אישית, משככי כאבים ומלחי הידרציה',
+            'טבלת אלרגיות / מגבלות תזונה בצרפתית'
+          ]
+        },
+        {
+          cat: 'תיאום קבוצה (8 מבוגרים)',
+          items: [
+            'רשימת טלפונים + אנשי קשר לחירום בישראל',
+            'קביעת קצב ומנהל קצה (מי הולך ראשון ומי מאסף)',
+            'מייל מעודכן לבקתות עם כמות צמחוניים/רגישויות',
+            'אישור הסעה פרטית מהשדה ל-Queige וחזרה',
+            'מייל/טלפון בדיקת שלג 7 ימים לפני (1–3 ביולי 2027)'
+          ]
+        }
+      ];
+
+      // ================= STATE =================
+      let currentVariant = 'chapieux';
+      let currentStage = 'all';
+      let map, routeLayers = [], markerLayer, cursorMarker, closedMarker;
+      let basePoints = []; // cumulative km array for elevation profile
+
+      const STORAGE_REFUGES = 'tdb2027_refuge_status_v1';
+      const STORAGE_CHECKS = 'tdb2027_checklist_v1';
+
+      // ================= TOAST =================
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (e) {
+          showToast('לא ניתן להעתיק אוטומטית — סמנו והעתיקו ידנית');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ================= HAVERSINE & PROFILE =================
+      function haversineKm(a, b) {
+        const R = 6371;
+        const dLat = (b[0] - a[0]) * Math.PI / 180;
+        const dLon = (b[1] - a[1]) * Math.PI / 180;
+        const s1 = Math.sin(dLat / 2);
+        const s2 = Math.sin(dLon / 2);
+        const x = s1 * s1 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * s2 * s2;
+        return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+      }
+
+      function buildScaledProfile(variant) {
+        const pts = ROUTES[variant];
+        // Compute raw segment lengths, then scale each stage to official/realistic km
+        const raw = [0];
+        for (let i = 1; i < pts.length; i++) {
+          raw.push(raw[i - 1] + haversineKm(pts[i - 1], pts[i]));
+        }
+        // Build cumulative km matching stage distance sums
+        const targetDist = {};
+        STAGES.forEach(s => {
+          targetDist[s.id] = (variant === 'plandelalai' && s.distanceAlt) ? s.distanceAlt : s.distance;
+        });
+
+        const stageRaw = {};
+        for (let i = 1; i < pts.length; i++) {
+          const sid = pts[i][4];
+          stageRaw[sid] = (stageRaw[sid] || 0) + (raw[i] - raw[i - 1]);
+        }
+
+        const out = [{ lat: pts[0][0], lon: pts[0][1], elev: pts[0][2], name: pts[0][3], stage: pts[0][4], km: 0 }];
+        let cum = 0;
+        for (let i = 1; i < pts.length; i++) {
+          const sid = pts[i][4];
+          const segKm = (raw[i] - raw[i - 1]) * (targetDist[sid] / (stageRaw[sid] || 1));
+          cum += segKm;
+          out.push({ lat: pts[i][0], lon: pts[i][1], elev: pts[i][2], name: pts[i][3], stage: sid, km: cum });
+        }
+        return out;
+      }
+
+      // ================= LEAFLET MAP =================
+      function initMap() {
+        if (typeof L === 'undefined') {
+          document.getElementById('map').innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#51615C;">המפה האינטראקטיבית דורשת חיבור אינטרנט לטעינת שכבת OpenTopoMap. פרופיל הגבהים וכל שאר הכלים פעילים למטה.</div>';
+          return;
+        }
+
+        map = L.map('map', {
+          scrollWheelZoom: false,
+          zoomControl: true
+        }).setView([45.702, 6.605], 11);
+
+        const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          maxZoom: 16,
+          attribution: '© OpenTopoMap (CC-BY-SA)'
+        });
+        const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 17,
+          attribution: '© OpenStreetMap'
+        });
+        const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 17,
+          attribution: '© Esri World Imagery'
+        });
+
+        topoLayer.addTo(map);
+        L.control.layers({
+          'טופוגרפית (קווי גובה)': topoLayer,
+          'רגילה (OSM)': osmLayer,
+          'לוויין': satLayer
+        }, null, { position: 'topleft' }).addTo(map);
+
+        markerLayer = L.layerGroup().addTo(map);
+        cursorMarker = L.circleMarker([45.7203, 6.4597], {
+          radius: 7,
+          color: '#162421',
+          weight: 2.5,
+          fillColor: '#E5B526',
+          fillOpacity: 1
+        });
+
+        renderMap();
+      }
+
+      function makeIcon(html, cls, size) {
+        return L.divIcon({
+          html: `<div class="${cls}">${html}</div>`,
+          className: '',
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2],
+          popupAnchor: [0, -size / 2]
+        });
+      }
+
+      function renderMap() {
+        if (!map) return;
+        routeLayers.forEach(l => map.removeLayer(l));
+        routeLayers = [];
+        markerLayer.clearLayers();
+
+        const pts = ROUTES[currentVariant];
+
+        // Draw stage segments
+        const grouped = {};
+        for (let i = 0; i < pts.length - 1; i++) {
+          const sid = pts[i + 1][4];
+          if (!grouped[sid]) grouped[sid] = [];
+          if (grouped[sid].length === 0) grouped[sid].push([pts[i][0], pts[i][1]]);
+          grouped[sid].push([pts[i + 1][0], pts[i + 1][1]]);
+        }
+
+        let bounds = [];
+        Object.keys(grouped).forEach(sidStr => {
+          const sid = Number(sidStr);
+          const stage = STAGES.find(s => s.id === sid);
+          const isFocus = currentStage === 'all' || currentStage === sid;
+          const coords = grouped[sid];
+          if (isFocus) bounds = bounds.concat(coords);
+
+          const isBypass = sid === 3;
+          const line = L.polyline(coords, {
+            color: stage.color,
+            weight: isFocus ? 5 : 3,
+            opacity: isFocus ? 0.95 : 0.28,
+            dashArray: isBypass ? '8, 6' : null,
+            lineJoin: 'round'
+          }).addTo(map);
+
+          line.on('click', () => setStage(sid));
+          routeLayers.push(line);
+        });
+
+        // Core refuge markers
+        const hutMarkers = [
+          { lat: 45.7203, lon: 6.4597, label: 'S', cls: 'hut-pin start', size: 26, title: 'Queige — התחלה וסיום', meta: '583 מ׳ · גישה באוטובוס Alti 21 מ-Albertville' },
+          { lat: 45.7830, lon: 6.5282, label: '1', cls: 'hut-pin', size: 24, title: 'לילה 1: Refuge du Lachat (10/7)', meta: '1,555 מ׳ · 32 מיטות' },
+          { lat: 45.7806, lon: 6.6872, label: '2', cls: 'hut-pin', size: 24, title: 'לילה 2: Refuge de la Roselette (11/7)', meta: '1,871 מ׳ · 18 מיטות בדורם + אוהלים' },
+          { lat: 45.7221, lon: 6.7173, label: '✕', cls: 'hut-pin closed', size: 24, title: 'Refuge de la Croix du Bonhomme — סגורה!', meta: '2,443 מ׳ · סגורה לשיפוץ עד קיץ 2029 (אין מים/מחסה)' },
+          currentVariant === 'chapieux'
+            ? { lat: 45.6970, lon: 6.7339, label: '3', cls: 'hut-pin alt', size: 24, title: 'לילה 3 (מומלץ): Auberge de la Nova — Les Chapieux (12/7)', meta: '1,554 מ׳ · 55–61 מקומות · ללא אשראי' }
+            : { lat: 45.6933, lon: 6.6691, label: '3', cls: 'hut-pin alt', size: 24, title: 'לילה 3 (חלופה): Refuge du Plan de la Lai (12/7)', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 (FFCAM)' },
+          { lat: 45.6483, lon: 6.6638, label: '4', cls: 'hut-pin', size: 24, title: 'לילה 4: Refuge de Presset (13/7)', meta: '2,514 מ׳ · 30 מיטות (FFCAM)' },
+          { lat: 45.6183, lon: 6.6086, label: '5', cls: 'hut-pin', size: 24, title: 'לילה 5: Refuge de la Coire (14/7 — חג!)', meta: '2,059 מ׳ · 22 מיטות · ללא אשראי/חשמל' },
+          { lat: 45.6571, lon: 6.5335, label: '6', cls: 'hut-pin', size: 24, title: 'לילה 6: Refuge des Arolles (15/7)', meta: '1,900 מ׳ · 20 מיטות (גיבוי: l’Alpage)' }
+        ];
+
+        hutMarkers.forEach(m => {
+          L.marker([m.lat, m.lon], { icon: makeIcon(m.label, m.cls, m.size) })
+            .bindPopup(`<h4>${m.title}</h4><div class="meta">${m.meta}</div>`)
+            .addTo(markerLayer);
+        });
+
+        // Scenic POIs
+        const pois = [
+          [45.6842, 6.6217, 'Lac de Roselend (1,557 מ׳)', 'האגם הטורקיז האייקוני של הביפורטיין'],
+          [45.6381, 6.6514, 'Pierra Menta (2,714 מ׳)', 'צוק המונולית המרשים מעל Refuge de Presset'],
+          [45.6363, 6.6398, 'Lac d’Amour (2,248 מ׳)', 'אגם לב אלפיני על הדרך ל-La Coire (יום 5)'],
+          [45.6522, 6.6694, 'Col du Grand Fond (2,671 מ׳)', 'שיא הגובה — לבדוק תנאי שלג לפני היציאה!'],
+          [45.6492, 6.5649, 'Refuge de l’Alpage (1,991 מ׳)', 'בקתת גיבוי מומלצת ללילה 6 (28 מקומות)']
+        ];
+        pois.forEach(p => {
+          L.marker([p[0], p[1]], { icon: makeIcon('', 'poi-pin', 12) })
+            .bindPopup(`<h4>${p[2]}</h4><div class="meta">${p[3]}</div>`)
+            .addTo(markerLayer);
+        });
+
+        if (bounds.length > 0) {
+          map.fitBounds(L.latLngBounds(bounds).pad(0.16));
+        }
+      }
+
+      // ================= ELEVATION SVG PROFILE =================
+      function renderElevation() {
+        basePoints = buildScaledProfile(currentVariant);
+        const totalKm = basePoints[basePoints.length - 1].km;
+        const W = 1040, H = 225;
+        const pad = { top: 24, right: 24, bottom: 32, left: 52 };
+        const iw = W - pad.left - pad.right;
+        const ih = H - pad.top - pad.bottom;
+
+        const minE = 400, maxE = 2850;
+        const xOf = km => pad.left + (km / totalKm) * iw;
+        const yOf = e => pad.top + ih - ((e - minE) / (maxE - minE)) * ih;
+
+        // Horizontal grid lines
+        let gridSvg = '';
+        [500, 1000, 1500, 2000, 2500].forEach(ev => {
+          const y = yOf(ev).toFixed(1);
+          gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#E3E9E6" stroke-width="1"/>`;
+          gridSvg += `<text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="#5E6E69" font-family="Heebo, sans-serif">${ev.toLocaleString()} מ׳</text>`;
+        });
+
+        // Stage shaded fills + top stroke
+        let areasSvg = '';
+        let strokesSvg = '';
+        for (let sid = 1; sid <= 7; sid++) {
+          const stage = STAGES.find(s => s.id === sid);
+          const idxStart = basePoints.findIndex((p, i) => i > 0 && p.stage === sid) - 1;
+          const segPts = [];
+          for (let i = Math.max(0, idxStart); i < basePoints.length; i++) {
+            if (i > Math.max(0, idxStart) && basePoints[i].stage !== sid) break;
+            segPts.push(basePoints[i]);
+          }
+          if (segPts.length < 2) continue;
+
+          const isFocus = currentStage === 'all' || currentStage === sid;
+          const linePath = segPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.km).toFixed(1)},${yOf(p.elev).toFixed(1)}`).join(' ');
+          const areaPath = `${linePath} L${xOf(segPts[segPts.length - 1].km).toFixed(1)},${(pad.top + ih).toFixed(1)} L${xOf(segPts[0].km).toFixed(1)},${(pad.top + ih).toFixed(1)} Z`;
+
+          areasSvg += `<path d="${areaPath}" fill="${stage.color}" opacity="${isFocus ? 0.22 : 0.06}" data-stage="${sid}"/>`;
+          strokesSvg += `<path d="${linePath}" fill="none" stroke="${stage.color}" stroke-width="${isFocus ? 2.8 : 1.5}" opacity="${isFocus ? 1 : 0.3}" stroke-linejoin="round"/>`;
+        }
+
+        // Key labels along top
+        const labelTargets = currentVariant === 'chapieux'
+          ? ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Les Chapieux — Auberge de la Nova', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)']
+          : ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Refuge du Plan de la Lai', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)'];
+
+        const shortLabels = {
+          'Queige (התחלה)': 'Queige',
+          'Refuge du Lachat': 'Lachat',
+          'Refuge de la Roselette': 'Roselette',
+          'Les Chapieux — Auberge de la Nova': 'Chapieux',
+          'Refuge du Plan de la Lai': 'Plan Lai',
+          'Col du Grand Fond (שיא הגובה)': 'Grand Fond 2,671 מ׳',
+          'Refuge de la Coire': 'La Coire',
+          'Refuge des Arolles': 'Arolles',
+          'Queige (סיום)': 'Queige'
+        };
+
+        let labelsSvg = '';
+        basePoints.forEach(p => {
+          if (labelTargets.includes(p.name)) {
+            const x = xOf(p.km);
+            const y = yOf(p.elev);
+            const isPeak = p.name.includes('Grand Fond');
+            labelsSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isPeak ? 4.5 : 3.2}" fill="${isPeak ? '#B93228' : '#162421'}" stroke="#FFFFFF" stroke-width="1.5"/>`;
+            const anchor = p.km < 3 ? 'start' : p.km > totalKm - 3 ? 'end' : 'middle';
+            const ly = Math.max(14, y - 9);
+            labelsSvg += `<text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="${isPeak ? 11.5 : 10.5}" font-weight="${isPeak ? 700 : 600}" fill="${isPeak ? '#B93228' : '#1B2624'}" font-family="Heebo, sans-serif">${shortLabels[p.name]}</text>`;
+          }
+        });
+
+        // X axis km ticks
+        let xAxisSvg = '';
+        for (let k = 0; k <= Math.ceil(totalKm / 10) * 10; k += 10) {
+          if (k > totalKm + 2) break;
+          const x = xOf(Math.min(k, totalKm)).toFixed(1);
+          xAxisSvg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5E6E69" font-family="Heebo, sans-serif">${k} ק״מ</text>`;
+        }
+
+        const svgHtml = `
+          <svg id="elevSvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="פרופיל גבהים של טור דה ביפורטיין" dir="ltr">
+            ${gridSvg}
+            ${areasSvg}
+            ${strokesSvg}
+            ${labelsSvg}
+            ${xAxisSvg}
+            <line id="elevHoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + ih}" stroke="#162421" stroke-width="1.2" stroke-dasharray="3,3" visibility="hidden"/>
+            <circle id="elevHoverDot" cx="0" cy="0" r="5" fill="#E5B526" stroke="#162421" stroke-width="2" visibility="hidden"/>
+          </svg>
+        `;
+
+        document.getElementById('elevBox').innerHTML = svgHtml;
+
+        // Interactive hover syncing to map
+        const svg = document.getElementById('elevSvg');
+        const hLine = document.getElementById('elevHoverLine');
+        const hDot = document.getElementById('elevHoverDot');
+        const readout = document.getElementById('elevReadout');
+
+        function handleMove(clientX) {
+          const rect = svg.getBoundingClientRect();
+          const vx = ((clientX - rect.left) / rect.width) * W;
+          const km = Math.max(0, Math.min(totalKm, ((vx - pad.left) / iw) * totalKm));
+
+          // Interpolate between surrounding points
+          let a = basePoints[0], b = basePoints[basePoints.length - 1];
+          for (let i = 0; i < basePoints.length - 1; i++) {
+            if (km >= basePoints[i].km && km <= basePoints[i + 1].km) {
+              a = basePoints[i];
+              b = basePoints[i + 1];
+              break;
+            }
+          }
+          const t = (b.km - a.km) > 0 ? (km - a.km) / (b.km - a.km) : 0;
+          const lat = a.lat + (b.lat - a.lat) * t;
+          const lon = a.lon + (b.lon - a.lon) * t;
+          const elev = Math.round(a.elev + (b.elev - a.elev) * t);
+          const stageId = b.stage;
+          const nearest = t < 0.5 ? a.name : b.name;
+
+          const px = xOf(km);
+          const py = yOf(elev);
+          hLine.setAttribute('x1', px);
+          hLine.setAttribute('x2', px);
+          hLine.setAttribute('visibility', 'visible');
+          hDot.setAttribute('cx', px);
+          hDot.setAttribute('cy', py);
+          hDot.setAttribute('visibility', 'visible');
+
+          readout.innerHTML = `<strong>יום ${stageId}</strong> · ק״מ ${km.toFixed(1)} · גובה <strong>${elev.toLocaleString()} מ׳</strong> · ליד: ${nearest}`;
+
+          if (map && cursorMarker) {
+            cursorMarker.setLatLng([lat, lon]);
+            if (!map.hasLayer(cursorMarker)) cursorMarker.addTo(map);
+          }
+        }
+
+        svg.addEventListener('mousemove', e => handleMove(e.clientX));
+        svg.addEventListener('touchmove', e => {
+          if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+        }, { passive: true });
+        svg.addEventListener('mouseleave', () => {
+          hLine.setAttribute('visibility', 'hidden');
+          hDot.setAttribute('visibility', 'hidden');
+          readout.textContent = 'העבירו את העכבר מעל הגרף כדי לראות ק״מ, גובה ומיקום על המפה';
+          if (map && cursorMarker && map.hasLayer(cursorMarker)) map.removeLayer(cursorMarker);
+        });
+      }
+
+      // ================= SIDEBAR & STAGE PILLS =================
+      function renderStagePills() {
+        const container = document.getElementById('stagePills');
+        let html = `<button type="button" class="pill ${currentStage === 'all' ? 'active' : ''}" data-stage="all">כל המסלול</button>`;
+        STAGES.forEach(s => {
+          html += `<button type="button" class="pill ${currentStage === s.id ? 'active' : ''}" data-stage="${s.id}">
+            <span class="swatch" style="background:${s.color}"></span>${s.short} (${s.date})
+          </button>`;
+        });
+        container.innerHTML = html;
+        container.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.stage;
+            setStage(val === 'all' ? 'all' : Number(val));
+          });
+        });
+      }
+
+      function renderActiveStageBox() {
+        const box = document.getElementById('activeStageBox');
+        if (currentStage === 'all') {
+          const totalDist = currentVariant === 'chapieux' ? '100–105 ק״מ' : '99–101 ק״מ';
+          const totalPlus = currentVariant === 'chapieux' ? '~6,450 מ׳' : '~6,080 מ׳';
+          box.innerHTML = `
+            <span class="stage-date-tag">10–16 ביולי 2027 · 7 ימים</span>
+            <h3>סקירת המסלול המלא</h3>
+            <div class="mini-stats">
+              <div class="mini-stat"><div class="v">${totalDist}</div><div class="k">מרחק כולל (משוער)</div></div>
+              <div class="mini-stat"><div class="v">${totalPlus}</div><div class="k">טיפוס מצטבר</div></div>
+              <div class="mini-stat"><div class="v">2,671 מ׳</div><div class="k">שיא (Grand Fond)</div></div>
+              <div class="mini-stat"><div class="v">6 לילות</div><div class="k">בבקתות הרים</div></div>
+            </div>
+            <p class="stage-note-text">${currentVariant === 'chapieux'
+              ? '<strong>חלופת Les Chapieux:</strong> עוקפת את Croix du Bonhomme הסגורה אל עמק Les Chapieux (קיבולת 55–61 מקומות — הכי בטוח לקבוצה של 8).'
+              : '<strong>חלופת Plan de la Lai:</strong> עוברת על קו הגובה דרך Crête des Gittes אל Plan de la Lai (19 מיטות + יורט של 6 — צפוף ל-8!).'}</p>
+            <div class="stage-warn danger">בחרו יום מהכפתורים למעלה כדי לזום אליו ולראות פרטי לינה, קושי ודגשים.</div>
+          `;
+          return;
+        }
+
+        const s = STAGES.find(x => x.id === currentStage);
+        const isAlt = currentVariant === 'plandelalai';
+        const title = (isAlt && s.titleAlt) ? s.titleAlt : s.title;
+        const dist = (isAlt && s.distanceAlt) ? s.distanceAlt : s.distance;
+        const dp = (isAlt && s.dPlusAlt) ? s.dPlusAlt : s.dPlus;
+        const dm = (isAlt && s.dMinusAlt) ? s.dMinusAlt : s.dMinus;
+        const hrs = (isAlt && s.hoursAlt) ? s.hoursAlt : s.hours;
+        const cap = (isAlt && s.capacityAlt) ? s.capacityAlt : s.capacity;
+        const hl = (isAlt && s.highlightAlt) ? s.highlightAlt : s.highlight;
+
+        box.innerHTML = `
+          <span class="stage-date-tag" style="background:${s.color}20;color:${s.color};">${s.short} · ${s.date}/2027</span>
+          <h3>${title}</h3>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="v">${dist} ק״מ</div><div class="k">מרחק</div></div>
+            <div class="mini-stat"><div class="v">${hrs}</div><div class="k">זמן הליכה משוער</div></div>
+            <div class="mini-stat"><div class="v" style="color:var(--pine);">+${dp.toLocaleString()} מ׳</div><div class="k">טיפוס מצטבר</div></div>
+            <div class="mini-stat"><div class="v" style="color:var(--grp-red);">-${dm.toLocaleString()} מ׳</div><div class="k">ירידה מצטברת</div></div>
+          </div>
+          <p class="stage-note-text">${hl}</p>
+          <p class="stage-note-text" style="font-size:0.82rem;color:var(--ink-muted);"><strong>קיבולת לינה:</strong> ${cap}</p>
+          ${s.warn ? `<div class="stage-warn ${s.warnType === 'danger' ? 'danger' : ''}">${s.warn}</div>` : ''}
+        `;
+      }
+
+      function setStage(stageId) {
+        currentStage = stageId;
+        renderStagePills();
+        renderActiveStageBox();
+        renderMap();
+        renderElevation();
+
+        // Highlight stage card
+        document.querySelectorAll('.stage-card').forEach(card => {
+          const isMatch = Number(card.dataset.stage) === stageId;
+          card.classList.toggle('highlighted', isMatch);
+          if (isMatch) card.classList.add('open');
+        });
+      }
+
+      // ================= DAILY STAGE CARDS =================
+      function renderStagesList() {
+        const list = document.getElementById('stagesList');
+        const isAlt = currentVariant === 'plandelalai';
+        list.innerHTML = STAGES.map((s, idx) => {
+          const title = (isAlt && s.titleAlt) ? s.titleAlt : s.title;
+          const dist = (isAlt && s.distanceAlt) ? s.distanceAlt : s.distance;
+          const dp = (isAlt && s.dPlusAlt) ? s.dPlusAlt : s.dPlus;
+          const dm = (isAlt && s.dMinusAlt) ? s.dMinusAlt : s.dMinus;
+          const hrs = (isAlt && s.hoursAlt) ? s.hoursAlt : s.hours;
+          const end = (isAlt && s.endAlt) ? s.endAlt : s.end;
+          const cap = (isAlt && s.capacityAlt) ? s.capacityAlt : s.capacity;
+          const hl = (isAlt && s.highlightAlt) ? s.highlightAlt : s.highlight;
+
+          return `
+            <article class="stage-card ${idx === 0 || s.id === 3 ? 'open' : ''}" data-stage="${s.id}">
+              <button type="button" class="stage-summary" aria-expanded="${idx === 0 || s.id === 3 ? 'true' : 'false'}">
+                <span class="stage-day-badge" style="background:${s.color}">
+                  <span class="d">${s.short}</span>
+                  <span class="dt">${s.date}</span>
+                </span>
+                <span class="stage-main-info">
+                  <h3>${title}</h3>
+                  <span class="route-sub">לינה: ${end} · ${hrs}</span>
+                </span>
+                <span class="stage-metrics">
+                  <span>${dist} ק״מ</span>
+                  <span class="up">+${dp.toLocaleString()}</span>
+                  <span class="dn">-${dm.toLocaleString()}</span>
+                </span>
+                <span class="stage-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="stage-details">
+                <div class="stage-detail-grid">
+                  <div>
+                    <p style="margin:0 0 8px;"><strong>מה מחכה בדרך:</strong> ${hl}</p>
+                    <p style="margin:0;color:var(--ink-muted);font-size:0.9rem;">${s.note}</p>
+                  </div>
+                  <div>
+                    <p style="margin:0 0 8px;font-size:0.9rem;"><strong>קיבולת לינה:</strong> ${cap}</p>
+                    <div class="stage-facts">
+                      ${s.chips.map(c => `<span class="fact-chip ${c.includes('ללא') || c.includes('סגור') ? 'warn' : c.includes('FFCAM') ? 'gold' : ''}">${c}</span>`).join('')}
+                    </div>
+                    <div style="margin-top:12px;">
+                      <button type="button" class="btn btn-outline" style="padding:5px 11px;font-size:0.82rem;" data-focus-map="${s.id}">הצג יום זה על המפה</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.stage-summary').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('.stage-card');
+            const open = card.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        });
+
+        list.querySelectorAll('[data-focus-map]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sid = Number(btn.dataset.focusMap);
+            setStage(sid);
+            document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      // ================= REFUGES TABLE =================
+      function loadRefugeState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_REFUGES) || '{}'); } catch { return {}; }
+      }
+      function saveRefugeState(state) {
+        try { localStorage.setItem(STORAGE_REFUGES, JSON.stringify(state)); } catch {}
+      }
+
+      function renderRefugesTable() {
+        const saved = loadRefugeState();
+        const tbody = document.getElementById('refugesTableBody');
+        tbody.innerHTML = REFUGES.map(r => {
+          if (r.closed) {
+            return `
+              <tr class="closed-row">
+                <td><strong>${r.night}</strong></td>
+                <td><strong>${r.name}</strong><div style="font-size:0.82rem;">${r.alt}</div></td>
+                <td><strong>0</strong> · ${r.capNote}</td>
+                <td>—</td>
+                <td>${r.payment}</td>
+                <td><a href="${r.website}" target="_blank" rel="noopener">FFCAM ↗</a></td>
+                <td><span style="font-weight:700;color:var(--grp-red);">סגורה עד 2029</span></td>
+              </tr>
+            `;
+          }
+          const st = saved[r.id] || r.defaultStatus;
+          const sharePct = Math.min(100, Math.round((8 / r.cap) * 100));
+          const tight = r.cap <= 22;
+          return `
+            <tr>
+              <td style="white-space:nowrap;"><strong>${r.night}</strong></td>
+              <td>
+                <strong>${r.name}</strong>
+                <div style="font-size:0.82rem;color:var(--ink-muted);">${r.alt} · ${r.openingHint}</div>
+              </td>
+              <td>
+                <strong class="num">${r.cap}</strong> מיטות (${sharePct}% מהבקתה ל-8)
+                <div class="cap-bar-wrap">
+                  <div class="cap-bar ${tight ? 'tight' : ''}"><span style="width:${sharePct}%"></span></div>
+                  <span style="font-size:0.78rem;color:var(--ink-muted);">${r.capNote}</span>
+                </div>
+              </td>
+              <td class="num">${r.price}</td>
+              <td>${r.payment}</td>
+              <td style="font-size:0.84rem;line-height:1.5;">
+                <a href="${r.website}" target="_blank" rel="noopener">אתר הזמנות ↗</a><br>
+                ${r.email ? `<a href="mailto:${r.email}" class="ltr">${r.email}</a><br>` : ''}
+                ${r.phone ? `<span class="ltr" style="color:var(--ink-muted);">${r.phone}</span>` : ''}
+              </td>
+              <td>
+                <select class="status-select" data-refuge="${r.id}" data-state="${st}" aria-label="סטטוס הזמנה ל-${r.name}">
+                  <option value="not_open" ${st === 'not_open' ? 'selected' : ''}>טרם נפתח</option>
+                  <option value="sent" ${st === 'sent' ? 'selected' : ''}>נשלח מייל</option>
+                  <option value="confirmed" ${st === 'confirmed' ? 'selected' : ''}>מאושר ✓</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.status-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const state = loadRefugeState();
+            state[sel.dataset.refuge] = sel.value;
+            sel.dataset.state = sel.value;
+            saveRefugeState(state);
+            showToast('סטטוס ההזמנה נשמר מקומית בדפדפן');
+          });
+        });
+      }
+
+      // ================= FRENCH EMAIL GENERATOR =================
+      const EMAIL_REFUGES = REFUGES.filter(r => !r.closed);
+      const DATE_MAP = {
+        lachat: '10/07/2027',
+        roselette: '11/07/2027',
+        nova: '12/07/2027',
+        plandelalai: '12/07/2027',
+        presset: '13/07/2027',
+        coire: '14/07/2027',
+        arolles: '15/07/2027',
+        alpage: '15/07/2027'
+      };
+
+      function initEmailGenerator() {
+        const sel = document.getElementById('emRefuge');
+        sel.innerHTML = EMAIL_REFUGES.map(r => `<option value="${r.id}">${r.name}${r.email ? '' : ' (ללא מייל ישיר — דרך אתר)'}</option>`).join('');
+
+        const dateIn = document.getElementById('emDate');
+        const sizeIn = document.getElementById('emGroupSize');
+        const senderIn = document.getElementById('emSender');
+        const dietIn = document.getElementById('emDiet');
+        const preview = document.getElementById('emPreview');
+        const mailtoBtn = document.getElementById('emMailtoBtn');
+
+        function buildEmail() {
+          const r = EMAIL_REFUGES.find(x => x.id === sel.value) || EMAIL_REFUGES[0];
+          const n = Math.max(1, Number(sizeIn.value) || 8);
+          const dt = dateIn.value.trim() || '10/07/2027';
+          const sender = senderIn.value.trim() || '[Votre prénom / nom]';
+
+          let dietLine = '';
+          if (dietIn.value === 'veg') {
+            dietLine = '\nNous aurons également [X] personne(s) végétarienne(s) dans le groupe — merci de nous indiquer si cela est possible.\n';
+          } else if (dietIn.value === 'gf') {
+            dietLine = '\nUne personne du groupe est intolérante au gluten (sans gluten). Est-il possible d’adapter le repas du soir ?\n';
+          } else if (dietIn.value === 'kosher') {
+            dietLine = '\nPour des raisons alimentaires, une partie du groupe ne mange pas de viande non casher et préfère des options végétariennes ou du poisson simple. Est-ce possible de nous proposer une adaptation ?\n';
+          }
+
+          const subject = `Demande de réservation groupe (${n} adultes) – nuit du ${dt}`;
+          const body = `Bonjour,
+
+Nous sommes un groupe de ${n} adultes effectuant le Tour du Beaufortain en juillet 2027.
+Nous souhaiterions réserver en demi-pension pour la nuit du ${dt} au ${r.name}.
+
+Pourriez-vous s'il vous plaît nous confirmer :
+1. La date d'ouverture des réservations pour l'été 2027 (ou si cette date est déjà disponible).
+2. S'il serait possible d'être regroupés dans le même dortoir.
+3. Les modalités de paiement (arrhes, espèces uniquement ou carte bancaire) et le tarif demi-pension 2027.${dietLine}
+En vous remerciant par avance pour votre réponse et au plaisir de vous rencontrer cet été !
+
+Bien cordialement,
+${sender}`;
+
+          preview.value = `Objet : ${subject}\n\n${body}`;
+          const targetEmail = r.email || '';
+          mailtoBtn.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        sel.addEventListener('change', () => {
+          dateIn.value = DATE_MAP[sel.value] || '10/07/2027';
+          buildEmail();
+        });
+        [sizeIn, dateIn, senderIn, dietIn].forEach(el => el.addEventListener('input', buildEmail));
+        document.getElementById('emCopyBtn').addEventListener('click', () => copyText(preview.value, 'נוסח המייל בצרפתית הועתק!'));
+
+        buildEmail();
+      }
+
+      // ================= BUDGET CALCULATOR =================
+      function initBudget() {
+        const ids = ['bFlight', 'bTransfer', 'bHuts', 'bValley', 'bLunch', 'bExtras', 'bIns', 'bRate'];
+        const fmt = n => Math.round(n).toLocaleString('he-IL');
+
+        function recalc() {
+          const sumEur = ['bFlight', 'bTransfer', 'bHuts', 'bValley', 'bLunch', 'bExtras', 'bIns']
+            .reduce((acc, id) => acc + (parseFloat(document.getElementById(id).value) || 0), 0);
+          const rate = parseFloat(document.getElementById('bRate').value) || 3.95;
+
+          document.getElementById('bPerEur').textContent = `${fmt(sumEur)} €`;
+          document.getElementById('bPerIls').textContent = `≈ ${fmt(sumEur * rate)} ₪`;
+          document.getElementById('bTotEur').textContent = `${fmt(sumEur * 8)} €`;
+          document.getElementById('bTotIls').textContent = `≈ ${fmt(sumEur * 8 * rate)} ₪`;
+        }
+
+        ids.forEach(id => document.getElementById(id).addEventListener('input', recalc));
+        recalc();
+      }
+
+      // ================= CHECKLIST =================
+      function loadChecks() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_CHECKS) || '{}'); } catch { return {}; }
+      }
+      function saveChecks(data) {
+        try { localStorage.setItem(STORAGE_CHECKS, JSON.stringify(data)); } catch {}
+      }
+
+      function renderChecklist() {
+        const saved = loadChecks();
+        const grid = document.getElementById('checklistGrid');
+        let total = 0, done = 0;
+
+        grid.innerHTML = CHECKLIST.map((cat, ci) => `
+          <div class="check-cat">
+            <h3>${cat.cat}</h3>
+            ${cat.items.map((item, ii) => {
+              const key = `${ci}_${ii}`;
+              const checked = !!saved[key];
+              total++;
+              if (checked) done++;
+              return `
+                <label class="check-item ${checked ? 'checked' : ''}">
+                  <input type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}>
+                  <span>${item}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+
+        function updateProgress() {
+          const all = grid.querySelectorAll('input[type="checkbox"]');
+          const cnt = grid.querySelectorAll('input[type="checkbox"]:checked').length;
+          const pct = all.length ? Math.round((cnt / all.length) * 100) : 0;
+          document.getElementById('checkProgressFill').style.width = `${pct}%`;
+          document.getElementById('checkProgressLabel').textContent = `${cnt} / ${all.length} (${pct}%)`;
+        }
+
+        grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const state = loadChecks();
+            state[cb.dataset.key] = cb.checked;
+            saveChecks(state);
+            cb.closest('.check-item').classList.toggle('checked', cb.checked);
+            updateProgress();
+          });
+        });
+
+        updateProgress();
+      }
+
+      document.getElementById('checkResetBtn').addEventListener('click', () => {
+        saveChecks({});
+        renderChecklist();
+        showToast('כל סימוני הציוד אופסו');
+      });
+
+      // ================= VARIANT TOGGLE =================
+      document.querySelectorAll('.variant-toggle button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.variant-toggle button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentVariant = btn.dataset.variant;
+          renderActiveStageBox();
+          renderMap();
+          renderElevation();
+          renderStagesList();
+        });
+      });
+
+      // ================= SHARE & PRINT =================
+      function copyPageLink() {
+        copyText(window.location.href, 'קישור העמוד הועתק!');
+      }
+      document.getElementById('heroCopyBtn').addEventListener('click', copyPageLink);
+      document.getElementById('navCopyBtn').addEventListener('click', copyPageLink);
+      document.getElementById('navPrintBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('copyWaBtn').addEventListener('click', () => {
+        const msg = `היי כולם! עדכון לטור דה ביפורטיין (10–16 ביולי 2027, 8 מבוגרים) 🏔️
+בגלל שבקתות הרים מתמלאות מהר (ובמיוחד כי Croix du Bonhomme סגורה עד 2029 ויום הבסטיליה הוא ב-14/7), צריך לסגור 4 דברים כדי שאתחיל להזמין:
+
+1️⃣ משך וקצב: מתאים 7 ימי הליכה (כ-100 ק"מ, 6,080 מ' טיפוס), או מעדיפים לרווח ל-8 ימים?
+2️⃣ לינה: כולם סבבה עם דורמיטורים משותפים בבקתות, או שמישהו מעדיף פרטי/אוהל איפה שיש?
+3️⃣ טיסות: מעדיפים ז'נבה (GVA) או ליון (LYS)? ורוצים לילה נוסף בעמק לפני/אחרי?
+4️⃣ תזונה מיוחדת: צמחוני / טבעוני / ללא גלוטן / כשרות — כתבו לי שאודיע לבקתות מראש.
+
+תענו כאן בהקדם ונרוץ קדימה!`;
+        copyText(msg, 'השאלון לווטסאפ הועתק! אפשר להדביק בקבוצה');
+      });
+
+      // Active subnav link highlight on scroll
+      const navLinks = Array.from(document.querySelectorAll('.subnav-links a'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 120;
+        let activeId = sections[0]?.id;
+        sections.forEach(sec => {
+          if (sec.offsetTop <= y) activeId = sec.id;
+        });
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+      }, { passive: true });
+
+      // ================= INIT =================
+      renderStagePills();
+      renderActiveStageBox();
+      renderStagesList();
+      renderRefugesTable();
+      initEmailGenerator();
+      initBudget();
+      renderChecklist();
+      renderElevation();
+      initMap();
+    })();
+  </script>
+</body>
+</html>
