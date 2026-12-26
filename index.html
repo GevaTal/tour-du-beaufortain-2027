@@ -758,6 +758,16 @@
       border: 2px solid #FFFFFF;
       box-shadow: 0 1px 5px rgba(22, 36, 33, 0.35);
     }
+    .calm-tiles { filter: saturate(0.45) brightness(1.08) contrast(0.88); }
+    .cmp-line { display: inline-block; width: 16px; height: 5px; border-radius: 3px; vertical-align: middle; margin-left: 5px; }
+    .compare-btn { display: inline-flex; align-items: center; gap: 3px; padding: 6px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .compare-btn.active { background: var(--bg-deep); border-color: var(--bg-deep); color: #fff; }
+    .compare-btn.active .cmp-line { box-shadow: 0 0 0 1.5px #fff; }
+    .cmp-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 0.82rem; margin: 8px 0 12px; }
+    .cmp-table th, .cmp-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; white-space: normal; background: none; }
+    .map-grid > * { min-width: 0; }
+    .cmp-table tbody th { font-weight: 500; color: var(--ink-muted); }
+
     .tmb-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1741,7 +1751,7 @@
       <div class="container">
         <div class="section-head">
           <h2>מפת המסלול ופרופיל גבהים</h2>
-          <p>לחצו על מקטע במפה (או על יום) כדי לראות את פרופיל הגבהים, הזמנים ונקודות העצירה שלו. ריחוף על המסלול או על הגרף מראה איפה אתם: יום, ק״מ, זמן וגובה.</p>
+          <p>לחצו על מקטע במפה (או על יום) כדי לראות את פרופיל הגבהים, הזמנים ונקודות העצירה שלו. ריחוף על המסלול או על הגרף מראה איפה אתם: יום, ק״מ, זמן וגובה. הכפתור ״השוואה״ מציג את המסלול הקצר והרגיל יחד.</p>
         </div>
 
         <div class="dir-cards" role="group" aria-label="בחירת אפשרות מסלול">
@@ -1772,6 +1782,10 @@
           <div class="map-toolbar">
             <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <button type="button" class="compare-btn" id="compareBtn" aria-pressed="false" title="הצגת המסלול הקצר והמסלול הרגיל יחד על המפה">
+                <span class="cmp-line" style="background:#E0004D"></span><span class="cmp-line" style="background:#0B57D0"></span>
+                <span>השוואה: קצר מול רגיל</span>
+              </button>
               <button type="button" class="tmb-toggle-btn active" id="tmbToggleBtn" aria-pressed="true" title="הצג/הסתר את קטע ה-Tour du Mont-Blanc הסמוך">
                 <span class="tmb-swatch" aria-hidden="true"></span>
                 <span>TMB סמוך</span>
@@ -2140,7 +2154,7 @@
           date: '10/7',
           title: 'Queige ‏←‏ Refuge du Lachat',
           short: 'יום 1',
-          color: '#2F5D50',
+          color: '#1B7F3B',
           start: 'Queige (583 מ׳)',
           end: 'Refuge du Lachat (1,555 מ׳)',
           endElev: 1555,
@@ -2157,7 +2171,7 @@
           date: '11/7',
           title: 'Refuge du Lachat ‏←‏ Refuge de la Roselette',
           short: 'יום 2',
-          color: '#1B7A8C',
+          color: '#0077C8',
           start: 'Refuge du Lachat (1,555 מ׳)',
           end: 'Refuge de la Roselette (1,871 מ׳)',
           endElev: 1871,
@@ -2176,7 +2190,7 @@
           titleLai: 'Roselette ‏←‏ Crête des Gittes ‏←‏ Plan de la Lai',
           titleChap: 'Roselette ‏←‏ עקיפת Croix du Bonhomme ‏←‏ Les Chapieux',
           short: 'יום 3',
-          color: '#C06C28',
+          color: '#D45500',
           start: 'Refuge de la Roselette (1,871 מ׳)',
           end: 'Refuge de la Gittaz (1,660 מ׳)',
           endLai: 'Refuge du Plan de la Lai (1,818 מ׳)',
@@ -2201,7 +2215,7 @@
           titleLai: 'Plan de la Lai ‏←‏ Col du Grand Fond ‏←‏ Presset',
           titleChap: 'Les Chapieux ‏←‏ Col du Grand Fond ‏←‏ Presset',
           short: 'יום 4',
-          color: '#7A4E99',
+          color: '#8E24AA',
           start: 'Refuge de la Gittaz (1,660 מ׳)',
           startLai: 'Refuge du Plan de la Lai (1,818 מ׳)',
           startChap: 'Les Chapieux (1,554 מ׳)',
@@ -2220,7 +2234,7 @@
           date: '14/7',
           title: 'Refuge de Presset ‏←‏ Refuge de la Coire',
           short: 'יום 5',
-          color: '#B93228',
+          color: '#D81B1B',
           start: 'Refuge de Presset (2,514 מ׳)',
           end: 'Refuge de la Coire (2,059 מ׳)',
           endElev: 2059,
@@ -2237,7 +2251,7 @@
           date: '15/7',
           title: 'Refuge de la Coire ‏←‏ Refuge des Arolles',
           short: 'יום 6',
-          color: '#3D7A57',
+          color: '#00897B',
           start: 'Refuge de la Coire (2,059 מ׳)',
           end: 'Refuge des Arolles (1,900 מ׳)',
           endElev: 1900,
@@ -2254,7 +2268,7 @@
           date: '16/7',
           title: 'Refuge des Arolles ‏←‏ Queige',
           short: 'יום 7',
-          color: '#465F73',
+          color: '#3949AB',
           start: 'Refuge des Arolles (1,900 מ׳)',
           end: 'Queige (583 מ׳)',
           endElev: 583,
@@ -2269,7 +2283,7 @@
 
       const STAGES_REV = [
         {
-          id: 1, leg: 'r1', date: '10/7', short: 'יום 1', color: '#2F5D50',
+          id: 1, leg: 'r1', date: '10/7', short: 'יום 1', color: '#1B7F3B',
           title: 'Arêches ‏←‏ Refuge des Arolles',
           start: 'Arêches (~1,030 מ׳)', end: 'Refuge des Arolles (1,900 מ׳)', endElev: 1900,
           capacity: '20 מיטות (גיבוי: Refuge de l’Alpage, 28 מקומות)',
@@ -2279,7 +2293,7 @@
           chips: ['יום קצר', 'הזמנה במייל בלבד', '~50 € חצי פנסיון (2025)']
         },
         {
-          id: 2, leg: 's6', date: '11/7', short: 'יום 2', color: '#1B7A8C',
+          id: 2, leg: 's6', date: '11/7', short: 'יום 2', color: '#0077C8',
           title: 'Refuge des Arolles ‏←‏ Refuge de la Coire',
           start: 'Refuge des Arolles (1,900 מ׳)', end: 'Refuge de la Coire (2,059 מ׳)', endElev: 2059,
           capacity: 'עד 38 מקומות · ב-26.12.2026 הופיעו 26 פנויים ללילה הזה',
@@ -2289,7 +2303,7 @@
           chips: ['52 € חצי פנסיון', 'הזמנה אונליין פתוחה', 'להביא Power Bank']
         },
         {
-          id: 3, leg: 's5', date: '12/7', short: 'יום 3', color: '#C06C28',
+          id: 3, leg: 's5', date: '12/7', short: 'יום 3', color: '#D45500',
           title: 'Refuge de la Coire ‏←‏ Refuge de Presset',
           start: 'Refuge de la Coire (2,059 מ׳)', end: 'Refuge de Presset (2,514 מ׳)', endElev: 2514,
           capacity: '30 מיטות ב-5 דורמים (FFCAM)',
@@ -2299,7 +2313,7 @@
           chips: ['FFCAM — לבדוק מתחילת ינואר', 'Lac d’Amour', 'שקיעה על Pierra Menta']
         },
         {
-          id: 4, leg: 's4g', legLai: 's4l', legChap: 's4c', date: '13/7', short: 'יום 4', color: '#7A4E99',
+          id: 4, leg: 's4g', legLai: 's4l', legChap: 's4c', date: '13/7', short: 'יום 4', color: '#8E24AA',
           title: 'Presset ‏←‏ Col du Grand Fond ‏←‏ Refuge de la Gittaz',
           titleLai: 'Presset ‏←‏ Col du Grand Fond ‏←‏ Plan de la Lai',
           titleChap: 'Presset ‏←‏ Col du Grand Fond ‏←‏ Les Chapieux',
@@ -2314,7 +2328,7 @@
           chips: ['שיא הגובה: 2,671 מ׳', 'ירידה ארוכה', 'גיבוי: Plan de la Lai / Roselend']
         },
         {
-          id: 5, leg: 's3g', legLai: 's3l', legChap: 's3c', bypass: true, date: '14/7', short: 'יום 5', color: '#B93228',
+          id: 5, leg: 's3g', legLai: 's3l', legChap: 's3c', bypass: true, date: '14/7', short: 'יום 5', color: '#D81B1B',
           title: 'Refuge de la Gittaz ‏←‏ Col du Bonhomme ‏←‏ Roselette',
           titleLai: 'Plan de la Lai ‏←‏ Crête des Gittes ‏←‏ Roselette',
           titleChap: 'Les Chapieux ‏←‏ Col du Bonhomme ‏←‏ Roselette',
@@ -2329,7 +2343,7 @@
           chips: ['45–80 € חצי פנסיון', 'מקבלים אשראי', 'חופף ל-TMB']
         },
         {
-          id: 6, leg: 's2', date: '15/7', short: 'יום 6', color: '#3D7A57',
+          id: 6, leg: 's2', date: '15/7', short: 'יום 6', color: '#00897B',
           title: 'Refuge de la Roselette ‏←‏ Refuge du Lachat',
           start: 'Refuge de la Roselette (1,871 מ׳)', end: 'Refuge du Lachat (1,555 מ׳)', endElev: 1555,
           capacity: '32 מיטות (דורמים של 6 + חדרי 2–4)',
@@ -2339,7 +2353,7 @@
           chips: ['67 € דורם / 77 € חדר', 'יום אחרי הטור דה פראנס', 'היום הארוך ביותר']
         },
         {
-          id: 7, leg: 's1', date: '16/7', short: 'יום 7', color: '#465F73',
+          id: 7, leg: 's1', date: '16/7', short: 'יום 7', color: '#3949AB',
           title: 'Refuge du Lachat ‏←‏ Queige',
           start: 'Refuge du Lachat (1,555 מ׳)', end: 'Queige (583 מ׳)', endElev: 583,
           capacity: 'חזרה לעמק (Albertville או ז׳נבה)',
@@ -2353,7 +2367,7 @@
       // Short loop with a car left in Arêches. Same huts in every variant, so no Lai/Chap keys.
       const STAGES_LOOP = [
         {
-          id: 1, leg: 'c1', date: '12/7', short: 'יום 1', color: '#2F5D50',
+          id: 1, leg: 'c1', date: '12/7', short: 'יום 1', color: '#1B7F3B',
           title: 'Arêches ‏←‏ Col du Pré ‏←‏ Refuge de la Gittaz',
           start: 'Arêches (~1,030 מ׳)', end: 'Refuge de la Gittaz (1,660 מ׳)', endElev: 1660,
           capacity: '40 מקומות (לבקש דורם משותף ל-8)',
@@ -2363,7 +2377,7 @@
           chips: ['58 € חצי פנסיון (2026)', 'מזומן בלבד', 'לפנות עכשיו']
         },
         {
-          id: 2, leg: 'c2', bypass: true, date: '13/7', short: 'יום 2', color: '#B93228',
+          id: 2, leg: 'c2', bypass: true, date: '13/7', short: 'יום 2', color: '#D81B1B',
           title: 'Refuge de la Gittaz ‏←‏ Crête des Gittes ‏←‏ Plan de la Lai',
           start: 'Refuge de la Gittaz (1,660 מ׳)', end: 'Refuge du Plan de la Lai (1,818 מ׳)', endElev: 1818,
           capacity: '19 מיטות + יורט של 6 (FFCAM)',
@@ -2373,7 +2387,7 @@
           chips: ['נפתח להזמנות בתחילת פברואר', 'רכס חשוף', 'נקודת יציאה בכביש']
         },
         {
-          id: 3, leg: 's4l', date: '14/7', short: 'יום 3', color: '#7A4E99',
+          id: 3, leg: 's4l', date: '14/7', short: 'יום 3', color: '#8E24AA',
           title: 'Plan de la Lai ‏←‏ Col du Grand Fond ‏←‏ Refuge de Presset',
           start: 'Refuge du Plan de la Lai (1,818 מ׳)', end: 'Refuge de Presset (2,514 מ׳)', endElev: 2514,
           capacity: '30 מיטות ב-5 דורמים (FFCAM)',
@@ -2383,7 +2397,7 @@
           chips: ['שיא הגובה: 2,671 מ׳', 'FFCAM — לבדוק מתחילת ינואר', 'שקיעה על Pierra Menta']
         },
         {
-          id: 4, leg: 's5', date: '15/7', short: 'יום 4', color: '#1B7A8C',
+          id: 4, leg: 's5', date: '15/7', short: 'יום 4', color: '#0077C8',
           title: 'Refuge de Presset ‏←‏ Lac d’Amour ‏←‏ Refuge de la Coire',
           start: 'Refuge de Presset (2,514 מ׳)', end: 'Refuge de la Coire (2,059 מ׳)', endElev: 2059,
           capacity: 'עד 38 מקומות · ב-26.12.2026 הופיעו 36 פנויים ללילה הזה',
@@ -2393,7 +2407,7 @@
           chips: ['52 € חצי פנסיון', 'הזמנה אונליין פתוחה', 'היום הקצר ביותר']
         },
         {
-          id: 5, leg: 'c5', date: '16/7', short: 'יום 5', color: '#465F73',
+          id: 5, leg: 'c5', date: '16/7', short: 'יום 5', color: '#3949AB',
           title: 'Refuge de la Coire ‏←‏ Lac de Saint-Guérin ‏←‏ Arêches',
           start: 'Refuge de la Coire (2,059 מ׳)', end: 'Arêches (~1,030 מ׳)', endElev: 1030,
           capacity: 'חזרה לרכב',
@@ -2681,12 +2695,12 @@
         return { km: Math.round(sum('distance')), up: Math.round(sum('dPlus') / 50) * 50 };
       }
       // Full route as [lat, lon, elev, name, stageId]
-      function buildRoute() {
+      function buildRoute(dir = direction) {
         const pts = [];
-        STAGES.forEach(s => {
+        OPTIONS[dir].stages.forEach(s => {
           const leg = variantKey(s, 'leg');
           let track = TRACKS[leg];
-          if (direction === 'rev' && leg !== 'r1') track = track.slice().reverse();
+          if (dir === 'rev' && leg !== 'r1') track = track.slice().reverse();
           track.forEach((p, i) => {
             if (i === 0 && pts.length) return;
             pts.push([p[0], p[1], p[2], p[3] || '', s.id]);
@@ -2810,6 +2824,65 @@
         return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
       }
 
+      // ================= COMPARE: short loop (ג׳) with a full route (א׳ or ב׳) =================
+      let compareOn = false;
+      const COMPARE_COLORS = { short: '#E0004D', full: '#0B57D0' };
+      const ROUTE_NAMES = { short: 'קצר', full: 'רגיל' };
+      const routeKind = dir => dir === 'loop' ? 'short' : 'full';
+      const otherDirection = () => direction === 'loop' ? 'fwd' : 'loop';
+      const isComparing = () => compareOn && currentStage === 'all';
+
+      // Parts of route a that run within 60 m of route b, and their length
+      function sharedParts(a, b) {
+        const ky = 111.2, kx = 111.2 * Math.cos(45.7 * Math.PI / 180);
+        const flat = pts => pts.map(p => [p[1] * kx, p[0] * ky]);
+        const A = flat(a), B = flat(b);
+        const parts = [];
+        let km = 0, open = false;
+        for (let i = 1; i < A.length; i++) {
+          let near = false;
+          const mx = (A[i][0] + A[i - 1][0]) / 2, my = (A[i][1] + A[i - 1][1]) / 2;
+          for (let j = 1; j < B.length; j++) {
+            const [x, y] = B[j - 1], dx = B[j][0] - x, dy = B[j][1] - y, len = dx * dx + dy * dy;
+            const f = len ? Math.max(0, Math.min(1, ((mx - x) * dx + (my - y) * dy) / len)) : 0;
+            if (Math.hypot(mx - x - dx * f, my - y - dy * f) < 0.06) {
+              near = true;
+              break;
+            }
+          }
+          if (near) {
+            km += Math.hypot(A[i][0] - A[i - 1][0], A[i][1] - A[i - 1][1]);
+            if (!open) parts.push([[a[i - 1][0], a[i - 1][1]]]);
+            parts[parts.length - 1].push([a[i][0], a[i][1]]);
+          }
+          open = near;
+        }
+        return { km: Math.round(km), parts };
+      }
+      function compareHtml() {
+        const full = direction === 'loop' ? 'fwd' : direction;
+        const col = dir => {
+          const list = OPTIONS[dir].stages, tt = tripTotals(list), max = k => Math.max(...list.map(s => variantKey(s, k)));
+          return [`${list.length} ימים`, `${OPTIONS[dir].dates}/7`, `~${tt.km} ק״מ`, `~${tt.up.toLocaleString()} מ׳`,
+            `${max('distance')} ק״מ`, `+${max('dPlus').toLocaleString()} מ׳`, OPTIONS[dir].route.split(' ')[0]];
+        };
+        const a = col('loop'), b = col(full);
+        const head = (dir) => `<th scope="col"><span class="cmp-line" style="background:${COMPARE_COLORS[routeKind(dir)]}"></span>${ROUTE_NAMES[routeKind(dir)]} (${OPTIONS[dir].letter})</th>`;
+        return `<span class="stage-date-tag">השוואה</span>
+          <h3>קצר מול רגיל</h3>
+          <table class="cmp-table"><thead><tr><td></td>${head('loop')}${head(full)}</tr></thead><tbody>
+          ${['משך', 'תאריכים', 'מרחק', 'טיפוס', 'היום הארוך', 'הטיפוס הגדול', 'התחלה'].map((k, i) => `<tr><th scope="row">${k}</th><td>${a[i]}</td><td>${b[i]}</td></tr>`).join('')}
+          </tbody></table>
+          <p class="stage-note-text"><strong>משותף לשניהם: ~${sharedParts(buildRoute('loop'), buildRoute(full)).km} ק״מ</strong>. על המפה: פסים בשני הצבעים.</p>
+          <p class="stage-note-text"><strong>רק ברגיל:</strong> Lachat, ‏Roselette, ‏Arolles והנוף הקרוב למון בלאן.${currentVariant === 'plandelalai' ? '' : '<br><strong>רק בקצר:</strong> הרכס Crête des Gittes.'}</p>`;
+      }
+      function setCompare(on) {
+        compareOn = on;
+        const btn = document.getElementById('compareBtn');
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+
       function buildScaledProfile() {
         const pts = buildRoute();
         // Compute raw segment lengths, then scale each stage to official/realistic km
@@ -2856,6 +2929,7 @@
 
         const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
           maxZoom: 16,
+          className: 'calm-tiles',
           attribution: '© OpenTopoMap (CC-BY-SA)'
         });
         const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -2921,6 +2995,8 @@
         }
 
         let bounds = [];
+        const comparing = isComparing();
+        const casings = [];
         Object.keys(grouped).forEach(sidStr => {
           const sid = Number(sidStr);
           const stage = STAGES.find(s => s.id === sid);
@@ -2929,16 +3005,32 @@
           if (isFocus) bounds = bounds.concat(coords);
 
           const isBypass = !!stage.bypass;
+          if (isFocus) casings.push(coords);
           const line = L.polyline(coords, {
-            color: stage.color,
-            weight: isFocus ? 5 : 3,
-            opacity: isFocus ? 0.95 : 0.28,
-            dashArray: isBypass ? '8, 6' : null,
+            color: comparing ? COMPARE_COLORS[routeKind(direction)] : stage.color,
+            weight: isFocus ? 6.5 : 4,
+            opacity: isFocus ? 1 : 0.45,
+            dashArray: isBypass && !comparing ? '13, 10' : null,
             lineJoin: 'round'
           }).addTo(map);
 
           routeLayers.push(line);
         });
+        // White outline under the route
+        casings.forEach(c => routeLayers.push(L.polyline(c, { color: '#FFFFFF', weight: 11, opacity: 0.95, lineJoin: 'round', interactive: false }).addTo(map).bringToBack()));
+        if (comparing) {
+          const other = otherDirection(), path = buildRoute(other).map(p => [p[0], p[1]]);
+          const line = { lineJoin: 'round', interactive: false }, otherColor = COMPARE_COLORS[routeKind(other)];
+          // Stripes in the other colour where both routes use the same path
+          sharedParts(pts, path).parts.forEach(c => routeLayers.push(L.polyline(c, { ...line, color: otherColor, weight: 6.5, dashArray: '12, 12', lineCap: 'butt' }).addTo(map)));
+          routeLayers.push(
+            L.polyline(path, { ...line, color: otherColor, weight: 6.5 }).addTo(map).bringToBack(),
+            L.polyline(path, { ...line, color: '#FFFFFF', weight: 11 }).addTo(map).bringToBack(),
+            L.polyline(path, { weight: 24, opacity: 0, pane: 'routeHits' }).addTo(map)
+              .bindTooltip(`אפשרות ${OPTIONS[other].letter} (${ROUTE_NAMES[routeKind(other)]})`, { sticky: true, className: 'route-tip' })
+          );
+          bounds = bounds.concat(path);
+        }
         // Wide invisible lines on top, so the route is easy to hover and tap
         Object.keys(grouped).map(Number).sort((a, b) => (a === currentStage) - (b === currentStage)).forEach(sid => {
           const hit = L.polyline(grouped[sid], { weight: 24, opacity: 0, className: 'route-hit', pane: 'routeHits' }).addTo(map);
@@ -3352,6 +3444,10 @@
 
       function renderActiveStageBox() {
         const box = document.getElementById('activeStageBox');
+        if (isComparing()) {
+          box.innerHTML = compareHtml();
+          return;
+        }
         if (currentStage === 'all') {
           const totals = tripTotals(STAGES);
           const totalDist = `~${totals.km} ק״מ`;
@@ -3405,6 +3501,7 @@
 
       function setStage(stageId) {
         currentStage = stageId;
+        if (stageId !== 'all') setCompare(false);
         renderStagePills();
         renderActiveStageBox();
         renderMap();
@@ -3722,6 +3819,10 @@ ${sender}`;
         });
       }
 
+      document.getElementById('compareBtn').addEventListener('click', () => {
+        setCompare(!compareOn);
+        setStage('all');
+      });
       document.getElementById('elevAllBtn').addEventListener('click', () => setStage('all'));
 
       // ================= VARIANT TOGGLE =================
