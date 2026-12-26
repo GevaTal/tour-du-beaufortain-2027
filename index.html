@@ -746,6 +746,12 @@
       font-weight: 700;
     }
     .hut-pin.start { background: var(--pine); width: 26px; height: 26px; }
+    .access-pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 3px solid #162421; width: 34px; height: 34px; font-size: 20px; line-height: 1; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+    .access-pin.taxi { background: #F2B705; }
+    .access-pin.gondola { background: #BFEAF4; border-color: #00718C; }
+    .access-box { margin: 12px 0; font-size: 0.86rem; line-height: 1.5; }
+    .access-box p { margin: 0 0 8px; padding-right: 10px; border-right: 5px solid; }
+    .legend-row[hidden] { display: none; }
     .hut-pin.closed { background: var(--grp-red); border-radius: 4px; width: 24px; height: 24px; }
     .hut-pin.alt { background: var(--lac); }
     .hut-pin.backup { background: #C06C28; font-size: 10px; width: 22px; height: 22px; }
@@ -1807,7 +1813,7 @@
             <span class="dir-nums"></span>
             <span class="dir-line pro">חמשת הימים האחרונים של המסלול הקלאסי, ב-12–16/7, כולל כל החלק הגבוה</span>
             <span class="dir-line pro">מדלגים על Lachat ועל סוף השבוע של Étape du Tour</span>
-            <span class="dir-line con">לא מעגל: הרכב נשאר ב-Queige, וצריך מונית ל-Col du Joly בבוקר 12/7</span>
+            <span class="dir-line con">לא מעגל: בבוקר 12/7 מגיעים להתחלה במונית מ-Queige או ברכבל מ-Les Contamines</span>
           </button>
         </div>
 
@@ -1847,6 +1853,8 @@
                 <div class="legend-row"><span class="leg-x">✕</span><span>סגור (Bonhomme) או מלא (Nova ביולי)</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: var(--grp-yellow); border: 1.5px solid #162421;"></span><span>מעבר הרים / נקודת עניין</span></div>
                 <div class="legend-row"><span class="leg-line"></span><span>קטע העקיפה של Croix du Bonhomme</span></div>
+                <div class="legend-row leg-access" hidden><span class="leg-line" style="border-top:4px solid #F2B705;"></span><span>דרך 1 להתחלה: מונית מ-Queige</span></div>
+                <div class="legend-row leg-access" hidden><span class="leg-line" style="border-top:4px solid #00A0C6;"></span><span>דרך 2 להתחלה: רכבל מ-Les Contamines</span></div>
                 <div class="legend-row"><span class="leg-line" style="border-top-color:#5B3FA3;"></span><span>מסלול TMB סמוך (חפיפה ב-Col du Bonhomme)</span></div>
               </div>
             </aside>
@@ -2056,6 +2064,7 @@
               <li><strong>בתחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> (חינמי/מופחת ביולי–אוגוסט) ל-Queige, Beaufort ו-Arêches.</li>
               <li><strong>אפשרות ב׳:</strong> מתחילים ב-<strong>Arêches</strong> ומסיימים ב-Queige. לבדוק לוח אוטובוסים לשבת 10/7 או לסגור הסעה.</li>
               <li><strong>אפשרות ג׳:</strong> משאירים את הרכב ב-<strong>Queige</strong> (לאמת חניית לילה) ולוקחים מונית ל-<strong>Col du Joly</strong> בבוקר 12/7. הכביש סלול עד המעבר מצד Hauteluce. ל-<a href="https://www.gregory-vibert-taxi.com/tourisme-taxi-savoie.html" target="_blank" rel="noopener">Grégory Vibert Taxi ↗</a> יש מיניבוס ל-8. לא מצאנו אוטובוס עד המעבר, אז להזמין מראש.</li>
+              <li><strong>אפשרות ג׳, בלי רכב:</strong> לישון ב-<strong>Les Contamines</strong> ב-11/7 ולעלות בבוקר בשתי גונדולות, Montjoie ואז Signal, עד ליד Roselette. לבדוק את <a href="https://skipass.lescontamines.net/fr/horairesete" target="_blank" rel="noopener">שעות הקיץ ↗</a> של 2027. בסוף: אוטובוס מ-Queige ל-Albertville.</li>
               <li><strong>חסימות כבישים:</strong> צפויות ב-11/7 (Étape du Tour) וב-14/7 (הטור דה פראנס). לא לתכנן נסיעות באזור בימים האלה בלי לבדוק.</li>
               <li><strong>אחסון ציוד עודף:</strong> אם ממשיכים לטייל אחרי הטרק, כדאי להשאיר מזוודות במלון של לילת הפתיחה/סיום ב-Albertville או ז׳נבה.</li>
             </ul>
@@ -2410,10 +2419,10 @@
         start: 'Col du Joly (1,988 מ׳)',
         highlight: 'מתחילים גבוה, מול המון בלאן. עוברים ליד Roselette, עולים ל-Col du Bonhomme (2,329 מ׳) ויורדים לכפר השקט La Gittaz (1,660 מ׳). הנתיב הזה מדלג על Crête des Gittes, ויום המחרת ארוך.',
         highlightLai: 'מתחילים גבוה, מול המון בלאן, וממשיכים אל המרפסת הדרמטית של Crête des Gittes (2,538 מ׳) ולירידה ל-Plan de la Lai.',
-        note: 'מונית מ-Queige ל-Col du Joly בבוקר, ולצאת עד 8:00 בערך: יש כ-8 שעות הליכה, בלי הפסקות. דרך Plan de la Lai היום הזה ארוך יותר (כ-20 ק״מ), אבל יום 2 מתקצר מכ-17 ק״מ לכ-10 ק״מ.'
+        note: 'במונית מ-Queige: לצאת מ-Col du Joly עד 8:00 בערך, כי יש כ-8 שעות הליכה בלי הפסקות. ברכבל מ-Les Contamines: מתחילים ב-9:45 בערך ליד Roselette, עם כ-7 שעות הליכה, אז להודיע ל-Gittaz שמגיעים לקראת 18:00. דרך Plan de la Lai היום הזה ארוך יותר (כ-20 ק״מ), אבל יום 2 מתקצר מכ-17 ק״מ לכ-10 ק״מ.'
       });
       Object.assign(STAGES_SHORT[4], {
-        highlight: 'יום סיום ירוק עם נופים אחרונים על רכס הביפורטיין וירידה ארוכה (כ-1,950 מ׳) אל Queige, שם מחכה הרכב.'
+        highlight: 'יום סיום ירוק עם נופים אחרונים על רכס הביפורטיין וירידה ארוכה (כ-1,950 מ׳) אל Queige.'
       });
 
       const REFUGES = [
@@ -2602,6 +2611,18 @@
       // Short option, day 1: from Col du Joly, then the same way as day 3 of the classic route
       const fromJoly = [[...TRACKS.s2[150].slice(0, 3), 'Col du Joly'], ...TRACKS.s2.slice(151)];
       ['g', 'l', 'c'].forEach(v => { TRACKS['j3' + v] = fromJoly.concat(TRACKS['s3' + v].slice(1)); });
+      // Option ג׳: two ways to the start. Road from OSRM, gondolas and path from OpenStreetMap: [lat, lon]
+      const ACCESS_COLORS = { taxi: '#F2B705', gondola: '#00A0C6' };
+      const ACCESS = {
+        road: [[45.71926,6.4595],[45.71867,6.46103],[45.71813,6.46139],[45.71705,6.46145],[45.71685,6.46099],[45.71701,6.45976],[45.71778,6.45885],[45.71773,6.45829],[45.71676,6.46002],[45.71686,6.46252],[45.71739,6.46544],[45.71601,6.46792],[45.71483,6.47159],[45.71528,6.47511],[45.71589,6.47617],[45.71617,6.47837],[45.71437,6.48161],[45.71531,6.48324],[45.71658,6.48433],[45.71738,6.48785],[45.71703,6.49066],[45.71774,6.49235],[45.71822,6.49465],[45.7188,6.49552],[45.71858,6.49892],[45.71703,6.50516],[45.7178,6.5074],[45.7181,6.50975],[45.72007,6.51605],[45.72017,6.52026],[45.72095,6.52159],[45.72224,6.52176],[45.72309,6.52285],[45.72417,6.52532],[45.72471,6.52772],[45.72691,6.53269],[45.72669,6.53482],[45.72575,6.53644],[45.72515,6.53886],[45.72532,6.54087],[45.72651,6.54308],[45.72682,6.54474],[45.72676,6.54592],[45.72735,6.54941],[45.72685,6.55066],[45.72697,6.55381],[45.72717,6.5538],[45.72771,6.5512],[45.72791,6.55125],[45.72761,6.55473],[45.72724,6.55597],[45.72827,6.55402],[45.72866,6.55043],[45.72921,6.55007],[45.72886,6.55062],[45.72891,6.55241],[45.72927,6.555],[45.72945,6.56203],[45.7297,6.56215],[45.73031,6.55499],[45.73218,6.55155],[45.73165,6.54608],[45.73177,6.54455],[45.73136,6.54301],[45.73228,6.54059],[45.73175,6.54286],[45.73356,6.54774],[45.73339,6.54984],[45.73429,6.55138],[45.73397,6.55238],[45.7338,6.55634],[45.73302,6.55791],[45.73267,6.56109],[45.73467,6.56402],[45.73671,6.56487],[45.73822,6.56604],[45.73932,6.56826],[45.74108,6.56993],[45.74311,6.57087],[45.74508,6.573],[45.74622,6.57427],[45.74789,6.57843],[45.74899,6.57897],[45.74853,6.58],[45.74922,6.58333],[45.75457,6.59241],[45.75521,6.59443],[45.75588,6.5952],[45.75551,6.59671],[45.75682,6.60043],[45.7577,6.60159],[45.75832,6.60351],[45.75965,6.60507],[45.76129,6.60852],[45.76098,6.60905],[45.76102,6.61075],[45.76178,6.61361],[45.76325,6.61672],[45.76381,6.6171],[45.76471,6.61868],[45.76606,6.61982],[45.76766,6.62038],[45.76849,6.62138],[45.76932,6.62136],[45.76987,6.62084],[45.77013,6.62162],[45.77187,6.62386],[45.77206,6.62306],[45.77263,6.62378],[45.77327,6.62499],[45.77371,6.62861],[45.77452,6.63093],[45.77542,6.63274],[45.77514,6.63011],[45.77582,6.6324],[45.77627,6.6329],[45.77611,6.63356],[45.77667,6.63874],[45.77712,6.63519],[45.77739,6.63776],[45.77838,6.63878],[45.77905,6.6405],[45.77822,6.63714],[45.77849,6.63362],[45.77981,6.63858],[45.78123,6.64004],[45.7815,6.64203],[45.78295,6.6436],[45.78575,6.64473],[45.78559,6.64724],[45.7849,6.64733],[45.7845,6.6479],[45.78425,6.65041],[45.78267,6.65124],[45.78195,6.65264],[45.7823,6.65381],[45.78227,6.65605],[45.78368,6.65887],[45.78204,6.65875],[45.78161,6.66137],[45.78112,6.66106],[45.78017,6.66143],[45.77823,6.66033],[45.77552,6.6606],[45.77548,6.66089],[45.77732,6.66198],[45.77533,6.66207],[45.77479,6.66384],[45.77343,6.66634],[45.77338,6.66816],[45.77424,6.66678],[45.77399,6.66882],[45.7746,6.67151],[45.77494,6.66998],[45.77562,6.66939],[45.77687,6.6673],[45.77771,6.66813],[45.77911,6.67198],[45.78092,6.67211],[45.78146,6.67309],[45.78374,6.67339],[45.7839,6.67401]],
+        montjoie: [[45.81149,6.72299],[45.81076,6.72218],[45.81001,6.72133],[45.80953,6.72079],[45.80899,6.72018],[45.80824,6.71934],[45.80688,6.7178],[45.80619,6.71702],[45.80537,6.7161],[45.80424,6.71482],[45.8031,6.71354]],
+        signal: [[45.80285,6.71325],[45.80259,6.71293],[45.80202,6.71225],[45.80114,6.71119],[45.8008,6.71079],[45.80044,6.71036],[45.79928,6.70895],[45.79848,6.708],[45.79767,6.70702],[45.79654,6.70567],[45.79553,6.70445],[45.79429,6.70296],[45.79382,6.70239],[45.7921,6.70033],[45.79128,6.69935],[45.78989,6.69767],[45.78946,6.69715],[45.78828,6.69574],[45.78741,6.6947],[45.78718,6.69441]],
+        walk: [[45.78718,6.69441],[45.7872,6.69458],[45.78703,6.69438],[45.78699,6.69445],[45.78664,6.69376],[45.7861,6.69371],[45.78545,6.69316],[45.78452,6.6926],[45.78431,6.69261],[45.78411,6.69277],[45.78346,6.69263],[45.78318,6.69233],[45.78279,6.6922],[45.78234,6.69185],[45.78197,6.69137],[45.78123,6.69167],[45.78109,6.69199]]
+      };
+      const ACCESS_TEXT = {
+        taxi: '<strong>מונית מ-Queige:</strong> ~32 ק״מ, כ-50 דקות עד Col du Joly. איסוף ב-6:45 בערך, ומתחילים ללכת לפני 8:00. מתאים אם יש רכב: הוא מחכה ב-Queige בסוף.',
+        gondola: '<strong>רכבל מ-Les Contamines:</strong> שתי גונדולות, Montjoie ואז Signal, ועוד 0.8 ק״מ כמעט ישרים ל-Roselette. מתחילים ללכת ב-9:45 בערך, ומדלגים על 1.9 ק״מ הראשונים. מתאים בלי רכב. ב-2026: ‏27/6–30/8, ‏Montjoie מ-8:45, ‏Signal מ-9:15. זמני 2027 טרם פורסמו.'
+      };
       // [km, ascent m, descent m], measured along the full-resolution tracks
       const LEG_STATS = {"s1": [14.8, 1250, 280], "s2": [21.3, 990, 680], "s3g": [14.1, 990, 1210], "s3l": [18.5, 1240, 1290], "s3c": [16.6, 1120, 1420], "s4g": [17.1, 1480, 630], "s4l": [9.8, 850, 160], "s4c": [11.0, 1150, 200], "s5": [7.4, 300, 750], "s6": [13.6, 700, 860], "s7": [16.0, 640, 1950], "r1": [7.7, 1100, 240], "j3g": [15.9, 1000, 1340], "j3l": [20.3, 1250, 1420], "j3c": [18.4, 1130, 1550]};
 
@@ -3025,6 +3046,25 @@
           );
           bounds = bounds.concat(path);
         }
+        // Option ג׳: the two ways to the start
+        const showAccess = direction === 'short' && !comparing && (currentStage === 'all' || currentStage === 1);
+        document.querySelectorAll('.leg-access').forEach(e => { e.hidden = !showAccess; });
+        if (showAccess) {
+          const draw = (path, kind, dash) => {
+            routeLayers.push(
+              L.polyline(path, { color: '#162421', weight: 7, opacity: 0.85, lineJoin: 'round', interactive: false }).addTo(map).bringToBack(),
+              L.polyline(path, { color: ACCESS_COLORS[kind], weight: 4, opacity: 1, dashArray: dash, lineJoin: 'round', className: 'access-line' }).addTo(map).bindPopup(`<div class="meta">${ACCESS_TEXT[kind]}</div>`)
+            );
+          };
+          draw(ACCESS.road, 'taxi', null);
+          draw(ACCESS.montjoie, 'gondola', null);
+          draw(ACCESS.signal, 'gondola', null);
+          draw(ACCESS.walk, 'gondola', '3, 7');
+          const pin = (at, icon, kind, title) => L.marker(at, { icon: makeIcon(icon, 'access-pin ' + kind, 34), zIndexOffset: 500, title }).bindPopup(`<h4>${title}</h4><div class="meta">${ACCESS_TEXT[kind]}</div>`).addTo(markerLayer);
+          pin(ACCESS.road[Math.round(ACCESS.road.length * 0.45)], '🚕', 'taxi', 'דרך 1: מונית');
+          pin(ACCESS.montjoie[0], '🚡', 'gondola', 'דרך 2: רכבל');
+          bounds = bounds.concat(ACCESS.montjoie, currentStage === 'all' ? ACCESS.road : []);
+        }
         // Wide invisible lines on top, so the route is easy to hover and tap
         Object.keys(grouped).map(Number).sort((a, b) => (a === currentStage) - (b === currentStage)).forEach(sid => {
           const hit = L.polyline(grouped[sid], { weight: 24, opacity: 0, className: 'route-hit', pane: 'routeHits' }).addTo(map);
@@ -3059,7 +3099,7 @@
           nightPin('arolles', 45.6571, 6.5335, 'Refuge des Arolles', '1,900 מ׳ · 20 מיטות (גיבוי: l’Alpage)')
         ].filter(Boolean);
         if (direction === 'short') {
-          hutMarkers.push({ lat: 45.78392, lon: 6.67401, label: 'S', cls: 'hut-pin start', size: 26, title: 'Col du Joly — התחלה', meta: '1,988 מ׳ · מונית מ-Queige בבוקר 12/7 · מסעדה במעבר' });
+          hutMarkers.push({ lat: 45.78392, lon: 6.67401, label: 'S', cls: 'hut-pin start', size: 26, title: 'Col du Joly — התחלה', meta: '1,988 מ׳ · מגיעים במונית מ-Queige · מסעדה במעבר' });
         }
         if (direction === 'rev') {
           hutMarkers.push({ lat: 45.6865, lon: 6.5690, label: 'S', cls: 'hut-pin start', size: 26, title: 'Arêches — התחלה', meta: '~1,030 מ׳ · הסעה או אוטובוס דרך Beaufort' });
@@ -3152,7 +3192,7 @@
 
         if (bounds.length > 0) {
           map.invalidateSize({ animate: false });
-          map.fitBounds(L.latLngBounds(bounds).pad(0.16));
+          map.fitBounds(L.latLngBounds(bounds).pad(showAccess && currentStage === 1 ? 0.05 : 0.16), { animate: false });
         }
       }
 
@@ -3451,6 +3491,7 @@
         });
       }
 
+      const accessBox = () => direction === 'short' ? `<div class="access-box"><p style="border-color:${ACCESS_COLORS.taxi}">${ACCESS_TEXT.taxi}</p><p style="border-color:${ACCESS_COLORS.gondola}">${ACCESS_TEXT.gondola}</p></div>` : '';
       function renderActiveStageBox() {
         const box = document.getElementById('activeStageBox');
         if (isComparing()) {
@@ -3461,7 +3502,7 @@
           const totals = tripTotals(STAGES);
           const totalDist = `~${totals.km} ק״מ`;
           const totalPlus = `~${totals.up.toLocaleString()} מ׳`;
-          const vText = (direction === 'short' ? '<strong>5 ימים, בלי לחזור לנקודת ההתחלה:</strong> ימים 3–7 של המסלול הקלאסי. הרכב נשאר ב-Queige, ומונית לוקחת ל-Col du Joly בבוקר 12/7.<br>' : '') + (currentVariant === 'gittaz'
+          const vText = (direction === 'short' ? '<strong>5 ימים, בלי לחזור לנקודת ההתחלה:</strong> ימים 3–7 של המסלול הקלאסי. יש שתי דרכים להתחלה, ושתיהן על המפה.<br>' : '') + (currentVariant === 'gittaz'
             ? '<strong>לינה ב-Refuge de la Gittaz:</strong> 40 מקומות, 58 €, ואפשר לפנות כבר עכשיו. החיסרון: יום ארוך בין Gittaz ל-Presset, ומדלגים על Crête des Gittes.'
             : currentVariant === 'chapieux'
             ? '<strong>חלופת Les Chapieux:</strong> שימו לב — כל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! שווה לבדוק ביטולים במייל או לרדת בשאטל ל-Bourg-Saint-Maurice.'
@@ -3476,6 +3517,7 @@
               <div class="mini-stat"><div class="v">${STAGES.length - 1} לילות</div><div class="k">בבקתות הרים</div></div>
             </div>
             <p class="stage-note-text">${vText}</p>
+            ${accessBox()}
             <div class="stage-warn danger">כל חלופות הלינה מסומנות בכתום/אדום על המפה — לחצו עליהן לפרטים!</div>
           `;
           return;
@@ -3501,6 +3543,7 @@
             <div class="mini-stat"><div class="v" style="color:var(--grp-red);">-${dm.toLocaleString()} מ׳</div><div class="k">ירידה מצטברת</div></div>
           </div>
           <p class="stage-note-text">${hl}</p>
+          ${s.id === 1 ? accessBox() : ''}
           <p class="stage-note-text" style="font-size:0.82rem;color:var(--ink-muted);"><strong>קיבולת לינה:</strong> ${cap}</p>
           ${s.warn ? `<div class="stage-warn ${s.warnType === 'danger' ? 'danger' : ''}">${s.warn}</div>` : ''}
         `;
@@ -4072,7 +4115,7 @@ ${sender}`;
                 <ul>
                   <li><strong>א׳ (קלאסי, מ-Queige):</strong> מעגל שלם, אבל ב-10–11/7 אתם ליד Les Saisies, שבה מסתיים Étape du Tour עם 16,000 רוכבים.</li>
                   <li><strong>ב׳ (הפוך, מ-Arêches):</strong> רחוקים משם ב-11/7, ומגיעים ל-Lachat יום אחרי שלב הטור דה פראנס (14/7). לא מעגל: צריך הסעה ל-Arêches.</li>
-                  <li><strong>ג׳ (5 ימים, 12–16/7):</strong> מ-Col du Joly ל-Queige, כ-70 ק״מ: חמשת הימים האחרונים של א׳. הרכב נשאר ב-Queige, וצריך מונית ל-Col du Joly.</li>
+                  <li><strong>ג׳ (5 ימים, 12–16/7):</strong> מ-Col du Joly ל-Queige, כ-70 ק״מ: חמשת הימים האחרונים של א׳. מגיעים להתחלה במונית מ-Queige או ברכבל מ-Les Contamines.</li>
                 </ul>`,
               actions: [
                 { label: 'הצג אפשרות א׳', run: () => { setDirection('fwd'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
@@ -4293,7 +4336,7 @@ ${sender}`;
           intents.push({
             score: transScore + 2,
             build: () => ({
-              html: `<p><strong>איך מגיעים</strong> (אפשרות א׳: מתחילים ומסיימים ב-Queige; אפשרות ב׳: מתחילים ב-Arêches ומסיימים ב-Queige; אפשרות ג׳: רכב ב-Queige, מונית ל-Col du Joly, סיום ב-Queige):</p>
+              html: `<p><strong>איך מגיעים</strong> (אפשרות א׳: מתחילים ומסיימים ב-Queige; אפשרות ב׳: מתחילים ב-Arêches ומסיימים ב-Queige; אפשרות ג׳: מונית מ-Queige ל-Col du Joly או רכבל מ-Les Contamines, סיום ב-Queige):</p>
                 <ul>
                   <li><strong>הכי נוח ל-8:</strong> מיניבוס / טרנספר פרטי משדה <strong>ז׳נבה (GVA)</strong> או <strong>ליון (LYS)</strong> ישירות ל-Queige או Beaufort (≈110–140 € לאדם הלוך-חזור).</li>
                   <li><strong>תחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> ביולי–אוגוסט.</li>
