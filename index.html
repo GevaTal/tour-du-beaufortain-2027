@@ -1284,9 +1284,248 @@
       .subnav-meta .hide-sm { display: none; }
     }
 
+    /* ================= TRIP GUIDE AGENT ================= */
+    .agent-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 1500;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(22, 36, 33, 0.3);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .agent-fab:hover {
+      background: var(--lac-dark);
+      transform: translateY(-2px);
+    }
+    .agent-fab-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--grp-yellow);
+      flex-shrink: 0;
+    }
+
+    .agent-drawer {
+      position: fixed;
+      bottom: 78px;
+      left: 20px;
+      z-index: 1600;
+      width: min(410px, calc(100vw - 24px));
+      height: min(580px, calc(100vh - 108px));
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 48px rgba(22, 36, 33, 0.28);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .agent-drawer.open {
+      display: flex;
+    }
+
+    .agent-header {
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .agent-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .agent-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .agent-header small {
+      display: block;
+      font-size: 0.74rem;
+      color: #B6CBC5;
+    }
+    .agent-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .agent-icon-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .agent-icon-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .agent-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      background: #F4F6F5;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .agent-msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+    .agent-msg.user {
+      align-self: flex-start;
+      background: var(--lac);
+      color: #FFFFFF;
+      border-bottom-right-radius: 3px;
+    }
+    .agent-msg.bot {
+      align-self: flex-end;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 3px;
+      box-shadow: 0 1px 2px rgba(22,36,33,0.04);
+    }
+    .agent-msg.bot p { margin: 0 0 6px; }
+    .agent-msg.bot p:last-child { margin-bottom: 0; }
+    .agent-msg.bot ul { margin: 4px 0 6px; padding-right: 18px; }
+    .agent-msg.bot li + li { margin-top: 3px; }
+    .agent-msg.bot a { color: var(--lac-dark); font-weight: 600; }
+
+    .agent-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .agent-act-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 122, 140, 0.35);
+      background: var(--lac-soft);
+      color: var(--lac-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .agent-act-btn:hover {
+      background: var(--lac);
+      color: #FFFFFF;
+    }
+
+    .agent-suggestions {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--line);
+      background: #FAFBFB;
+      scrollbar-width: none;
+    }
+    .agent-suggestions::-webkit-scrollbar { display: none; }
+    .agent-chip {
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .agent-chip:hover {
+      border-color: var(--lac);
+      color: var(--lac-dark);
+    }
+
+    .agent-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .agent-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-size: 0.9rem;
+      background: var(--bg-paper);
+      color: var(--ink);
+    }
+    .agent-input:focus {
+      background: #FFFFFF;
+    }
+    .agent-send {
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .agent-send:hover {
+      background: var(--lac);
+    }
+
+    .agent-foot {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      padding: 0 10px 7px;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 640px) {
+      .agent-fab {
+        bottom: 14px;
+        left: 14px;
+        padding: 10px 15px;
+        font-size: 0.86rem;
+      }
+      .agent-drawer {
+        left: 8px;
+        right: 8px;
+        bottom: 66px;
+        width: auto;
+        height: min(72vh, 560px);
+      }
+    }
+
     /* Print */
     @media print {
-      .subnav, .hero-actions, .map-toolbar, .btn-row, .toast, .share-pill { display: none !important; }
+      .subnav, .hero-actions, .map-toolbar, .btn-row, .toast, .share-pill, .agent-fab, .agent-drawer { display: none !important; }
       body { background: #FFFFFF; }
       .hero { background: #162421 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .stage-details { display: block !important; }
@@ -1480,19 +1719,19 @@
 
         <div class="booking-timeline">
           <div class="bt-step urgent">
+            <div class="when">כבר פתוח! (מאוקטובר 2026)</div>
+            <h4>Auberge-Refuge de la Nova</h4>
+            <p>נפתחה כבר ב-<strong>15 באוקטובר 2026</strong> (חלק מ-TMB). לבדוק ולהזמין <strong>מיד</strong> לפני שמתמלא, במיוחד בגלל סגירת Croix du Bonhomme!</p>
+          </div>
+          <div class="bt-step">
             <div class="when">עכשיו – ינואר 2027</div>
-            <h4>סוגרים מסלול ושולחים גישושים</h4>
-            <p>שואלים כל בקתה פרטית מתי נפתחת ההרשמה ל-2027 לקבוצה של 8 (ובודקים Auberge de la Nova כבר פתוחה/נפתחת מוקדם).</p>
+            <h4>Roselette ובדיקת פרטיות</h4>
+            <p>לבדוק זמינות קיץ 2027 ב-<strong>Roselette</strong> (1.6–30.9.2027) ולשלוח מייל גישוש ל-Lachat, La Coire, Arolles ו-l’Alpage לקבוצה של 8.</p>
           </div>
           <div class="bt-step">
-            <div class="when">פברואר – מרץ 2027</div>
-            <h4>גל ההזמנות הראשון</h4>
-            <p>סוגרים את הבקתות הפרטיות הקטנות (Roselette, Coire, Arolles / Alpage, Lachat) — צוואר הבקבוק הכי קריטי ל-8.</p>
-          </div>
-          <div class="bt-step">
-            <div class="when">מרץ – אפריל 2027</div>
-            <h4>פתיחת FFCAM (Presset &amp; Lai)</h4>
-            <p>תופסים מיד 8 מיטות ב-Refuge de Presset (30 מיטות בלבד!) דרך אתר FFCAM, לפני שחופשת 14/7 מתמלאת.</p>
+            <div class="when">תחילת פברואר – מרץ 2027</div>
+            <h4>פתיחת FFCAM (Lai &amp; Presset)</h4>
+            <p><strong>Plan de la Lai</strong> נפתחת אונליין בתחילת <strong>פברואר 2027</strong>. <strong>Refuge de Presset</strong> (30 מיטות!) נפתחת ברבעון הראשון — לתפוס מיד.</p>
           </div>
           <div class="bt-step done-color">
             <div class="when">יוני – תחילת יולי 2027</div>
@@ -1700,6 +1939,47 @@
       <div>מומלץ לאמת זמינות, תאריכי פתיחה ומחירים ישירות מול הבקתות לפני ביצוע הזמנה.</div>
     </div>
   </footer>
+
+  <!-- TRIP GUIDE AGENT -->
+  <button type="button" class="agent-fab" id="agentFab" aria-expanded="false" aria-controls="agentDrawer">
+    <span class="agent-fab-dot" aria-hidden="true"></span>
+    <span>שאל את מדריך המסלול</span>
+  </button>
+
+  <aside class="agent-drawer" id="agentDrawer" role="dialog" aria-label="מדריך המסלול האינטראקטיבי">
+    <div class="agent-header">
+      <div class="agent-header-title">
+        <span class="grp-blaze" aria-hidden="true"><span class="y"></span><span class="r"></span></span>
+        <div>
+          <h3>מדריך טור דה ביפורטיין</h3>
+          <small>עונה מכל נתוני הטיול והבקתות ל-2027</small>
+        </div>
+      </div>
+      <div class="agent-header-actions">
+        <button type="button" class="agent-icon-btn" id="agentClearBtn" title="נקה שיחה">נקה</button>
+        <button type="button" class="agent-icon-btn" id="agentCloseBtn" aria-label="סגור חלון">✕</button>
+      </div>
+    </div>
+
+    <div class="agent-messages" id="agentMessages" aria-live="polite"></div>
+
+    <div class="agent-suggestions" id="agentSuggestions">
+      <button type="button" class="agent-chip" data-q="מתי אפשר להתחיל להזמין בקתות?">מתי מזמינים?</button>
+      <button type="button" class="agent-chip" data-q="איזה בקתות לא מקבלות אשראי או חשמל?">אשראי וחשמל</button>
+      <button type="button" class="agent-chip" data-q="מה החלופה ל-Croix du Bonhomme?">עקיפת Bonhomme</button>
+      <button type="button" class="agent-chip" data-q="מה המצב של שלג בתחילת יולי?">שלג ביולי</button>
+      <button type="button" class="agent-chip" data-q="כמה עולה הטיול לפי המחשבון?">כמה עולה?</button>
+      <button type="button" class="agent-chip" data-q="מה היום הכי קשה והכי ארוך?">היום הכי קשה</button>
+      <button type="button" class="agent-chip" data-q="איך מגיעים משדה התעופה ל-Queige?">הגעה והסעות</button>
+      <button type="button" class="agent-chip" data-q="מה חשוב להביא בציוד?">ציוד חובה</button>
+    </div>
+
+    <form class="agent-form" id="agentForm">
+      <input type="text" class="agent-input" id="agentInput" placeholder="שאלו על יום, בקתה, תקציב, שלג, הזמנות..." autocomplete="off">
+      <button type="submit" class="agent-send">שלח</button>
+    </form>
+    <div class="agent-foot">מבוסס על כל נתוני המסלול, הבקתות והמחשבון שבאתר (ללא שליחת מידע החוצה)</div>
+  </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1926,7 +2206,7 @@
           website: 'https://refugelanova.com/',
           email: 'info@refugelanova.com',
           phone: '+33 9 82 12 64 35',
-          openingHint: 'נפתח מוקדם (חלק מ-TMB)! לבדוק מיד',
+          openingHint: 'כבר פתוחה מאז 15.10.2026! (TMB)',
           defaultStatus: 'not_open',
           closed: false
         },
@@ -1942,7 +2222,7 @@
           website: 'https://chaletplandelalai.ffcam.fr/',
           email: '',
           phone: '+33 4 79 89 07 78',
-          openingHint: 'FFCAM — מרץ–אפריל',
+          openingHint: 'FFCAM — תחילת פברואר 2027 (אונליין)',
           defaultStatus: 'not_open',
           closed: false
         },
@@ -1958,7 +2238,7 @@
           website: 'https://refugedepresset.ffcam.fr/',
           email: 'refugedepresset@ffcam.fr',
           phone: '+33 6 87 54 09 18',
-          openingHint: 'FFCAM — קריטי! מרץ–אפריל',
+          openingHint: 'FFCAM — רבעון 1 של 2027 (קריטי!)',
           defaultStatus: 'not_open',
           closed: false
         },
@@ -2924,6 +3204,533 @@ ${sender}`;
         });
         navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
       }, { passive: true });
+
+      // ================= TRIP GUIDE AGENT =================
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function normalizeQuery(q) {
+        return q.toLowerCase()
+          .replace(/["'״׳.,?!:;()[\]{}]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function scoreTerms(text, terms) {
+        let score = 0;
+        for (const t of terms) {
+          if (typeof t === 'string') {
+            if (text.includes(t)) score += t.includes(' ') ? 4 : 2;
+          } else {
+            if (t.re.test(text)) score += t.w || 3;
+          }
+        }
+        return score;
+      }
+
+      function switchVariantUI(variant) {
+        currentVariant = variant;
+        document.querySelectorAll('.variant-toggle button').forEach(b => {
+          b.classList.toggle('active', b.dataset.variant === variant);
+        });
+        renderActiveStageBox();
+        renderMap();
+        renderElevation();
+        renderStagesList();
+      }
+
+      function jumpToEmailFor(refugeId) {
+        const sel = document.getElementById('emRefuge');
+        if (sel && EMAIL_REFUGES.some(r => r.id === refugeId)) {
+          sel.value = refugeId;
+          sel.dispatchEvent(new Event('change'));
+        }
+        document.getElementById('tools-section').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function buildStageAnswer(stageId) {
+        const s = STAGES.find(x => x.id === stageId);
+        const isAlt = currentVariant === 'plandelalai';
+        const title = (isAlt && s.titleAlt) ? s.titleAlt : s.title;
+        const dist = (isAlt && s.distanceAlt) ? s.distanceAlt : s.distance;
+        const dp = (isAlt && s.dPlusAlt) ? s.dPlusAlt : s.dPlus;
+        const dm = (isAlt && s.dMinusAlt) ? s.dMinusAlt : s.dMinus;
+        const hrs = (isAlt && s.hoursAlt) ? s.hoursAlt : s.hours;
+        const end = (isAlt && s.endAlt) ? s.endAlt : s.end;
+        const cap = (isAlt && s.capacityAlt) ? s.capacityAlt : s.capacity;
+        const hl = (isAlt && s.highlightAlt) ? s.highlightAlt : s.highlight;
+        let html = `<p><strong>${s.short} (${s.date}/2027): ${escapeHtml(title)}</strong></p>
+          <ul>
+            <li>מרחק: <strong>${dist} ק״מ</strong> (${hrs})</li>
+            <li>טיפוס / ירידה: <strong>+${dp.toLocaleString()} מ׳</strong> / <strong>-${dm.toLocaleString()} מ׳</strong></li>
+            <li>לינה: ${escapeHtml(end)} — ${escapeHtml(cap)}</li>
+          </ul>
+          <p>${escapeHtml(hl)}</p>`;
+        if (s.warn) html += `<p><strong>שים לב:</strong> ${escapeHtml(s.warn)}</p>`;
+        return {
+          html,
+          actions: [
+            { label: `הצג יום ${s.id} במפה`, run: () => { setStage(s.id); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+            { label: 'פתח בתוכנית היומית', run: () => { setStage(s.id); document.getElementById('stages-section').scrollIntoView({ behavior: 'smooth' }); } }
+          ]
+        };
+      }
+
+      function answerQuestion(rawQ) {
+        const q = normalizeQuery(rawQ);
+        if (!q) return null;
+
+        // Greetings / thanks
+        if (/^(היי|שלום|אהלן|בוקר טוב|ערב טוב|מה קורה|hello|hi|bonjour)$/.test(q)) {
+          return {
+            html: '<p>היי! אני מדריך הטור דה ביפורטיין של הקבוצה. אפשר לשאול אותי על <strong>מתי להזמין</strong>, כל אחד מ-7 הימים, קיבולת בקתות, מזומן וחשמל, שלג ביולי, תקציב, הגעה מ-GVA/LYS, תזונה או ציוד.</p>',
+            actions: []
+          };
+        }
+        if (/^(תודה|תודה רבה|אחלה|מעולה|סבבה|thanks|merci)/.test(q)) {
+          return {
+            html: '<p>בשמחה! אם צריך עוד משהו על המסלול, הבקתות או הלוגיסטיקה — אני כאן.</p>',
+            actions: []
+          };
+        }
+
+        const intents = [];
+
+        // Specific Stage matching (day 1-7 or exact dates or hut names)
+        const stageMatchers = [
+          { id: 1, re: /(יום 1|יום א |יום ראשון|10\/7|10 ביולי|lachat|לאשט|סאיזי|saisies)/ },
+          { id: 2, re: /(יום 2|יום ב |יום שני|11\/7|11 ביולי|roselette|רוזלט|clocher|joly|גולי)/ },
+          { id: 3, re: /(יום 3|יום ג |יום שלישי|12\/7|12 ביולי|chapieux|שאפיו|nova|נובה|plan de la lai|פלאן דה לה ליי|gittes)/ },
+          { id: 4, re: /(יום 4|יום ד |יום רביעי|13\/7|13 ביולי|presset|פרסט|grand fond|גרנד פונד|pierra menta|פיארה)/ },
+          { id: 5, re: /(יום 5|יום ה |יום חמישי|14\/7|14 ביולי|coire|קואר|bresson|lac d ?amour|לאק דאמור|בסטיליה)/ },
+          { id: 6, re: /(יום 6|יום ו |יום שישי|15\/7|15 ביולי|arolles|ארול|alpage|אלפאז|saint guerin|סן גרן|גשר תלוי)/ },
+          { id: 7, re: /(יום 7|יום ז |יום שבת|16\/7|16 ביולי)/ }
+        ];
+
+        // Booking opening dates
+        const bookingScore = scoreTerms(q, [
+          'מתי', 'להזמין', 'הזמנ', 'נפתח', 'פתיחה', 'מוקדם', 'ffcam', 'הרשמה', 'לתפוס', 'booking', 'reserve', 'open', 'when'
+        ]);
+        if (bookingScore >= 2) {
+          intents.push({
+            score: bookingScore + (q.includes('מתי') ? 3 : 0),
+            build: () => ({
+              html: `<p><strong>מתי אפשר להתחיל להזמין לקיץ 2027?</strong></p>
+                <ul>
+                  <li><strong>Auberge de la Nova (Les Chapieux):</strong> <u>כבר פתוחה!</u> נפתחה ב-15 באוקטובר 2026 (חלק מ-TMB) — להיכנס לבדוק מיד.</li>
+                  <li><strong>Roselette:</strong> עונת 1.6–30.9.2027 מנוהלת ב-laroselette.com / monrefugepaysdumontblanc.com — לבדוק כבר עכשיו.</li>
+                  <li><strong>Plan de la Lai (FFCAM):</strong> פתיחה אונליין ב<strong>תחילת פברואר 2027</strong>.</li>
+                  <li><strong>Refuge de Presset (FFCAM, 30 מיטות!):</strong> נפתחת ברבעון הראשון (פברואר–מרץ) ב-refugedepresset.ffcam.fr.</li>
+                  <li><strong>Lachat, La Coire, Arolles, l’Alpage:</strong> לרוב פברואר–אפריל — מומלץ לשלוח מייל גישוש כבר עכשיו לקבוצה של 8.</li>
+                </ul>`,
+              actions: [
+                { label: 'לטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) },
+                { label: 'צור מייל בצרפתית', run: () => document.getElementById('tools-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Croix du Bonhomme closure / alternatives
+        const bonhommeScore = scoreTerms(q, [
+          'bonhomme', 'בונהום', 'בונום', 'סגור', 'סגורה', 'שיפוץ', '2029', 'חלופה', 'עקיפה', 'chapieux', 'שאפיו', 'plan de la lai', 'מה עדיף', 'הבדל'
+        ]);
+        if (bonhommeScore >= 2) {
+          intents.push({
+            score: bonhommeScore + (q.includes('bonhomme') || q.includes('סגור') ? 3 : 0),
+            build: () => ({
+              html: `<p><strong>Refuge de la Croix du Bonhomme סגורה לחלוטין לשיפוץ</strong> (נסגרה באוגוסט 2026 ותיפתח רק בקיץ 2029) — אין שם לינה, אוכל, מים או מחסה.</p>
+                <p>ללילה 3 (12/7) יש 2 חלופות:</p>
+                <ul>
+                  <li><strong>Les Chapieux — Auberge de la Nova (מומלץ ל-8):</strong> 55–61 מקומות, כבר פתוחה להזמנה, ~72 € חצי פנסיון בדורם (מזומן בלבד!). מוסיף ~2.5–3 ק״מ ירידה ביום 3 וטיפוס ביום 4.</li>
+                  <li><strong>Plan de la Lai (FFCAM):</strong> דרך המרפסת של Crête des Gittes. נפתחת בתחילת פברואר 2027, אבל רק <strong>19 מיטות + יורט של 6</strong> — צפוף מאוד ל-8.</li>
+                </ul>`,
+              actions: [
+                { label: 'עבור לחלופת Chapieux', run: () => { switchVariantUI('chapieux'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+                { label: 'עבור לחלופת Plan de la Lai', run: () => { switchVariantUI('plandelalai'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+              ]
+            })
+          });
+        }
+
+        // Cash / credit card / electricity / charging
+        const moneyElecScore = scoreTerms(q, [
+          'מזומן', 'אשראי', 'כרטיס', 'תשלום', 'cash', 'card', 'חשמל', 'טעינה', 'שקע', 'מטען', 'power bank', 'סוללה', 'כמה מזומן'
+        ]);
+        if (moneyElecScore >= 2) {
+          intents.push({
+            score: moneyElecScore + 2,
+            build: () => ({
+              html: `<p><strong>תשלום, מזומן וחשמל בבקתות:</strong></p>
+                <ul>
+                  <li><strong>ללא כרטיסי אשראי (מזומן חובה!):</strong> <strong>Refuge de la Coire</strong> (~56 €) ו-<strong>Auberge de la Nova</strong> (~72 € בדורם).</li>
+                  <li><strong>ללא טעינת סלולרי:</strong> ב-<strong>La Coire</strong> החשמל סולארי מוגבל — חובה להביא Power Bank!</li>
+                  <li><strong>המלצה:</strong> להגיע עם <strong>150–250 € במזומן לאדם</strong> (לתשלום באלו שללא אשראי + בירה, מקלחת, קפה ופיקניקים).</li>
+                </ul>`,
+              actions: [
+                { label: 'בדוק בטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Live booking status
+        const statusScore = scoreTerms(q, [
+          'מה כבר הזמנו', 'סטטוס', 'אישור', 'מאושר', 'נשלח', 'כמה בקתות', 'מה חסר להזמין'
+        ]);
+        if (statusScore >= 2) {
+          intents.push({
+            score: statusScore + 4,
+            build: () => {
+              const saved = loadRefugeState();
+              const bookable = REFUGES.filter(r => !r.closed);
+              const confirmed = bookable.filter(r => saved[r.id] === 'confirmed');
+              const sent = bookable.filter(r => saved[r.id] === 'sent');
+              const open = bookable.filter(r => !saved[r.id] || saved[r.id] === 'not_open');
+              return {
+                html: `<p><strong>סטטוס המעקב השמור בדפדפן שלך:</strong></p>
+                  <ul>
+                    <li>מאושרות: <strong>${confirmed.length}</strong>${confirmed.length ? ' (' + confirmed.map(r => r.name.split(' ')[0]).join(', ') + ')' : ''}</li>
+                    <li>נשלח מייל: <strong>${sent.length}</strong>${sent.length ? ' (' + sent.map(r => r.name.split(' ')[0]).join(', ') + ')' : ''}</li>
+                    <li>טרם נפתח / טרם עודכן: <strong>${open.length}</strong></li>
+                  </ul>
+                  <p>אפשר לעדכן כל בקתה בטבלת הבקתות — זה נשמר מקומית במכשיר שלך.</p>`,
+                actions: [
+                  { label: 'עדכן סטטוסים בטבלה', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) }
+                ]
+              };
+            }
+          });
+        }
+
+        // Live budget calculator
+        const budgetScore = scoreTerms(q, [
+          'תקציב', 'עלות', 'כמה עולה', 'מחיר', 'מחירים', 'כסף', 'שקל', 'שח', 'אירו', 'יורו', 'eur', 'ils', 'budget', 'cost'
+        ]);
+        if (budgetScore >= 2) {
+          intents.push({
+            score: budgetScore + 2,
+            build: () => {
+              const perE = document.getElementById('bPerEur').textContent;
+              const perI = document.getElementById('bPerIls').textContent;
+              const totE = document.getElementById('bTotEur').textContent;
+              const totI = document.getElementById('bTotIls').textContent;
+              const huts = document.getElementById('bHuts').value;
+              const flight = document.getElementById('bFlight').value;
+              const trans = document.getElementById('bTransfer').value;
+              return {
+                html: `<p><strong>לפי המחשבון הפעיל באתר עכשיו:</strong></p>
+                  <ul>
+                    <li>לאדם: <strong>${escapeHtml(perE)}</strong> (${escapeHtml(perI)})</li>
+                    <li>לכל 8 המבוגרים: <strong>${escapeHtml(totE)}</strong> (${escapeHtml(totI)})</li>
+                  </ul>
+                  <p>מבוסס כרגע על טיסה ${escapeHtml(flight)} €, הסעות ${escapeHtml(trans)} € ו-6 לילות בקתות ${escapeHtml(huts)} €. אפשר לשנות כל שדה במחשבון!</p>`,
+                actions: [
+                  { label: 'פתח מחשבון תקציב', run: () => document.getElementById('tools-section').scrollIntoView({ behavior: 'smooth' }) }
+                ]
+              };
+            }
+          });
+        }
+
+        // Capacity / tightest huts / dorms
+        const capScore = scoreTerms(q, [
+          'קיבולת', 'מיטות', 'קטן', 'קטנה', 'צפוף', 'צוואר בקבוק', 'דורם', 'דורמיטור', 'חדר פרטי', 'חדרים', '8 אנשים', 'קבוצה'
+        ]);
+        if (capScore >= 2) {
+          intents.push({
+            score: capScore + 2,
+            build: () => ({
+              html: `<p><strong>צווארי הבקבוק הכי צפופים ל-8 מבוגרים:</strong></p>
+                <ul>
+                  <li><strong>Roselette:</strong> 18 מיטות בדורם (+ אוהלי גלמפינג/ביבק) — 44% מתפוסת הפנים!</li>
+                  <li><strong>Plan de la Lai:</strong> 19 מיטות + יורט של 6 — 42%.</li>
+                  <li><strong>Arolles:</strong> 20 מיטות (40%) — <u>גיבוי טוב:</u> Refuge de l’Alpage (28).</li>
+                  <li><strong>La Coire:</strong> 22 מיטות (36%).</li>
+                  <li><strong>Presset:</strong> 30 מיטות (5 דורמים, 27%) — קריטי בגלל הביקוש.</li>
+                </ul>
+                <p><strong>הכי מרווחות:</strong> Auberge de la Nova (55–61 מקומות) ו-Lachat (32 מיטות, חדרים של 2–4 + דורמים של 6).</p>`,
+              actions: [
+                { label: 'השוואה בטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Snow / weather / July conditions
+        const snowScore = scoreTerms(q, [
+          'שלג', 'מיקרוספייקס', 'קר', 'טמפרטורה', 'מזג', 'גשם', 'סופה', 'סופות', 'snow', 'weather', 'יולי', 'קרח'
+        ]);
+        if (snowScore >= 2) {
+          intents.push({
+            score: snowScore + 2,
+            build: () => ({
+              html: `<p><strong>שלג ומזג אוויר בתחילת–אמצע יולי:</strong></p>
+                <ul>
+                  <li>הנקודה הרגישה ביותר היא <strong>Col du Grand Fond (2,671 מ׳)</strong> ביום 4, וכן קטעים ב-<strong>Crête des Gittes</strong>. בהתאם לחורף, עלולים להישאר כתמי שלג קפואים בבוקר.</li>
+                  <li><strong>מה עושים:</strong> מקלות הליכה חובה, לשקול מיקרוספייקס קלים, ולהתקשר/לשלוח מייל לשומרי <strong>Refuge de Presset</strong> כשבוע לפני היציאה (1–3 ביולי).</li>
+                  <li><strong>סופות רעמים:</strong> נוטות להגיע אחה״צ — כדאי לצאת מוקדם (07:00–07:30) ולחצות מעברים גבוהים לפני הצהריים.</li>
+                </ul>`,
+              actions: [
+                { label: 'הצג את Grand Fond במפה', run: () => { setStage(4); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+              ]
+            })
+          });
+        }
+
+        // Hardest / longest / shortest / highest day
+        const diffScore = scoreTerms(q, [
+          'הכי קשה', 'הכי ארוך', 'הכי קצר', 'שיא', 'גובה', 'ירידה הכי', 'טיפוס הכי', 'קושי', 'כושר', 'כמה קילומטר', 'כמה קמ', 'סהכ'
+        ]);
+        if (diffScore >= 2) {
+          intents.push({
+            score: diffScore + 2,
+            build: () => ({
+              html: `<p><strong>מספרי שיא של הטיול (7 ימים, ~100–105 ק״מ, ~6,080–6,450 מ׳ טיפוס):</strong></p>
+                <ul>
+                  <li><strong>היום הארוך ביותר:</strong> יום 2 (Lachat ← Roselette, <strong>21.5 ק״מ</strong>, +1,030 מ׳).</li>
+                  <li><strong>הטיפוס הגדול ביותר:</strong> יום 4 ב-Chapieux (+1,380 מ׳) או יום 1 (+1,300 מ׳).</li>
+                  <li><strong>שיא הגובה:</strong> יום 4 — <strong>Col du Grand Fond, 2,671 מ׳</strong>.</li>
+                  <li><strong>היום הקצר והמפנק:</strong> יום 5 (Presset ← La Coire, <strong>8.3 ק״מ</strong>, דרך Lac d’Amour).</li>
+                  <li><strong>הירידה הארוכה ביותר:</strong> יום 7 (Arolles ← Queige, <strong>-2,030 מ׳</strong> — מקלות הליכה חובה!).</li>
+                </ul>`,
+              actions: [
+                { label: 'הצג פרופיל גבהים', run: () => { setStage('all'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+              ]
+            })
+          });
+        }
+
+        // Transport / access
+        const transScore = scoreTerms(q, [
+          'הגעה', 'להגיע', 'שדה', 'זנבה', 'ז׳נבה', 'ליון', 'gva', 'lys', 'אלברטוויל', 'albertville', 'רכבת', 'אוטובוס', 'שאטל', 'alti', 'navette', 'מיניבוס', 'הסעה', 'queige', 'תחבורה', 'חניה'
+        ]);
+        if (transScore >= 2) {
+          intents.push({
+            score: transScore + 2,
+            build: () => ({
+              html: `<p><strong>איך מגיעים ל-Queige (התחלה וסיום):</strong></p>
+                <ul>
+                  <li><strong>הכי נוח ל-8:</strong> מיניבוס / טרנספר פרטי משדה <strong>ז׳נבה (GVA)</strong> או <strong>ליון (LYS)</strong> ישירות ל-Queige או Beaufort (≈110–140 € לאדם הלוך-חזור).</li>
+                  <li><strong>תחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> ביולי–אוגוסט.</li>
+                  <li><strong>טיפ:</strong> אם יש מזוודות נוספות אחרי הטרק, להשאיר במלון ב-Albertville או בז׳נבה.</li>
+                </ul>`,
+              actions: [
+                { label: 'לפרטי הגעה ולוגיסטיקה', run: () => document.getElementById('logistics-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Gear / checklist
+        const gearScore = scoreTerms(q, [
+          'ציוד', 'להביא', 'לארוז', 'רשימה', 'מקלות', 'נעליים', 'drap', 'ציפה', 'שק שינה', 'אטמי', 'כפכפים', 'מגבת', 'תרמיל', 'פנס', 'מעיל'
+        ]);
+        if (gearScore >= 2) {
+          const all = document.querySelectorAll('#checklistGrid input[type="checkbox"]').length;
+          const cnt = document.querySelectorAll('#checklistGrid input[type="checkbox"]:checked').length;
+          intents.push({
+            score: gearScore + 2,
+            build: () => ({
+              html: `<p><strong>ציוד חובה שחייבים לזכור:</strong></p>
+                <ul>
+                  <li><strong>לבקתות:</strong> ציפת שינה דקה (<code>drap-sac</code>), כפכפים/סנדלים, אטמי אוזניים, מגבת מיקרופייבר, מזומן באירו ו-Power Bank.</li>
+                  <li><strong>להרים:</strong> מקלות הליכה (מצילי ברכיים ב--2,030 מ׳!), מעיל גשם 3 שכבות, פליז/פוך קל ל-2,500 מ׳, משקפי שמש + קרם הגנה, ומיקרוספייקס אם יהיה שלג.</li>
+                  <li><strong>התקדמות ברשימה שלך:</strong> סימנת <strong>${cnt} מתוך ${all}</strong> פריטים.</li>
+                </ul>`,
+              actions: [
+                { label: 'פתח רשימת ציוד', run: () => document.getElementById('checklist-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Diet / food / cheese
+        const dietScore = scoreTerms(q, [
+          'אוכל', 'ארוחה', 'חצי פנסיון', 'demi', 'צמחוני', 'טבעוני', 'כשר', 'כשרות', 'גלוטן', 'אלרגיה', 'פיקניק', 'בופור', 'גבינה', 'תזונה'
+        ]);
+        if (dietScore >= 2) {
+          intents.push({
+            score: dietScore + 2,
+            build: () => ({
+              html: `<p><strong>אוכל, תזונה מיוחדת וחצי פנסיון:</strong></p>
+                <ul>
+                  <li>המחירים בבקתות כוללים לרוב <strong>חצי פנסיון (demi-pension)</strong>: לינה, ארוחת ערב חמה וארוחת בוקר. פיקניק לצהריים עולה ~14 € (או קונים ב-Les Saisies / כפרים).</li>
+                  <li><strong>מגבלות תזונה:</strong> חובה לעדכן מראש בהזמנה (צמחוני / ללא גלוטן / מותאם כשרות). במחולל המיילים למטה כבר יש אופציה מוכנה בצרפתית לכל אחד מהמקרים!</li>
+                  <li>ואל תפספסו גבינת <strong>Beaufort AOP</strong> מקומית (בעיקר סביב La Coire ו-Beaufort).</li>
+                </ul>`,
+              actions: [
+                { label: 'פתח מחולל מיילים (עם תזונה)', run: () => document.getElementById('tools-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Emergency / map / GPX / Bastille
+        const safetyScore = scoreTerms(q, [
+          'חירום', '112', 'חילוץ', 'pghm', 'ביטוח', 'מפה', 'ign', '3532ot', 'gpx', 'ניווט', 'קליטה', 'אופליין'
+        ]);
+        if (safetyScore >= 2) {
+          intents.push({
+            score: safetyScore + 2,
+            build: () => ({
+              html: `<p><strong>ניווט, מפות וחירום:</strong></p>
+                <ul>
+                  <li><strong>חירום בהרים בצרפת:</strong> חיוג <strong class="ltr">112</strong> (עובד גם בלי קליטה של המפעיל שלכם, מגיע ל-PGHM).</li>
+                  <li><strong>ביטוח:</strong> לוודא שהפוליסה כוללת <strong>חילוץ אלפיני עד 3,000 מ׳</strong>.</li>
+                  <li><strong>מפה ו-GPX:</strong> חובה מפת נייר <span class="ltr">IGN Top 25 3532OT</span> + אפליקציית אופליין עם GPX מ-<code>tour-du-beaufortain.com</code>.</li>
+                </ul>`,
+              actions: [
+                { label: 'למפת המסלול', run: () => document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // Specific Bastille day
+        if (q.includes('בסטיליה') || q.includes('חג') || q.includes('bastille')) {
+          intents.push({
+            score: 7,
+            build: () => ({
+              html: `<p><strong>יום הבסטיליה (14 ביולי)</strong> נופל בדיוק על <strong>יום 5</strong> (Presset ← Refuge de la Coire).</p>
+                <p>זהו חג לאומי בצרפת והשבילים/בקתות עמוסים יותר: הקדימו יציאה בבוקר, שמרו אישור הזמנה אופליין/מודפס, והביאו מזומן כי ב-La Coire אין כרטיסי אשראי ואין טעינת סלולרי.</p>`,
+              actions: [
+                { label: 'הצג יום 5 במפה', run: () => { setStage(5); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+              ]
+            })
+          });
+        }
+
+        // Specific email request
+        const emailMatch = EMAIL_REFUGES.find(r => q.includes('מייל') && q.includes(r.name.toLowerCase().split(' ').slice(-1)[0]));
+        if (q.includes('מייל') || q.includes('אימייל') || q.includes('email') || q.includes('צרפתית')) {
+          const matchedRef = EMAIL_REFUGES.find(r =>
+            q.includes(r.id) ||
+            (r.id === 'nova' && (q.includes('נובה') || q.includes('שאפיו'))) ||
+            (r.id === 'presset' && q.includes('פרסט')) ||
+            (r.id === 'coire' && q.includes('קואר')) ||
+            (r.id === 'roselette' && q.includes('רוזלט')) ||
+            (r.id === 'lachat' && q.includes('לאשט')) ||
+            (r.id === 'arolles' && q.includes('ארול')) ||
+            (r.id === 'alpage' && q.includes('אלפאז'))
+          ) || emailMatch;
+          intents.push({
+            score: 9,
+            build: () => ({
+              html: matchedRef
+                ? `<p>פתחתי עבורך אפשרות לקפוץ למחולל המיילים בצרפתית כש-<strong>${escapeHtml(matchedRef.name)}</strong> כבר נבחרה${matchedRef.email ? ` (<span class="ltr">${escapeHtml(matchedRef.email)}</span>)` : ' (הזמנה דרך האתר/טלפון)'}.</p>`
+                : '<p>באתר יש מחולל מיילים מוכן בצרפתית ל-8 מבוגרים כולל תאריכי הלילות ומגבלות תזונה.</p>',
+              actions: [
+                { label: matchedRef ? `מייל ל-${matchedRef.name.split(' ').slice(-1)[0]}` : 'פתח מחולל מיילים', run: () => jumpToEmailFor(matchedRef ? matchedRef.id : 'nova') }
+              ]
+            })
+          });
+        }
+
+        // Match specific stage
+        const sm = stageMatchers.find(m => m.re.test(q));
+        if (sm) {
+          intents.push({
+            score: 6,
+            build: () => buildStageAnswer(sm.id)
+          });
+        }
+
+        if (intents.length === 0) {
+          return {
+            html: '<p>לא זיהיתי שאלה ספציפית מנתוני הטיול — אני מכיר את כל 7 הימים, הבקתות, פתיחת הזמנות 2027, סגירת Croix du Bonhomme, שלג, תקציב, הגעה וציוד.</p><p>נסו לשאול לדוגמה:</p>',
+            actions: [
+              { label: 'מתי אפשר להזמין?', run: () => askAgent('מתי אפשר להתחיל להזמין בקתות?') },
+              { label: 'מה היום הכי קשה?', run: () => askAgent('מה היום הכי קשה והכי ארוך?') },
+              { label: 'איזה בקתות מזומן בלבד?', run: () => askAgent('איזה בקתות לא מקבלות אשראי או חשמל?') }
+            ]
+          };
+        }
+
+        intents.sort((a, b) => b.score - a.score);
+        return intents[0].build();
+      }
+
+      const agentFab = document.getElementById('agentFab');
+      const agentDrawer = document.getElementById('agentDrawer');
+      const agentMessages = document.getElementById('agentMessages');
+      const agentForm = document.getElementById('agentForm');
+      const agentInput = document.getElementById('agentInput');
+
+      function appendAgentMsg(role, htmlOrText, actions) {
+        const div = document.createElement('div');
+        div.className = `agent-msg ${role}`;
+        if (role === 'user') {
+          div.textContent = htmlOrText;
+        } else {
+          div.innerHTML = htmlOrText;
+          if (actions && actions.length) {
+            const actWrap = document.createElement('div');
+            actWrap.className = 'agent-actions';
+            actions.forEach(a => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'agent-act-btn';
+              btn.textContent = a.label;
+              btn.addEventListener('click', a.run);
+              actWrap.appendChild(btn);
+            });
+            div.appendChild(actWrap);
+          }
+        }
+        agentMessages.appendChild(div);
+        agentMessages.scrollTop = agentMessages.scrollHeight;
+      }
+
+      function seedAgentWelcome() {
+        agentMessages.innerHTML = '';
+        appendAgentMsg('bot',
+          '<p>היי! אפשר לשאול אותי כל שאלה על <strong>טור דה ביפורטיין (10–16/7/2027, 8 מבוגרים)</strong> — מתי נפתחות הבקתות, פירוט יומי, תקציב חי מהמחשבון, שלג, ציוד, או לבקש שאחליף חלופה ואראה לכם יום במפה.</p>',
+          [
+            { label: 'מתי מזמינים ל-2027?', run: () => askAgent('מתי אפשר להתחיל להזמין בקתות?') },
+            { label: 'כמה עולה ל-8?', run: () => askAgent('כמה עולה הטיול לפי המחשבון?') }
+          ]
+        );
+      }
+
+      function toggleAgent(open) {
+        const willOpen = typeof open === 'boolean' ? open : !agentDrawer.classList.contains('open');
+        agentDrawer.classList.toggle('open', willOpen);
+        agentFab.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          if (agentMessages.children.length === 0) seedAgentWelcome();
+          setTimeout(() => agentInput.focus(), 60);
+        }
+      }
+
+      function askAgent(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return;
+        if (!agentDrawer.classList.contains('open')) toggleAgent(true);
+        appendAgentMsg('user', trimmed);
+        agentInput.value = '';
+        const reply = answerQuestion(trimmed);
+        if (reply) {
+          setTimeout(() => appendAgentMsg('bot', reply.html, reply.actions), 120);
+        }
+      }
+
+      agentFab.addEventListener('click', () => toggleAgent());
+      document.getElementById('agentCloseBtn').addEventListener('click', () => toggleAgent(false));
+      document.getElementById('agentClearBtn').addEventListener('click', seedAgentWelcome);
+      agentForm.addEventListener('submit', e => {
+        e.preventDefault();
+        askAgent(agentInput.value);
+      });
+      document.querySelectorAll('.agent-chip').forEach(ch => {
+        ch.addEventListener('click', () => askAgent(ch.dataset.q));
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && agentDrawer.classList.contains('open')) toggleAgent(false);
+      });
 
       // ================= INIT =================
       renderStagePills();
