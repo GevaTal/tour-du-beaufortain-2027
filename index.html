@@ -758,6 +758,37 @@
       border: 2px solid #FFFFFF;
       box-shadow: 0 1px 5px rgba(22, 36, 33, 0.35);
     }
+    /* Enlarged view: the map fills the screen, with the height chart always under it */
+    .opt-switch { display: none; }
+    .map-workspace.big { position: fixed; inset: 0; z-index: 1550; display: flex; flex-direction: column; border: 0; border-radius: 0; }
+    .big .map-toolbar { padding: 8px 14px; gap: 8px; flex: none; }
+    .big .map-grid { flex: 1; min-height: 0; grid-template-columns: 1fr; }
+    .big #map { height: 100%; min-height: 0; }
+    .big .map-sidebar, .big .elev-stops, .big .map-disclaimer { display: none; }
+    .big .elev-wrap { flex: none; padding: 8px 14px 6px; }
+    .big .elev-header { margin-bottom: 2px; }
+    .big .elev-svg-box, .big .elev-svg-box svg { height: clamp(130px, 25vh, 240px); }
+    .big .opt-switch { display: inline-flex; gap: 2px; padding: 2px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+    .opt-switch button { border: 0; border-radius: 4px; background: none; padding: 5px 10px; font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+    .opt-switch button[aria-pressed="true"] { background: var(--lac); color: #fff; }
+    body.map-big { overflow: hidden; }
+    body.map-big .agent-fab { display: none; }
+    @media (max-width: 760px) {
+      .big .map-toolbar { flex-wrap: nowrap; flex-direction: column; align-items: stretch; padding: 6px 8px; gap: 6px; }
+      .big .stage-pills { flex-wrap: nowrap; overflow-x: auto; }
+      .big .pill { flex: none; padding: 5px 10px; }
+      .big .variant-toggle, .big .tmb-toggle-btn { display: none; }
+      .big .elev-wrap { padding: 6px 8px 4px; }
+      .big .elev-header { gap: 2px; font-size: 0.85rem; }
+      .big .elev-header h3 { font-size: 0.85rem; }
+    }
+    @media (max-height: 520px) {
+      .big .map-toolbar { flex-direction: row; overflow-x: auto; flex-wrap: nowrap; }
+      .big .map-toolbar > * { flex: none; flex-wrap: nowrap !important; }
+      .big .elev-header h3 { display: none; }
+      .big .elev-svg-box, .big .elev-svg-box svg { height: 110px; }
+    }
+
     .calm-tiles { filter: saturate(0.45) brightness(1.08) contrast(0.88); }
     .cmp-line { display: inline-block; width: 16px; height: 5px; border-radius: 3px; vertical-align: middle; margin-left: 5px; }
     .compare-btn { display: inline-flex; align-items: center; gap: 3px; padding: 6px 11px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
@@ -1782,6 +1813,10 @@
           <div class="map-toolbar">
             <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <button type="button" class="compare-btn" id="bigBtn" aria-pressed="false" title="מפה גדולה עם פרופיל הגבהים מתחתיה">⛶ <span id="bigBtnText">הגדלת המפה</span></button>
+              <div class="opt-switch" role="group" aria-label="בחירת אפשרות מסלול">
+                <button type="button" data-opt="fwd">א׳</button><button type="button" data-opt="rev">ב׳</button><button type="button" data-opt="loop">ג׳ קצר</button>
+              </div>
               <button type="button" class="compare-btn" id="compareBtn" aria-pressed="false" title="הצגת המסלול הקצר והמסלול הרגיל יחד על המפה">
                 <span class="cmp-line" style="background:#E0004D"></span><span class="cmp-line" style="background:#0B57D0"></span>
                 <span>השוואה: קצר מול רגיל</span>
@@ -3262,9 +3297,22 @@
         });
       }
 
+      const isBig = () => document.body.classList.contains('map-big');
+      function setBig(on) {
+        document.body.classList.toggle('map-big', on);
+        document.querySelector('.map-workspace').classList.toggle('big', on);
+        const btn = document.getElementById('bigBtn');
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        document.getElementById('bigBtnText').textContent = on ? 'סגירה' : 'הגדלת המפה';
+        if (map) map.scrollWheelZoom[on ? 'enable' : 'disable']();
+        renderElevation();
+        renderMap();
+        if (!on) document.querySelector('.map-workspace').scrollIntoView({ block: 'start' });
+      }
       const elevIsNarrow = () => document.getElementById('elevBox').clientWidth < 600;
       let elevWasNarrow;
-      window.addEventListener('resize', () => { if (elevIsNarrow() !== elevWasNarrow) renderElevation(); });
+      window.addEventListener('resize', () => { if (isBig() || elevIsNarrow() !== elevWasNarrow) renderElevation(); });
 
       function renderElevation() {
         elevWasNarrow = elevIsNarrow();
@@ -3277,8 +3325,10 @@
         const totalKm = view[view.length - 1].km;
         // On a phone the chart is drawn smaller, so the text stays readable
         const narrow = elevIsNarrow();
-        const W = narrow ? 420 : 1040, H = narrow ? 250 : 225;
-        const pad = { top: narrow ? 44 : 34, right: 24, bottom: 32, left: 52 };
+        // Enlarged view: draw at the real pixel size, so the chart fills its strip
+        const big = isBig(), elevBox = document.getElementById('elevBox');
+        const W = big ? elevBox.clientWidth : narrow ? 420 : 1040, H = big ? elevBox.clientHeight : narrow ? 250 : 225;
+        const pad = { top: narrow && !big ? 44 : 34, right: 24, bottom: big ? 24 : 32, left: 52 };
         const iw = W - pad.left - pad.right;
         const ih = H - pad.top - pad.bottom;
 
@@ -3819,6 +3869,11 @@ ${sender}`;
         });
       }
 
+      document.getElementById('bigBtn').addEventListener('click', () => setBig(!isBig()));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && isBig()) setBig(false); });
+      document.querySelectorAll('.opt-switch button').forEach(btn => {
+        btn.addEventListener('click', () => setDirection(btn.dataset.opt));
+      });
       document.getElementById('compareBtn').addEventListener('click', () => {
         setCompare(!compareOn);
         setStage('all');
@@ -3849,6 +3904,7 @@ ${sender}`;
           card.querySelector('.dir-state').textContent = on ? 'מוצג עכשיו' : 'לחצו להצגה';
           card.querySelector('.dir-nums').textContent = `~${tt.km} ק״מ · ~${tt.up.toLocaleString()} מ׳ טיפוס · ${OPTIONS[card.dataset.dir].stages.length} ימים`;
         });
+        document.querySelectorAll('.opt-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.opt === direction ? 'true' : 'false'));
         const now = tripTotals(STAGES);
         document.getElementById('heroKm').textContent = `~${now.km} ק״מ`;
         document.getElementById('heroUp').textContent = `~${now.up.toLocaleString()} מ׳ טיפוס מצטבר`;
