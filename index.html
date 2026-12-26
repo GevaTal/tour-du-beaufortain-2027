@@ -692,6 +692,8 @@
     .hut-pin.start { background: var(--pine); width: 26px; height: 26px; }
     .hut-pin.closed { background: var(--grp-red); border-radius: 4px; width: 24px; height: 24px; }
     .hut-pin.alt { background: var(--lac); }
+    .hut-pin.backup { background: #C06C28; font-size: 10px; width: 22px; height: 22px; }
+    .hut-pin.full { background: #9E4139; border-radius: 4px; width: 22px; height: 22px; font-size: 10px; }
     .poi-pin {
       width: 12px;
       height: 12px;
@@ -885,6 +887,11 @@
       background: var(--pine-soft);
       border-color: var(--pine);
       color: var(--pine);
+    }
+    .status-select[data-state="full"] {
+      background: var(--grp-red-soft);
+      border-color: var(--grp-red);
+      color: var(--grp-red);
     }
 
     .cap-bar-wrap {
@@ -1594,8 +1601,8 @@
   <div class="alert-strip">
     <div class="container alert-strip-inner">
       <div class="alert-item">
-        <strong>⚠ Croix du Bonhomme סגורה עד 2029</strong>
-        <p>הבקתה המרכזית (2,443 מ׳) נסגרה לשיפוץ מקיף באוגוסט 2026. אין בה לינה, אוכל, מים או מחסה חירום — המסלול שלנו עוקף דרך <strong>Les Chapieux</strong> (או Plan de la Lai).</p>
+        <strong>⚠ Croix du Bonhomme סגורה + Nova מלאה</strong>
+        <p><strong>Croix du Bonhomme</strong> סגורה לשיפוץ עד 2029, וכל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! ההמלצה המעודכנת ללילה 3: <strong>Refuge de la Gittaz</strong> (40 מיטות, דורמים של 8).</p>
       </div>
       <div class="alert-item">
         <strong>⚠ בקתות קטנות + יום הבסטיליה (14/7)</strong>
@@ -1641,8 +1648,9 @@
           <div class="map-toolbar">
             <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
             <div class="variant-toggle" role="group" aria-label="בחירת חלופת יום 3">
-              <button type="button" class="active" data-variant="chapieux">חלופת Les Chapieux (מומלץ ל-8)</button>
-              <button type="button" data-variant="plandelalai">חלופת Plan de la Lai</button>
+              <button type="button" class="active" data-variant="gittaz">Refuge de la Gittaz (מומלץ!)</button>
+              <button type="button" data-variant="plandelalai">Plan de la Lai (נפתח פבר׳)</button>
+              <button type="button" data-variant="chapieux">Les Chapieux (Nova מלאה)</button>
             </div>
           </div>
 
@@ -1655,9 +1663,10 @@
               <div class="map-legend">
                 <div class="legend-row"><span class="leg-dot" style="background: var(--pine);"></span><span>נקודת יציאה/סיום (Queige)</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: var(--bg-deep);"></span><span>בקתת לינה ממוספרת</span></div>
-                <div class="legend-row"><span class="leg-x">✕</span><span>Refuge de la Croix du Bonhomme — סגורה</span></div>
+                <div class="legend-row"><span class="leg-dot" style="background: #C06C28;"></span><span>חלופת לינה פעילה (Gittaz / Lai / Roselend / Alpage)</span></div>
+                <div class="legend-row"><span class="leg-x">✕</span><span>סגור (Bonhomme) או מלא (Nova ביולי)</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: var(--grp-yellow); border: 1.5px solid #162421;"></span><span>מעבר הרים / נקודת עניין</span></div>
-                <div class="legend-row"><span class="leg-line"></span><span>עקיפה חלופית (הרחק מהבקתה הסגורה)</span></div>
+                <div class="legend-row"><span class="leg-line"></span><span>עקיפה חלופית (יום 3)</span></div>
               </div>
             </aside>
           </div>
@@ -1719,9 +1728,9 @@
 
         <div class="booking-timeline">
           <div class="bt-step urgent">
-            <div class="when">כבר פתוח! (מאוקטובר 2026)</div>
-            <h4>Auberge-Refuge de la Nova</h4>
-            <p>נפתחה כבר ב-<strong>15 באוקטובר 2026</strong> (חלק מ-TMB). לבדוק ולהזמין <strong>מיד</strong> לפני שמתמלא, במיוחד בגלל סגירת Croix du Bonhomme!</p>
+            <div class="when">דחוף עכשיו (דצמבר 2026)</div>
+            <h4>Refuge de la Gittaz + Nova</h4>
+            <p>כל יולי ב-<strong>Nova</strong> כבר <code>Complet</code>! פונים מיד ל-<strong>Refuge de la Gittaz</strong> (40 מיטות, 2 דורמי 8, 57 €) ובודקים גם <strong>Chalet de Roselend</strong>.</p>
           </div>
           <div class="bt-step">
             <div class="when">עכשיו – ינואר 2027</div>
@@ -1731,7 +1740,7 @@
           <div class="bt-step">
             <div class="when">תחילת פברואר – מרץ 2027</div>
             <h4>פתיחת FFCAM (Lai &amp; Presset)</h4>
-            <p><strong>Plan de la Lai</strong> נפתחת אונליין בתחילת <strong>פברואר 2027</strong>. <strong>Refuge de Presset</strong> (30 מיטות!) נפתחת ברבעון הראשון — לתפוס מיד.</p>
+            <p><strong>Plan de la Lai</strong> נפתחת אונליין בתחילת <strong>פברואר 2027</strong> (גיבוי ללילה 3!). <strong>Refuge de Presset</strong> (30 מיטות!) נפתחת ברבעון הראשון — לתפוס מיד.</p>
           </div>
           <div class="bt-step done-color">
             <div class="when">יוני – תחילת יולי 2027</div>
@@ -2032,48 +2041,62 @@
         {
           id: 3,
           date: '12/7',
-          title: 'Roselette ← עקיפת Croix du Bonhomme ← Les Chapieux',
-          titleAlt: 'Roselette ← Crête des Gittes ← Plan de la Lai',
+          title: 'Roselette ← עקיפת Bonhomme ← Refuge de la Gittaz',
+          titleLai: 'Roselette ← Crête des Gittes ← Plan de la Lai',
+          titleChap: 'Roselette ← עקיפת Croix du Bonhomme ← Les Chapieux',
           short: 'יום 3',
           color: '#C06C28',
-          distance: 13.0,
-          distanceAlt: 15.0,
-          dPlus: 890,
-          dPlusAlt: 1020,
-          dMinus: 1200,
-          dMinusAlt: 1070,
-          hours: '5–6 ש׳',
-          hoursAlt: '5.5–6.5 ש׳',
+          distance: 11.5,
+          distanceLai: 15.0,
+          distanceChap: 13.0,
+          dPlus: 760,
+          dPlusLai: 1020,
+          dPlusChap: 890,
+          dMinus: 970,
+          dMinusLai: 1070,
+          dMinusChap: 1200,
+          hours: '4.5–5.5 ש׳',
+          hoursLai: '5.5–6.5 ש׳',
+          hoursChap: '5–6 ש׳',
           start: 'Refuge de la Roselette (1,871 מ׳)',
-          end: 'Auberge de la Nova, Les Chapieux (1,554 מ׳)',
-          endAlt: 'Refuge du Plan de la Lai (1,818 מ׳)',
-          endElev: 1554,
-          capacity: '55–61 מקומות (Auberge de la Nova)',
-          capacityAlt: '19 מיטות + יורט של 6 (Plan de la Lai — FFCAM)',
-          highlight: 'עלייה ל-Col du Bonhomme (2,329 מ׳) ולמעבר Croix du Bonhomme, ואז ירידה לעמק הקסום של Les Chapieux (במקום לישון בבקתה הסגורה).',
-          highlightAlt: 'חציית המרפסת הדרמטית של Crête des Gittes (2,538 מ׳) וירידה לכיוון אגם רוזלנד ו-Plan de la Lai.',
-          note: 'המרחק/טיפוס של יום 3–4 משוער לפי הוספת הירידה ל-Les Chapieux (כ-2.5–3 ק״מ וירידה של כ-890 מ׳ מהפאס); יש לאמת מול GPX.',
-          warn: 'Refuge de la Croix du Bonhomme סגורה לחלוטין לשיפוץ (עד קיץ 2029) — אין בה מים, אוכל או מחסה!',
+          end: 'Refuge de la Gittaz (1,660 מ׳)',
+          endLai: 'Refuge du Plan de la Lai (1,818 מ׳)',
+          endChap: 'Auberge de la Nova, Les Chapieux (1,554 מ׳)',
+          endElev: 1660,
+          capacity: '40 מיטות — כולל 2 דורמים של בדיוק 8 מיטות!',
+          capacityLai: '19 מיטות + יורט של 6 (Plan de la Lai — FFCAM)',
+          capacityChap: '55–61 מקומות (Complet ליולי 2027!)',
+          highlight: 'מעקף אלגנטי מחוץ לעומס של ה-TMB: דרך Col du Bonhomme (2,329 מ׳) יורדים לכפר השקט La Gittaz (1,660 מ׳) — 2 דורמיטורים של בדיוק 8 מיטות (Cuisine / Mezza)!',
+          highlightLai: 'חציית המרפסת הדרמטית של Crête des Gittes (2,538 מ׳) וירידה לכיוון אגם רוזלנד ו-Plan de la Lai.',
+          highlightChap: 'עלייה ל-Col du Bonhomme וירידה לעמק Les Chapieux. שימו לב: נכון לדצמבר 2026 כל יולי ב-Auberge de la Nova סומן Complet!',
+          note: 'המרחקים והטיפוסים של ימים 3–4 משוערים לפי נקודת הלינה שנבחרה — יש לאמת מול GPX סופי.',
+          warn: 'Croix du Bonhomme סגורה עד 2029, ו-Nova (Chapieux) מלאה בכל יולי 2027! Refuge de la Gittaz ללא אשראי וללא קליטה סלולרית.',
           warnType: 'danger',
-          chips: ['Auberge de la Nova: ~72 € חצי פנסיון', 'ללא אשראי ב-Nova', 'לשאת מים ואוכל מלאים']
+          chips: ['57 € חצי פנסיון (Gittaz)', 'מזומן בלבד + ללא קליטה', 'גיבוי: Plan de la Lai / Roselend']
         },
         {
           id: 4,
           date: '13/7',
-          title: 'Les Chapieux ← Col du Grand Fond ← Presset',
-          titleAlt: 'Plan de la Lai ← Col du Grand Fond ← Presset',
+          title: 'Refuge de la Gittaz ← Roselend ← Col du Grand Fond ← Presset',
+          titleLai: 'Plan de la Lai ← Col du Grand Fond ← Presset',
+          titleChap: 'Les Chapieux ← Col du Grand Fond ← Presset',
           short: 'יום 4',
           color: '#7A4E99',
-          distance: 15.5,
-          distanceAlt: 10.5,
-          dPlus: 1380,
-          dPlusAlt: 950,
-          dMinus: 420,
-          dMinusAlt: 260,
-          hours: '6–7 ש׳',
-          hoursAlt: '4.5–5.5 ש׳',
-          start: 'Les Chapieux (1,554 מ׳)',
-          startAlt: 'Refuge du Plan de la Lai (1,818 מ׳)',
+          distance: 13.5,
+          distanceLai: 10.5,
+          distanceChap: 15.5,
+          dPlus: 1220,
+          dPlusLai: 950,
+          dPlusChap: 1380,
+          dMinus: 370,
+          dMinusLai: 260,
+          dMinusChap: 420,
+          hours: '5.5–6.5 ש׳',
+          hoursLai: '4.5–5.5 ש׳',
+          hoursChap: '6–7 ש׳',
+          start: 'Refuge de la Gittaz (1,660 מ׳)',
+          startLai: 'Refuge du Plan de la Lai (1,818 מ׳)',
+          startChap: 'Les Chapieux (1,554 מ׳)',
           end: 'Refuge de Presset (2,514 מ׳)',
           endElev: 2514,
           capacity: '30 מיטות ב-5 דורמים (FFCAM)',
@@ -2081,7 +2104,7 @@
           note: 'חלק מהיום עובר ב-Combe de la Neuva, אמפיתיאטרון אלפיני סלעי. המראה של ה-Pierra Menta בשקיעה ממרפסת הבקתה נחשב לשיא הטרק.',
           warn: 'בדיקת שלג חובה! Col du Grand Fond (2,671 מ׳) הוא הנקודה המאתגרת ביותר בתחילת יולי.',
           warnType: 'normal',
-          chips: ['FFCAM — להזמין מיד במרץ/אפריל', 'מזומן לתוספות', 'נקודת שיא: 2,671 מ׳']
+          chips: ['FFCAM — רבעון 1 של 2027', 'מזומן לתוספות', 'נקודת שיא: 2,671 מ׳']
         },
         {
           id: 5,
@@ -2195,24 +2218,24 @@
           closed: true
         },
         {
-          id: 'nova',
-          night: 'לילה 3 · 12/7 (מומלץ)',
-          name: 'Auberge-Refuge de la Nova (Les Chapieux)',
-          alt: '1,554 מ׳',
-          cap: 58,
-          capNote: '55–61 מקומות (דורם + חדרים)',
-          price: '~72 € דורם / ~94–110+ € חדר',
-          payment: 'ללא כרטיסי אשראי! מזומן',
-          website: 'https://refugelanova.com/',
-          email: 'info@refugelanova.com',
-          phone: '+33 9 82 12 64 35',
-          openingHint: 'כבר פתוחה מאז 15.10.2026! (TMB)',
+          id: 'gittaz',
+          night: 'לילה 3 · 12/7 (מומלץ!)',
+          name: 'Refuge de la Gittaz',
+          alt: '1,660 מ׳',
+          cap: 40,
+          capNote: '4 דורמים — כולל 2 של בדיוק 8 מיטות!',
+          price: '57 € חצי פנסיון',
+          payment: 'מזומן/צ׳ק בלבד! ללא קליטה',
+          website: 'https://refuge-gittaz.com/',
+          email: 'contact@refuge-gittaz.com',
+          phone: '+33 6 36 29 09 79',
+          openingHint: 'מחוץ לעומס של TMB — להזמין עכשיו!',
           defaultStatus: 'not_open',
           closed: false
         },
         {
           id: 'plandelalai',
-          night: 'חלופה ללילה 3',
+          night: 'חלופה 2 ללילה 3',
           name: 'Refuge du Plan de la Lai',
           alt: '1,818 מ׳',
           cap: 19,
@@ -2222,8 +2245,40 @@
           website: 'https://chaletplandelalai.ffcam.fr/',
           email: '',
           phone: '+33 4 79 89 07 78',
-          openingHint: 'FFCAM — תחילת פברואר 2027 (אונליין)',
+          openingHint: 'FFCAM — נפתח תחילת פברואר 2027',
           defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'roselend',
+          night: 'חלופה 3 ללילה 3',
+          name: 'Chalet de Roselend (מלון 2★)',
+          alt: '~1,600 מ׳',
+          cap: 20,
+          capNote: 'חדרים פרטיים/משפחתיים ליד האגם',
+          price: 'תעריף מלון עונתי',
+          payment: 'אשראי / הזמנה אונליין',
+          website: 'https://www.booking.com/',
+          email: '',
+          phone: '',
+          openingHint: 'מלון על כביש Cormet de Roselend',
+          defaultStatus: 'not_open',
+          closed: false
+        },
+        {
+          id: 'nova',
+          night: 'לילה 3 · מלא!',
+          name: 'Auberge-Refuge de la Nova (Les Chapieux)',
+          alt: '1,554 מ׳',
+          cap: 58,
+          capNote: '55–61 מקומות (Complet ביולי 2027!)',
+          price: '~72 € דורם / ~94–110+ € חדר',
+          payment: 'ללא כרטיסי אשראי! מזומן',
+          website: 'https://refugelanova.com/',
+          email: 'info@refugelanova.com',
+          phone: '+33 9 82 12 64 35',
+          openingHint: 'נפתחה 15.10.2026 — יולי כולו Complet (לבדוק ביטולים)',
+          defaultStatus: 'full',
           closed: false
         },
         {
@@ -2294,6 +2349,36 @@
 
       // Verified GPS waypoints [lat, lon, elev_m, label, stageId]
       const ROUTES = {
+        gittaz: [
+          [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
+          [45.7440, 6.4950, 1140, 'יערות ומעלה ל-Lachat', 1],
+          [45.7573, 6.5387, 1650, 'Les Saisies', 1],
+          [45.7830, 6.5282, 1555, 'Refuge du Lachat', 1],
+          [45.7718, 6.5911, 1976, 'Mont Clocher', 2],
+          [45.7790, 6.6350, 1890, 'מעבר רכס לעבר Col du Joly', 2],
+          [45.7839, 6.6739, 1989, 'Col du Joly', 2],
+          [45.7806, 6.6872, 1871, 'Refuge de la Roselette', 2],
+          [45.7580, 6.6990, 2110, 'טיפוס ל-Col du Bonhomme', 3],
+          [45.7350, 6.7067, 2329, 'Col du Bonhomme', 3],
+          [45.7227, 6.6747, 1660, 'Refuge de la Gittaz', 3],
+          [45.6933, 6.6691, 1818, 'Plan de la Lai', 4],
+          [45.6911, 6.6906, 1968, 'Cormet de Roselend', 4],
+          [45.6720, 6.6810, 2240, 'Combe de la Neuva', 4],
+          [45.6522, 6.6694, 2671, 'Col du Grand Fond (שיא הגובה)', 4],
+          [45.6483, 6.6638, 2514, 'Refuge de Presset', 4],
+          [45.6450, 6.6570, 2469, 'Col du Bresson', 5],
+          [45.6363, 6.6398, 2248, 'Lac d’Amour', 5],
+          [45.6300, 6.6250, 2398, 'Col du Coin', 5],
+          [45.6172, 6.6031, 2108, 'Cormet d’Arêches', 5],
+          [45.6183, 6.6086, 2059, 'Refuge de la Coire', 5],
+          [45.6360, 6.5940, 1790, 'ירידה לעמק Saint-Guérin', 6],
+          [45.6500, 6.5792, 1559, 'Lac de Saint-Guérin', 6],
+          [45.6492, 6.5649, 1991, 'Refuge de l’Alpage (גיבוי)', 6],
+          [45.6571, 6.5335, 1900, 'Refuge des Arolles', 6],
+          [45.6780, 6.5060, 1590, 'רכסי Arêches', 7],
+          [45.7020, 6.4820, 1080, 'ירידה ל-Queige', 7],
+          [45.7203, 6.4597, 583, 'Queige (סיום)', 7]
+        ],
         chapieux: [
           // Stage 1
           [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
@@ -2427,7 +2512,7 @@
       ];
 
       // ================= STATE =================
-      let currentVariant = 'chapieux';
+      let currentVariant = 'gittaz';
       let currentStage = 'all';
       let map, routeLayers = [], markerLayer, cursorMarker, closedMarker;
       let basePoints = []; // cumulative km array for elevation profile
@@ -2489,7 +2574,11 @@
         // Build cumulative km matching stage distance sums
         const targetDist = {};
         STAGES.forEach(s => {
-          targetDist[s.id] = (variant === 'plandelalai' && s.distanceAlt) ? s.distanceAlt : s.distance;
+          targetDist[s.id] = (variant === 'plandelalai' && s.distanceLai !== undefined)
+            ? s.distanceLai
+            : (variant === 'chapieux' && s.distanceChap !== undefined)
+            ? s.distanceChap
+            : s.distance;
         });
 
         const stageRaw = {};
@@ -2602,19 +2691,38 @@
           routeLayers.push(line);
         });
 
-        // Core refuge markers
+        // Core refuge markers (main loop)
+        const night3Pin = currentVariant === 'gittaz'
+          ? { lat: 45.7227, lon: 6.6747, label: '3', cls: 'hut-pin alt', size: 25, title: 'לילה 3 (מומלץ!): Refuge de la Gittaz (12/7)', meta: '1,660 מ׳ · 40 מיטות (2 דורמים של 8!) · 57 € · מזומן בלבד, ללא קליטה<br><a href="https://refuge-gittaz.com/" target="_blank" rel="noopener">refuge-gittaz.com ↗</a>' }
+          : currentVariant === 'plandelalai'
+          ? { lat: 45.6933, lon: 6.6691, label: '3', cls: 'hut-pin alt', size: 25, title: 'לילה 3 (חלופה 2): Refuge du Plan de la Lai (12/7)', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 · נפתח תחילת פברואר 2027<br><a href="https://chaletplandelalai.ffcam.fr/" target="_blank" rel="noopener">FFCAM ↗</a>' }
+          : { lat: 45.6970, lon: 6.7339, label: '3', cls: 'hut-pin full', size: 25, title: 'לילה 3 (מלא!): Auberge de la Nova — Les Chapieux', meta: '1,554 מ׳ · כל יולי 2027 סומן Complet! לבדוק ביטולים: info@refugelanova.com' };
+
         const hutMarkers = [
           { lat: 45.7203, lon: 6.4597, label: 'S', cls: 'hut-pin start', size: 26, title: 'Queige — התחלה וסיום', meta: '583 מ׳ · גישה באוטובוס Alti 21 מ-Albertville' },
           { lat: 45.7830, lon: 6.5282, label: '1', cls: 'hut-pin', size: 24, title: 'לילה 1: Refuge du Lachat (10/7)', meta: '1,555 מ׳ · 32 מיטות' },
           { lat: 45.7806, lon: 6.6872, label: '2', cls: 'hut-pin', size: 24, title: 'לילה 2: Refuge de la Roselette (11/7)', meta: '1,871 מ׳ · 18 מיטות בדורם + אוהלים' },
           { lat: 45.7221, lon: 6.7173, label: '✕', cls: 'hut-pin closed', size: 24, title: 'Refuge de la Croix du Bonhomme — סגורה!', meta: '2,443 מ׳ · סגורה לשיפוץ עד קיץ 2029 (אין מים/מחסה)' },
-          currentVariant === 'chapieux'
-            ? { lat: 45.6970, lon: 6.7339, label: '3', cls: 'hut-pin alt', size: 24, title: 'לילה 3 (מומלץ): Auberge de la Nova — Les Chapieux (12/7)', meta: '1,554 מ׳ · 55–61 מקומות · ללא אשראי' }
-            : { lat: 45.6933, lon: 6.6691, label: '3', cls: 'hut-pin alt', size: 24, title: 'לילה 3 (חלופה): Refuge du Plan de la Lai (12/7)', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 (FFCAM)' },
+          night3Pin,
           { lat: 45.6483, lon: 6.6638, label: '4', cls: 'hut-pin', size: 24, title: 'לילה 4: Refuge de Presset (13/7)', meta: '2,514 מ׳ · 30 מיטות (FFCAM)' },
           { lat: 45.6183, lon: 6.6086, label: '5', cls: 'hut-pin', size: 24, title: 'לילה 5: Refuge de la Coire (14/7 — חג!)', meta: '2,059 מ׳ · 22 מיטות · ללא אשראי/חשמל' },
           { lat: 45.6571, lon: 6.5335, label: '6', cls: 'hut-pin', size: 24, title: 'לילה 6: Refuge des Arolles (15/7)', meta: '1,900 מ׳ · 20 מיטות (גיבוי: l’Alpage)' }
         ];
+
+        // Show ALL Night-3 and Night-6 backup alternatives simultaneously on the map!
+        if (currentVariant !== 'gittaz') {
+          hutMarkers.push({ lat: 45.7227, lon: 6.6747, label: 'G', cls: 'hut-pin backup', size: 22, title: 'חלופה מומלצת: Refuge de la Gittaz', meta: '1,660 מ׳ · 40 מיטות (2 דורמים של 8!) · 57 € · מזומן בלבד<br><a href="https://refuge-gittaz.com/" target="_blank" rel="noopener">refuge-gittaz.com ↗</a>' });
+        }
+        if (currentVariant !== 'plandelalai') {
+          hutMarkers.push({ lat: 45.6933, lon: 6.6691, label: 'P', cls: 'hut-pin backup', size: 22, title: 'חלופה 2 ללילה 3: Plan de la Lai', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 · נפתח תחילת פברואר 2027<br><a href="https://chaletplandelalai.ffcam.fr/" target="_blank" rel="noopener">FFCAM ↗</a>' });
+        }
+        if (currentVariant !== 'chapieux') {
+          hutMarkers.push({ lat: 45.6970, lon: 6.7339, label: '✕', cls: 'hut-pin full', size: 22, title: 'Auberge de la Nova — מלאה ביולי 2027!', meta: '1,554 מ׳ · כל יולי Complet (לבדוק ביטולים ב-info@refugelanova.com או שאטל ל-Bourg-Saint-Maurice)' });
+        }
+        hutMarkers.push(
+          { lat: 45.6949, lon: 6.6336, label: 'H', cls: 'hut-pin backup', size: 22, title: 'חלופה 3 (מלון): Chalet de Roselend', meta: 'מלון 2★ ליד אגם רוזלנד · חדרים פרטיים/משפחתיים על ציר יום 4' },
+          { lat: 45.6492, lon: 6.5649, label: 'A', cls: 'hut-pin backup', size: 22, title: 'גיבוי ללילה 6: Refuge de l’Alpage', meta: '1,991 מ׳ · 28 מקומות (במקום Arolles עם 20 מיטות)<br><a href="https://www.refuge-alpage.com/" target="_blank" rel="noopener">refuge-alpage.com ↗</a>' }
+        );
 
         hutMarkers.forEach(m => {
           L.marker([m.lat, m.lon], { icon: makeIcon(m.label, m.cls, m.size) })
@@ -2627,8 +2735,7 @@
           [45.6842, 6.6217, 'Lac de Roselend (1,557 מ׳)', 'האגם הטורקיז האייקוני של הביפורטיין'],
           [45.6381, 6.6514, 'Pierra Menta (2,714 מ׳)', 'צוק המונולית המרשים מעל Refuge de Presset'],
           [45.6363, 6.6398, 'Lac d’Amour (2,248 מ׳)', 'אגם לב אלפיני על הדרך ל-La Coire (יום 5)'],
-          [45.6522, 6.6694, 'Col du Grand Fond (2,671 מ׳)', 'שיא הגובה — לבדוק תנאי שלג לפני היציאה!'],
-          [45.6492, 6.5649, 'Refuge de l’Alpage (1,991 מ׳)', 'בקתת גיבוי מומלצת ללילה 6 (28 מקומות)']
+          [45.6522, 6.6694, 'Col du Grand Fond (2,671 מ׳)', 'שיא הגובה — לבדוק תנאי שלג לפני היציאה!']
         ];
         pois.forEach(p => {
           L.marker([p[0], p[1]], { icon: makeIcon('', 'poi-pin', 12) })
@@ -2684,7 +2791,9 @@
         }
 
         // Key labels along top
-        const labelTargets = currentVariant === 'chapieux'
+        const labelTargets = currentVariant === 'gittaz'
+          ? ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Refuge de la Gittaz', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)']
+          : currentVariant === 'chapieux'
           ? ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Les Chapieux — Auberge de la Nova', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)']
           : ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Refuge du Plan de la Lai', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)'];
 
@@ -2692,6 +2801,7 @@
           'Queige (התחלה)': 'Queige',
           'Refuge du Lachat': 'Lachat',
           'Refuge de la Roselette': 'Roselette',
+          'Refuge de la Gittaz': 'La Gittaz',
           'Les Chapieux — Auberge de la Nova': 'Chapieux',
           'Refuge du Plan de la Lai': 'Plan Lai',
           'Col du Grand Fond (שיא הגובה)': 'Grand Fond 2,671 מ׳',
@@ -2812,8 +2922,13 @@
       function renderActiveStageBox() {
         const box = document.getElementById('activeStageBox');
         if (currentStage === 'all') {
-          const totalDist = currentVariant === 'chapieux' ? '100–105 ק״מ' : '99–101 ק״מ';
-          const totalPlus = currentVariant === 'chapieux' ? '~6,450 מ׳' : '~6,080 מ׳';
+          const totalDist = currentVariant === 'gittaz' ? '~101.5 ק״מ' : currentVariant === 'chapieux' ? '100–105 ק״מ' : '99–102 ק״מ';
+          const totalPlus = currentVariant === 'gittaz' ? '~6,210 מ׳' : currentVariant === 'chapieux' ? '~6,450 מ׳' : '~6,080 מ׳';
+          const vText = currentVariant === 'gittaz'
+            ? '<strong>חלופת Refuge de la Gittaz (מומלץ!):</strong> 40 מיטות עם <strong>2 דורמיטורים של בדיוק 8 מיטות</strong>, 57 € חצי פנסיון, מחוץ להצפה של TMB.'
+            : currentVariant === 'chapieux'
+            ? '<strong>חלופת Les Chapieux:</strong> שימו לב — כל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! שווה לבדוק ביטולים במייל או לרדת בשאטל ל-Bourg-Saint-Maurice.'
+            : '<strong>חלופת Plan de la Lai:</strong> דרך Crête des Gittes אל Plan de la Lai (19 מיטות + יורט של 6 — נפתחת תחילת פברואר 2027!).';
           box.innerHTML = `
             <span class="stage-date-tag">10–16 ביולי 2027 · 7 ימים</span>
             <h3>סקירת המסלול המלא</h3>
@@ -2823,23 +2938,21 @@
               <div class="mini-stat"><div class="v">2,671 מ׳</div><div class="k">שיא (Grand Fond)</div></div>
               <div class="mini-stat"><div class="v">6 לילות</div><div class="k">בבקתות הרים</div></div>
             </div>
-            <p class="stage-note-text">${currentVariant === 'chapieux'
-              ? '<strong>חלופת Les Chapieux:</strong> עוקפת את Croix du Bonhomme הסגורה אל עמק Les Chapieux (קיבולת 55–61 מקומות — הכי בטוח לקבוצה של 8).'
-              : '<strong>חלופת Plan de la Lai:</strong> עוברת על קו הגובה דרך Crête des Gittes אל Plan de la Lai (19 מיטות + יורט של 6 — צפוף ל-8!).'}</p>
-            <div class="stage-warn danger">בחרו יום מהכפתורים למעלה כדי לזום אליו ולראות פרטי לינה, קושי ודגשים.</div>
+            <p class="stage-note-text">${vText}</p>
+            <div class="stage-warn danger">כל החלופות ללילה 3 ולילה 6 מסומנות בכתום/אדום על המפה — לחצו עליהן לפרטים!</div>
           `;
           return;
         }
 
         const s = STAGES.find(x => x.id === currentStage);
-        const isAlt = currentVariant === 'plandelalai';
-        const title = (isAlt && s.titleAlt) ? s.titleAlt : s.title;
-        const dist = (isAlt && s.distanceAlt) ? s.distanceAlt : s.distance;
-        const dp = (isAlt && s.dPlusAlt) ? s.dPlusAlt : s.dPlus;
-        const dm = (isAlt && s.dMinusAlt) ? s.dMinusAlt : s.dMinus;
-        const hrs = (isAlt && s.hoursAlt) ? s.hoursAlt : s.hours;
-        const cap = (isAlt && s.capacityAlt) ? s.capacityAlt : s.capacity;
-        const hl = (isAlt && s.highlightAlt) ? s.highlightAlt : s.highlight;
+        const pick = k => currentVariant === 'plandelalai' && s[k + 'Lai'] !== undefined ? s[k + 'Lai'] : currentVariant === 'chapieux' && s[k + 'Chap'] !== undefined ? s[k + 'Chap'] : s[k];
+        const title = pick('title');
+        const dist = pick('distance');
+        const dp = pick('dPlus');
+        const dm = pick('dMinus');
+        const hrs = pick('hours');
+        const cap = pick('capacity');
+        const hl = pick('highlight');
 
         box.innerHTML = `
           <span class="stage-date-tag" style="background:${s.color}20;color:${s.color};">${s.short} · ${s.date}/2027</span>
@@ -2874,16 +2987,16 @@
       // ================= DAILY STAGE CARDS =================
       function renderStagesList() {
         const list = document.getElementById('stagesList');
-        const isAlt = currentVariant === 'plandelalai';
+        const pick = (s, k) => currentVariant === 'plandelalai' && s[k + 'Lai'] !== undefined ? s[k + 'Lai'] : currentVariant === 'chapieux' && s[k + 'Chap'] !== undefined ? s[k + 'Chap'] : s[k];
         list.innerHTML = STAGES.map((s, idx) => {
-          const title = (isAlt && s.titleAlt) ? s.titleAlt : s.title;
-          const dist = (isAlt && s.distanceAlt) ? s.distanceAlt : s.distance;
-          const dp = (isAlt && s.dPlusAlt) ? s.dPlusAlt : s.dPlus;
-          const dm = (isAlt && s.dMinusAlt) ? s.dMinusAlt : s.dMinus;
-          const hrs = (isAlt && s.hoursAlt) ? s.hoursAlt : s.hours;
-          const end = (isAlt && s.endAlt) ? s.endAlt : s.end;
-          const cap = (isAlt && s.capacityAlt) ? s.capacityAlt : s.capacity;
-          const hl = (isAlt && s.highlightAlt) ? s.highlightAlt : s.highlight;
+          const title = pick(s, 'title');
+          const dist = pick(s, 'distance');
+          const dp = pick(s, 'dPlus');
+          const dm = pick(s, 'dMinus');
+          const hrs = pick(s, 'hours');
+          const end = pick(s, 'end');
+          const cap = pick(s, 'capacity');
+          const hl = pick(s, 'highlight');
 
           return `
             <article class="stage-card ${idx === 0 || s.id === 3 ? 'open' : ''}" data-stage="${s.id}">
@@ -2995,6 +3108,7 @@
                   <option value="not_open" ${st === 'not_open' ? 'selected' : ''}>טרם נפתח</option>
                   <option value="sent" ${st === 'sent' ? 'selected' : ''}>נשלח מייל</option>
                   <option value="confirmed" ${st === 'confirmed' ? 'selected' : ''}>מאושר ✓</option>
+                  <option value="full" ${st === 'full' ? 'selected' : ''}>מלא (Complet)</option>
                 </select>
               </td>
             </tr>
@@ -3017,8 +3131,10 @@
       const DATE_MAP = {
         lachat: '10/07/2027',
         roselette: '11/07/2027',
-        nova: '12/07/2027',
+        gittaz: '12/07/2027',
         plandelalai: '12/07/2027',
+        roselend: '12/07/2027',
+        nova: '12/07/2027',
         presset: '13/07/2027',
         coire: '14/07/2027',
         arolles: '15/07/2027',
@@ -3253,15 +3369,15 @@ ${sender}`;
 
       function buildStageAnswer(stageId) {
         const s = STAGES.find(x => x.id === stageId);
-        const isAlt = currentVariant === 'plandelalai';
-        const title = (isAlt && s.titleAlt) ? s.titleAlt : s.title;
-        const dist = (isAlt && s.distanceAlt) ? s.distanceAlt : s.distance;
-        const dp = (isAlt && s.dPlusAlt) ? s.dPlusAlt : s.dPlus;
-        const dm = (isAlt && s.dMinusAlt) ? s.dMinusAlt : s.dMinus;
-        const hrs = (isAlt && s.hoursAlt) ? s.hoursAlt : s.hours;
-        const end = (isAlt && s.endAlt) ? s.endAlt : s.end;
-        const cap = (isAlt && s.capacityAlt) ? s.capacityAlt : s.capacity;
-        const hl = (isAlt && s.highlightAlt) ? s.highlightAlt : s.highlight;
+        const pick = k => currentVariant === 'plandelalai' && s[k + 'Lai'] !== undefined ? s[k + 'Lai'] : currentVariant === 'chapieux' && s[k + 'Chap'] !== undefined ? s[k + 'Chap'] : s[k];
+        const title = pick('title');
+        const dist = pick('distance');
+        const dp = pick('dPlus');
+        const dm = pick('dMinus');
+        const hrs = pick('hours');
+        const end = pick('end');
+        const cap = pick('capacity');
+        const hl = pick('highlight');
         let html = `<p><strong>${s.short} (${s.date}/2027): ${escapeHtml(title)}</strong></p>
           <ul>
             <li>מרחק: <strong>${dist} ק״מ</strong> (${hrs})</li>
@@ -3303,7 +3419,7 @@ ${sender}`;
         const stageMatchers = [
           { id: 1, re: /(יום 1|יום א |יום ראשון|10\/7|10 ביולי|lachat|לאשט|סאיזי|saisies)/ },
           { id: 2, re: /(יום 2|יום ב |יום שני|11\/7|11 ביולי|roselette|רוזלט|clocher|joly|גולי)/ },
-          { id: 3, re: /(יום 3|יום ג |יום שלישי|12\/7|12 ביולי|chapieux|שאפיו|nova|נובה|plan de la lai|פלאן דה לה ליי|gittes)/ },
+          { id: 3, re: /(יום 3|יום ג |יום שלישי|12\/7|12 ביולי|gittaz|גיטז|chapieux|שאפיו|nova|נובה|plan de la lai|פלאן דה לה ליי|gittes|roselend|רוזלנד)/ },
           { id: 4, re: /(יום 4|יום ד |יום רביעי|13\/7|13 ביולי|presset|פרסט|grand fond|גרנד פונד|pierra menta|פיארה)/ },
           { id: 5, re: /(יום 5|יום ה |יום חמישי|14\/7|14 ביולי|coire|קואר|bresson|lac d ?amour|לאק דאמור|בסטיליה)/ },
           { id: 6, re: /(יום 6|יום ו |יום שישי|15\/7|15 ביולי|arolles|ארול|alpage|אלפאז|saint guerin|סן גרן|גשר תלוי)/ },
@@ -3320,15 +3436,16 @@ ${sender}`;
             build: () => ({
               html: `<p><strong>מתי אפשר להתחיל להזמין לקיץ 2027?</strong></p>
                 <ul>
-                  <li><strong>Auberge de la Nova (Les Chapieux):</strong> <u>כבר פתוחה!</u> נפתחה ב-15 באוקטובר 2026 (חלק מ-TMB) — להיכנס לבדוק מיד.</li>
-                  <li><strong>Roselette:</strong> עונת 1.6–30.9.2027 מנוהלת ב-laroselette.com / monrefugepaysdumontblanc.com — לבדוק כבר עכשיו.</li>
-                  <li><strong>Plan de la Lai (FFCAM):</strong> פתיחה אונליין ב<strong>תחילת פברואר 2027</strong>.</li>
-                  <li><strong>Refuge de Presset (FFCAM, 30 מיטות!):</strong> נפתחת ברבעון הראשון (פברואר–מרץ) ב-refugedepresset.ffcam.fr.</li>
-                  <li><strong>Lachat, La Coire, Arolles, l’Alpage:</strong> לרוב פברואר–אפריל — מומלץ לשלוח מייל גישוש כבר עכשיו לקבוצה של 8.</li>
+                  <li><strong>Auberge de la Nova (Les Chapieux):</strong> נפתחה 15.10.2026 — <u>כל יולי 2027 כבר Complet!</u> (שווה לנסות מייל ביטולים).</li>
+                  <li><strong>Refuge de la Gittaz (החלופה המומלצת ללילה 3!):</strong> 40 מיטות, 2 דורמים של 8, 57 € — <u>לפנות עכשיו!</u> (contact@refuge-gittaz.com).</li>
+                  <li><strong>Roselette:</strong> עונת 1.6–30.9.2027 — לבדוק כבר עכשיו.</li>
+                  <li><strong>Plan de la Lai (FFCAM):</strong> פתיחה אונליין ב<strong>תחילת פברואר 2027</strong> (גיבוי ללילה 3!).</li>
+                  <li><strong>Refuge de Presset (FFCAM, 30 מיטות!):</strong> נפתחת ברבעון הראשון (פברואר–מרץ).</li>
+                  <li><strong>Lachat, La Coire, Arolles, l’Alpage:</strong> לרוב פברואר–אפריל — מומלץ מייל גישוש כבר עכשיו.</li>
                 </ul>`,
               actions: [
-                { label: 'לטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) },
-                { label: 'צור מייל בצרפתית', run: () => document.getElementById('tools-section').scrollIntoView({ behavior: 'smooth' }) }
+                { label: 'שלח מייל ל-Gittaz', run: () => jumpToEmailFor('gittaz') },
+                { label: 'לטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) }
               ]
             })
           });
@@ -3336,21 +3453,23 @@ ${sender}`;
 
         // Croix du Bonhomme closure / alternatives
         const bonhommeScore = scoreTerms(q, [
-          'bonhomme', 'בונהום', 'בונום', 'סגור', 'סגורה', 'שיפוץ', '2029', 'חלופה', 'עקיפה', 'chapieux', 'שאפיו', 'plan de la lai', 'מה עדיף', 'הבדל'
+          'bonhomme', 'בונהום', 'בונום', 'סגור', 'סגורה', 'שיפוץ', '2029', 'חלופה', 'חלופות', 'אלטרנטיב', 'עקיפה', 'chapieux', 'שאפיו', 'plan de la lai', 'gittaz', 'גיטז', 'מלא', 'מלאה', 'complet', 'לילה 3', 'מה עדיף', 'הבדל'
         ]);
         if (bonhommeScore >= 2) {
           intents.push({
-            score: bonhommeScore + (q.includes('bonhomme') || q.includes('סגור') ? 3 : 0),
+            score: bonhommeScore + (q.includes('bonhomme') || q.includes('סגור') || q.includes('מלא') || q.includes('חלופ') || q.includes('אלטרנטיב') || q.includes('gittaz') ? 5 : 0),
             build: () => ({
-              html: `<p><strong>Refuge de la Croix du Bonhomme סגורה לחלוטין לשיפוץ</strong> (נסגרה באוגוסט 2026 ותיפתח רק בקיץ 2029) — אין שם לינה, אוכל, מים או מחסה.</p>
-                <p>ללילה 3 (12/7) יש 2 חלופות:</p>
+              html: `<p><strong>Croix du Bonhomme סגורה עד 2029, וכל יולי 2027 ב-Nova (Chapieux) כבר Complet!</strong></p>
+                <p>החלופות הפעילות ללילה 3 (12/7), כולן מסומנות על המפה:</p>
                 <ul>
-                  <li><strong>Les Chapieux — Auberge de la Nova (מומלץ ל-8):</strong> 55–61 מקומות, כבר פתוחה להזמנה, ~72 € חצי פנסיון בדורם (מזומן בלבד!). מוסיף ~2.5–3 ק״מ ירידה ביום 3 וטיפוס ביום 4.</li>
-                  <li><strong>Plan de la Lai (FFCAM):</strong> דרך המרפסת של Crête des Gittes. נפתחת בתחילת פברואר 2027, אבל רק <strong>19 מיטות + יורט של 6</strong> — צפוף מאוד ל-8.</li>
+                  <li><strong>🥇 Refuge de la Gittaz (מומלץ!):</strong> 40 מיטות (2 דורמים של בדיוק 8!), <strong>57 €</strong>, מזומן בלבד, ללא קליטה, מחוץ להצפה של TMB.</li>
+                  <li><strong>🥈 Plan de la Lai (FFCAM):</strong> 19 מיטות + יורט של 6 — נפתחת בתחילת פברואר 2027.</li>
+                  <li><strong>🥉 Chalet de Roselend:</strong> מלון 2★ ליד האגם (חדרים פרטיים/משפחתיים).</li>
                 </ul>`,
               actions: [
-                { label: 'עבור לחלופת Chapieux', run: () => { switchVariantUI('chapieux'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
-                { label: 'עבור לחלופת Plan de la Lai', run: () => { switchVariantUI('plandelalai'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+                { label: 'הצג חלופת Gittaz במפה', run: () => { switchVariantUI('gittaz'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+                { label: 'הצג חלופת Plan de la Lai', run: () => { switchVariantUI('plandelalai'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+                { label: 'מייל ל-Gittaz', run: () => jumpToEmailFor('gittaz') }
               ]
             })
           });
@@ -3366,7 +3485,7 @@ ${sender}`;
             build: () => ({
               html: `<p><strong>תשלום, מזומן וחשמל בבקתות:</strong></p>
                 <ul>
-                  <li><strong>ללא כרטיסי אשראי (מזומן חובה!):</strong> <strong>Refuge de la Coire</strong> (~56 €) ו-<strong>Auberge de la Nova</strong> (~72 € בדורם).</li>
+                  <li><strong>ללא כרטיסי אשראי (מזומן חובה!):</strong> <strong>Refuge de la Gittaz</strong> (57 €), <strong>Refuge de la Coire</strong> (~56 €) ו-<strong>Auberge de la Nova</strong> (~72 € בדורם).</li>
                   <li><strong>ללא טעינת סלולרי:</strong> ב-<strong>La Coire</strong> החשמל סולארי מוגבל — חובה להביא Power Bank!</li>
                   <li><strong>המלצה:</strong> להגיע עם <strong>150–250 € במזומן לאדם</strong> (לתשלום באלו שללא אשראי + בירה, מקלחת, קפה ופיקניקים).</li>
                 </ul>`,
@@ -3452,7 +3571,7 @@ ${sender}`;
                   <li><strong>La Coire:</strong> 22 מיטות (36%).</li>
                   <li><strong>Presset:</strong> 30 מיטות (5 דורמים, 27%) — קריטי בגלל הביקוש.</li>
                 </ul>
-                <p><strong>הכי מרווחות:</strong> Auberge de la Nova (55–61 מקומות) ו-Lachat (32 מיטות, חדרים של 2–4 + דורמים של 6).</p>`,
+                <p><strong>הכי מרווחות:</strong> <strong>Refuge de la Gittaz</strong> (40 מיטות — 2 דורמים של בדיוק 8!) ו-Lachat (32 מיטות, חדרים של 2–4 + דורמים של 6). (Nova ב-Chapieux מרווחת אך כל יולי 2027 מלא).</p>`,
               actions: [
                 { label: 'השוואה בטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) }
               ]
@@ -3609,6 +3728,7 @@ ${sender}`;
         if (q.includes('מייל') || q.includes('אימייל') || q.includes('email') || q.includes('צרפתית')) {
           const matchedRef = EMAIL_REFUGES.find(r =>
             q.includes(r.id) ||
+            (r.id === 'gittaz' && (q.includes('גיטז') || q.includes('לה גיטז'))) ||
             (r.id === 'nova' && (q.includes('נובה') || q.includes('שאפיו'))) ||
             (r.id === 'presset' && q.includes('פרסט')) ||
             (r.id === 'coire' && q.includes('קואר')) ||
@@ -3624,7 +3744,7 @@ ${sender}`;
                 ? `<p>פתחתי עבורך אפשרות לקפוץ למחולל המיילים בצרפתית כש-<strong>${escapeHtml(matchedRef.name)}</strong> כבר נבחרה${matchedRef.email ? ` (<span class="ltr">${escapeHtml(matchedRef.email)}</span>)` : ' (הזמנה דרך האתר/טלפון)'}.</p>`
                 : '<p>באתר יש מחולל מיילים מוכן בצרפתית ל-8 מבוגרים כולל תאריכי הלילות ומגבלות תזונה.</p>',
               actions: [
-                { label: matchedRef ? `מייל ל-${matchedRef.name.split(' ').slice(-1)[0]}` : 'פתח מחולל מיילים', run: () => jumpToEmailFor(matchedRef ? matchedRef.id : 'nova') }
+                { label: matchedRef ? `מייל ל-${matchedRef.name.split(' ').slice(-1)[0]}` : 'פתח מחולל מיילים', run: () => jumpToEmailFor(matchedRef ? matchedRef.id : 'gittaz') }
               ]
             })
           });
