@@ -277,12 +277,12 @@
 
     .alert-strip-inner {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 28px;
       font-size: 0.92rem;
     }
 
-    .alert-item strong {
+    .alert-item > strong {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -290,6 +290,9 @@
       font-weight: 700;
       margin-bottom: 2px;
     }
+
+    .tools-grid > *, .field { min-width: 0; }
+    .field select, .field input { max-width: 100%; min-width: 0; }
 
     .alert-item p {
       margin: 0;
@@ -450,6 +453,26 @@
       color: #FFFFFF;
     }
 
+    .dir-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 18px; }
+    .dir-card {
+      text-align: right; background: #FFFFFF; color: var(--ink); cursor: pointer;
+      border: 2px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dir-card:hover { border-color: var(--line-strong); }
+    .dir-card[aria-pressed="true"] { border-color: var(--lac); box-shadow: var(--shadow-md); }
+    .dir-card .dir-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .dir-card strong.dir-name { font-size: 1.08rem; }
+    .dir-card .dir-state { font-size: 0.78rem; font-weight: 700; color: var(--lac-dark); white-space: nowrap; }
+    .dir-card .dir-nums { display: block; color: var(--ink-muted); font-size: 0.88rem; margin: 2px 0 8px; }
+    .dir-card .dir-line { display: block; font-size: 0.9rem; line-height: 1.5; padding-right: 20px; position: relative; }
+    .dir-card .dir-line::before { position: absolute; right: 0; font-weight: 700; }
+    .dir-card .dir-line.pro::before { content: '+'; color: var(--pine); }
+    .dir-card .dir-line.con::before { content: '−'; color: var(--grp-red); }
+    @media (max-width: 760px) {
+      .dir-cards { grid-template-columns: 1fr; }
+      .variant-toggle { flex-wrap: wrap; }
+    }
     .variant-toggle {
       display: inline-flex;
       background: #FFFFFF;
@@ -1603,7 +1626,7 @@
           <span>GRP Tour du Beaufortain · האלפים הצרפתיים (Savoie)</span>
         </div>
         <h1>טור דה ביפורטיין</h1>
-        <p class="hero-sub">מדריך תכנון משותף ל-8 מבוגרים שיוצאים ב-10 ביולי 2027. מסלול מעגלי של 7 ימים בין אגמי טורקיז, מרעי גבינת בופור ופסגות גרניט — כולל ההתאמות ההכרחיות לקיץ 2027.</p>
+        <p class="hero-sub">מדריך תכנון משותף ל-8 מבוגרים שיוצאים ב-10 ביולי 2027. מסלול של 7 ימים, בשתי אפשרויות כיוון, בין אגמי טורקיז, מרעי גבינת בופור ופסגות גרניט — כולל ההתאמות ההכרחיות לקיץ 2027.</p>
         <div class="hero-stats">
           <div class="hero-stat">
             <div class="val">10–16/7</div>
@@ -1614,8 +1637,8 @@
             <div class="lbl">מבוגרים בקבוצה</div>
           </div>
           <div class="hero-stat">
-            <div class="val">~100 ק״מ</div>
-            <div class="lbl">+6,080 מ׳ טיפוס מצטבר</div>
+            <div class="val" id="heroKm">~100 ק״מ</div>
+            <div class="lbl" id="heroUp">טיפוס מצטבר</div>
           </div>
           <div class="hero-stat">
             <div class="val">2,671 מ׳</div>
@@ -1637,11 +1660,15 @@
     <div class="container alert-strip-inner">
       <div class="alert-item">
         <strong>⚠ Croix du Bonhomme סגורה + Nova מלאה</strong>
-        <p><strong>Croix du Bonhomme</strong> סגורה לשיפוץ עד 2029, וכל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! ההמלצה המעודכנת ללילה 3: <strong>Refuge de la Gittaz</strong> (40 מיטות, דורמים של 8).</p>
+        <p><strong>Croix du Bonhomme</strong> סגורה לשיפוץ עד 2029, וכל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! החלופות: <strong>Refuge de la Gittaz</strong> (40 מקומות, אפשר לפנות עכשיו) או <strong>Plan de la Lai</strong> (נפתח בתחילת פברואר).</p>
       </div>
       <div class="alert-item">
-        <strong>⚠ בקתות קטנות + יום הבסטיליה (14/7)</strong>
-        <p>בקתות כמו Plan de la Lai (19 מיטות), Arolles (20) ו-Coire (22) קטנות משמעותית מ-TMB. 8 מבוגרים = עד 42% מבקתה שלמה — חייבים להזמין מיד עם פתיחת ההרשמה (פברואר–אפריל).</p>
+        <strong>⚠ שני אירועי אופניים ב-Les Saisies</strong>
+        <p><strong>11/7:</strong> סיום Étape du Tour עם 16,000 רוכבים. <strong>14/7:</strong> סיום שלב 11 של הטור דה פראנס. ב-10/7 וב-11/7 יהיה עמוס סביב Lachat, וצפויות חסימות כבישים (טרם פורסמו). אפשרות ב׳ עוקפת את זה. ב-17–18/7 יש גם מרוץ Ultra Tour du Beaufortain ב-Queige.</p>
+      </div>
+      <div class="alert-item">
+        <strong>⚠ להזמין עכשיו, לא באפריל</strong>
+        <p><strong>La Coire</strong> כבר פתוחה אונליין. <strong>Presset</strong> צפויה להיפתח בתחילת ינואר (ב-2026 נפתחה ב-5/1). אל <strong>Lachat</strong>, <strong>Gittaz</strong> ו-<strong>Arolles</strong> כדאי לפנות כבר היום.</p>
       </div>
       <div class="alert-item">
         <strong>❄ שלג פוטנציאלי בתחילת יולי</strong>
@@ -1679,6 +1706,23 @@
           <p>לחצו על יום כדי להתמקד בו במפה ובטבלת השלבים. ריחוף על פרופיל הגבהים מציג את המיקום המדויק על המפה הטופוגרפית.</p>
         </div>
 
+        <div class="dir-cards" role="group" aria-label="בחירת כיוון המסלול">
+          <button type="button" class="dir-card" data-dir="fwd" aria-pressed="true">
+            <span class="dir-top"><strong class="dir-name">אפשרות א׳: הכיוון הקלאסי, מ-Queige</strong><span class="dir-state"></span></span>
+            <span class="dir-nums"></span>
+            <span class="dir-line pro">מעגל שלם: מתחילים ומסיימים ב-Queige</span>
+            <span class="dir-line con">ב-10–11/7 אתם ליד Les Saisies, בדיוק כש-16,000 רוכבים מסיימים שם</span>
+            <span class="dir-line con">חייבים לתפוס את Lachat לשבת 10/7 מוקדם מאוד</span>
+          </button>
+          <button type="button" class="dir-card" data-dir="rev" aria-pressed="false">
+            <span class="dir-top"><strong class="dir-name">אפשרות ב׳: הפוך, מ-Arêches</strong><span class="dir-state"></span></span>
+            <span class="dir-nums"></span>
+            <span class="dir-line pro">רחוקים מ-Les Saisies ב-11/7, ומגיעים ל-Lachat ב-15/7, יום אחרי הטור</span>
+            <span class="dir-line pro">יום ראשון קצר, ויותר מקום ב-La Coire (26 פנויים ב-11/7, מול 20 ב-14/7)</span>
+            <span class="dir-line con">לא מעגל: צריך הסעה ל-Arêches, ומוותרים על הקטע Arolles–Queige</span>
+          </button>
+        </div>
+
         <div class="map-workspace">
           <div class="map-toolbar">
             <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
@@ -1687,9 +1731,9 @@
                 <span class="tmb-swatch" aria-hidden="true"></span>
                 <span>TMB סמוך</span>
               </button>
-              <div class="variant-toggle" role="group" aria-label="בחירת חלופת יום 3">
-                <button type="button" class="active" data-variant="gittaz">Refuge de la Gittaz (מומלץ!)</button>
-                <button type="button" data-variant="plandelalai">Plan de la Lai (נפתח פבר׳)</button>
+              <div class="variant-toggle" role="group" aria-label="בחירת הלינה בין Roselette ל-Presset">
+                <button type="button" class="active" data-variant="gittaz">Refuge de la Gittaz (לפנות עכשיו)</button>
+                <button type="button" data-variant="plandelalai">Plan de la Lai (דרך הרכס, נפתח פבר׳)</button>
                 <button type="button" data-variant="chapieux">Les Chapieux (Nova מלאה)</button>
               </div>
             </div>
@@ -1702,12 +1746,12 @@
               <div class="active-stage-box" id="activeStageBox"></div>
 
               <div class="map-legend">
-                <div class="legend-row"><span class="leg-dot" style="background: var(--pine);"></span><span>נקודת יציאה/סיום (Queige)</span></div>
+                <div class="legend-row"><span class="leg-dot" style="background: var(--pine);"></span><span>נקודת יציאה / סיום</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: var(--bg-deep);"></span><span>בקתת לינה ממוספרת</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: #C06C28;"></span><span>חלופת לינה פעילה (Gittaz / Lai / Roselend / Alpage)</span></div>
                 <div class="legend-row"><span class="leg-x">✕</span><span>סגור (Bonhomme) או מלא (Nova ביולי)</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: var(--grp-yellow); border: 1.5px solid #162421;"></span><span>מעבר הרים / נקודת עניין</span></div>
-                <div class="legend-row"><span class="leg-line"></span><span>עקיפה חלופית (יום 3)</span></div>
+                <div class="legend-row"><span class="leg-line"></span><span>קטע העקיפה של Croix du Bonhomme</span></div>
                 <div class="legend-row"><span class="leg-line" style="border-top-color:#5B3FA3;"></span><span>מסלול TMB סמוך (חפיפה ב-Col du Bonhomme)</span></div>
               </div>
             </aside>
@@ -1722,7 +1766,7 @@
           </div>
 
           <div class="map-disclaimer">
-            <span><strong>דיוק המפה:</strong> הנקודות מבוססות על קואורדינטות GPS מאומתות של הבקתות, הפסגות והמעברים. לניווט שטח מדויק יש להוריד קובץ GPX רשמי ולשאת מפת IGN Top 25 <code>3532OT</code>.</span>
+            <span><strong>דיוק המפה:</strong> הקו עוקב אחרי שבילים מ-OpenStreetMap (© התורמים, חושב ב-BRouter), והמרחקים והטיפוסים נמדדו עליו. קו ה-TMB סכמטי. זו מפה לתכנון: לניווט בשטח יש להוריד קובץ GPX רשמי ולשאת מפת IGN Top 25 <code>3532OT</code>.</span>
             <a href="https://www.tour-du-beaufortain.com/" target="_blank" rel="noopener">הורדת GPX ב-tour-du-beaufortain.com ↗</a>
           </div>
         </div>
@@ -1734,7 +1778,7 @@
       <div class="container">
         <div class="section-head">
           <h2>תוכנית יומית (10–16 ביולי 2027)</h2>
-          <p>לחצו על כל יום לפרטי השטח, קיבולת הבקתה, אפשרויות תשלום ודגשים מיוחדים. נתוני המרחקים והטיפוסים הקלאסיים מבוססים על 7 הימים מ-Queige.</p>
+          <p>לחצו על כל יום לפרטי השטח, קיבולת הבקתה, אפשרויות תשלום ודגשים מיוחדים. המרחקים והטיפוסים נמדדו על שבילי המפה; שעות ההליכה הן ללא הפסקות. הכיוון נבחר למעלה, מעל המפה.</p>
         </div>
 
         <div class="stages-list" id="stagesList"></div>
@@ -1770,24 +1814,24 @@
 
         <div class="booking-timeline">
           <div class="bt-step urgent">
-            <div class="when">דחוף עכשיו (דצמבר 2026)</div>
-            <h4>Refuge de la Gittaz + Nova</h4>
-            <p>כל יולי ב-<strong>Nova</strong> כבר <code>Complet</code>! פונים מיד ל-<strong>Refuge de la Gittaz</strong> (40 מיטות, 2 דורמי 8, 57 €) ובודקים גם <strong>Chalet de Roselend</strong>.</p>
+            <div class="when">עכשיו (דצמבר 2026)</div>
+            <h4>La Coire, Lachat, Gittaz, Arolles</h4>
+            <p><strong>La Coire</strong> פתוחה אונליין. <strong>Lachat</strong> דחוף במיוחד לאפשרות א׳ (סוף השבוע של Étape du Tour). מ-<strong>Gittaz</strong> לבקש 8 מקומות ולברר תנאי ביטול. <strong>Arolles</strong> רק במייל.</p>
+          </div>
+          <div class="bt-step urgent">
+            <div class="when">מתחילת ינואר 2027</div>
+            <h4>Refuge de Presset</h4>
+            <p>ב-2026 ההזמנות לקיץ נפתחו ב-5 בינואר. תאריך 2027 טרם פורסם, אז לבדוק את האתר כל יום. גם <strong>Roselette</strong>: לבדוק זמינות עכשיו.</p>
           </div>
           <div class="bt-step">
-            <div class="when">עכשיו – ינואר 2027</div>
-            <h4>Roselette ובדיקת פרטיות</h4>
-            <p>לבדוק זמינות קיץ 2027 ב-<strong>Roselette</strong> (1.6–30.9.2027) ולשלוח מייל גישוש ל-Lachat, La Coire, Arolles ו-l’Alpage לקבוצה של 8.</p>
-          </div>
-          <div class="bt-step">
-            <div class="when">תחילת פברואר – מרץ 2027</div>
-            <h4>פתיחת FFCAM (Lai &amp; Presset)</h4>
-            <p><strong>Plan de la Lai</strong> נפתחת אונליין בתחילת <strong>פברואר 2027</strong> (גיבוי ללילה 3!). <strong>Refuge de Presset</strong> (30 מיטות!) נפתחת ברבעון הראשון — לתפוס מיד.</p>
+            <div class="when">תחילת פברואר 2027</div>
+            <h4>Plan de la Lai</h4>
+            <p>נפתחת אונליין בלבד. אם תופסים 8 מקומות, המסלול עובר ב-<strong>Crête des Gittes</strong>, והיום עם Grand Fond קצר. המחיר: יום של ~18.5 ק״מ.</p>
           </div>
           <div class="bt-step done-color">
             <div class="when">יוני – תחילת יולי 2027</div>
-            <h4>בדיקת שלג + עדכון תזונה</h4>
-            <p>מתקשרים/שולחים מייל שבוע לפני היציאה לבדוק תנאי שלג ב-Col du Grand Fond ומאשרים כמות צמחוניים/רגישויות.</p>
+            <h4>שלג, כבישים ותזונה</h4>
+            <p>לבדוק שלג ב-Col du Grand Fond, חסימות כבישים של אירועי האופניים, ולאשר תזונה מול הבקתות.</p>
           </div>
         </div>
       </div>
@@ -1910,10 +1954,12 @@
 
         <div class="logistics-grid">
           <div class="info-card">
-            <h3>🚐 הגעה ויציאה (Queige)</h3>
+            <h3>🚐 הגעה ויציאה</h3>
             <ul>
               <li><strong>הכי נוח ל-8:</strong> מיניבוס/טרנספר פרטי משדה התעופה <strong>ז׳נבה (GVA)</strong> או <strong>ליון (LYS)</strong> ישירות ל-Queige / Beaufort.</li>
               <li><strong>בתחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> (חינמי/מופחת ביולי–אוגוסט) ל-Queige, Beaufort ו-Arêches.</li>
+              <li><strong>אפשרות ב׳:</strong> מתחילים ב-<strong>Arêches</strong> ומסיימים ב-Queige. לבדוק לוח אוטובוסים לשבת 10/7 או לסגור הסעה.</li>
+              <li><strong>חסימות כבישים:</strong> צפויות ב-11/7 (Étape du Tour) וב-14/7 (הטור דה פראנס). לא לתכנן נסיעות באזור בימים האלה בלי לבדוק.</li>
               <li><strong>אחסון ציוד עודף:</strong> אם ממשיכים לטייל אחרי הטרק, כדאי להשאיר מזוודות במלון של לילת הפתיחה/סיום ב-Albertville או ז׳נבה.</li>
             </ul>
           </div>
@@ -1931,7 +1977,7 @@
             <h3>🧭 ניווט, מזומן וחירום</h3>
             <ul>
               <li><strong>מפת נייר חובה:</strong> <span class="ltr">IGN Top 25: 3532OT Massif du Beaufortain</span> + אפליקציית אופליין עם GPX.</li>
-              <li><strong>מזומן באירו:</strong> חובה לכל מטייל (ב-<strong>Refuge de la Coire</strong> וב-<strong>Auberge de la Nova</strong> לא מקבלים אשראי!). מומלץ ~150–250 € במזומן לאקסטרות/פיקניקים או תשלום מלא במקום שדורש זאת.</li>
+              <li><strong>מזומן באירו:</strong> חובה לכל מטייל (ב-<strong>Refuge de la Gittaz</strong> משלמים רק במזומן או בצ׳ק). מומלץ ~150–250 € במזומן לאקסטרות/פיקניקים או תשלום מלא במקום שדורש זאת.</li>
               <li><strong>חירום בהרים בצרפת:</strong> חיוג <strong class="ltr">112</strong> (חירום אירופאי, עובד גם בלי קליטה מקומית של המפעיל שלכם) — מגיע ל-PGHM (יחידת החילוץ ההררית).</li>
               <li><strong>סגירת Croix du Bonhomme:</strong> אין לעצור באתר הבנייה ואין לסמוך על מחסה או מים שם.</li>
             </ul>
@@ -1966,9 +2012,10 @@
         <div class="decisions-box">
           <div>
             <h2>מה צריך לסגור ביחד בקבוצה?</h2>
-            <p style="margin: 0; color: #CFE0DC;">ברגע שתענו על 4 השאלות האלו, אפשר לעבור משלב התכנון לשליחת מיילים והזמנת טיסות:</p>
+            <p style="margin: 0; color: #CFE0DC;">ברגע שתענו על 5 השאלות האלו, אפשר לעבור משלב התכנון לשליחת מיילים והזמנת טיסות:</p>
             <ol>
               <li><strong>קצב ומשך:</strong> 7 ימים (המסלול שכאן), מרווח ל-8 ימים, או מהיר ב-6 ימים?</li>
+              <li><strong>כיוון:</strong> א׳ הקלאסי מ-Queige, או ב׳ ההפוך מ-Arêches שעוקף את אירועי האופניים?</li>
               <li><strong>סגנון לינה:</strong> כולם סבבה עם דורמיטורים משותפים, או שחלק רוצים חדרים פרטיים/אוהל איפה שאפשר?</li>
               <li><strong>שדה תעופה ותאריכי טיסה:</strong> ז׳נבה (GVA) או ליון (LYS)? האם יש לילה לפני/אחרי הטרק?</li>
               <li><strong>תזונה מיוחדת:</strong> מי צמחוני, טבעוני, ללא גלוטן או שומר כשרות — כדי להודיע לבקתות מראש.</li>
@@ -2039,103 +2086,75 @@
       'use strict';
 
       // ================= VERIFIED DATA =================
-      const STAGES = [
+      const STAGES_FWD = [
         {
           id: 1,
+          leg: 's1',
           date: '10/7',
-          title: 'Queige ← Refuge du Lachat',
+          title: 'Queige ‏←‏ Refuge du Lachat',
           short: 'יום 1',
           color: '#2F5D50',
-          distance: 15.4,
-          dPlus: 1300,
-          dMinus: 340,
-          hours: '5.5–6.5 ש׳',
           start: 'Queige (583 מ׳)',
           end: 'Refuge du Lachat (1,555 מ׳)',
           endElev: 1555,
           capacity: '32 מיטות (דורמים של 6 + חדרי 2–4)',
           highlight: 'פתיחה ירוקה דרך יערות ועמקי ביפורטיין, עם נופים פתוחים לכיוון Aravis והמון בלאן.',
-          note: 'יום עלייה רציף של כ-1,300 מ׳ — כדאי לצאת מוקדם ולשמור קצב נוח כדי להיכנס לעניינים.',
-          warn: null,
+          note: 'יום עלייה רציף של כ-1,250 מ׳ — כדאי לצאת מוקדם ולשמור קצב נוח כדי להיכנס לעניינים.',
+          warn: 'ערב Étape du Tour: 16,000 רוכבים מסיימים מחר ב-Les Saisies הסמוכה. להזמין את Lachat לפני הכול.',
           warnType: 'normal',
-          chips: ['חצי פנסיון זמין', 'גישה נוחה מ-Albertville', 'חימום ונוחות גבוהה']
+          chips: ['67 € דורם / 77 € חדר', 'גישה נוחה מ-Albertville', 'חימום ונוחות גבוהה']
         },
         {
           id: 2,
+          leg: 's2',
           date: '11/7',
-          title: 'Refuge du Lachat ← Refuge de la Roselette',
+          title: 'Refuge du Lachat ‏←‏ Refuge de la Roselette',
           short: 'יום 2',
           color: '#1B7A8C',
-          distance: 21.5,
-          dPlus: 1030,
-          dMinus: 700,
-          hours: '6.5–7.5 ש׳',
           start: 'Refuge du Lachat (1,555 מ׳)',
           end: 'Refuge de la Roselette (1,871 מ׳)',
           endElev: 1871,
-          capacity: '18 מיטות בדורם (+ אוהלי גלמפינג / ביבק ~10–12)',
+          capacity: '28 מקומות: דורם, אוהלים ל-4 וביבק',
           highlight: 'היום הארוך ביותר: רמה אלפינית דרך Les Saisies, Mont Clocher ו-Col du Joly עם מבטים אדירים על המון בלאן.',
-          note: 'מאחר שיש רק כ-18 מיטות בדורם הפנימי, מומלץ לברר מוקדם אם כל ה-8 ישנים יחד או משלבים אוהלים מאובזרים.',
-          warn: 'היום הארוך בטיול (21.5 ק״מ) + קיבולת פנימית קטנה ב-Roselette.',
+          note: 'הדורם הפנימי קטן, אז מומלץ לברר מוקדם אם כל ה-8 ישנים יחד או משלבים אוהלים מאובזרים.',
+          warn: 'היום הארוך בטיול, ובאותו יום מסתיים Étape du Tour ב-Les Saisies. צפויים עומס וכבישים חסומים.',
           warnType: 'normal',
-          chips: ['~65 € חצי פנסיון בדורם', '45 € ביבק', 'אפשר להצטייד ב-Les Saisies']
+          chips: ['45–80 € חצי פנסיון', 'מקבלים אשראי', 'אפשר להצטייד ב-Les Saisies']
         },
         {
           id: 3,
+          leg: 's3g', legLai: 's3l', legChap: 's3c', bypass: true,
           date: '12/7',
-          title: 'Roselette ← עקיפת Bonhomme ← Refuge de la Gittaz',
-          titleLai: 'Roselette ← Crête des Gittes ← Plan de la Lai',
-          titleChap: 'Roselette ← עקיפת Croix du Bonhomme ← Les Chapieux',
+          title: 'Roselette ‏←‏ עקיפת Bonhomme ‏←‏ Refuge de la Gittaz',
+          titleLai: 'Roselette ‏←‏ Crête des Gittes ‏←‏ Plan de la Lai',
+          titleChap: 'Roselette ‏←‏ עקיפת Croix du Bonhomme ‏←‏ Les Chapieux',
           short: 'יום 3',
           color: '#C06C28',
-          distance: 11.5,
-          distanceLai: 15.0,
-          distanceChap: 13.0,
-          dPlus: 760,
-          dPlusLai: 1020,
-          dPlusChap: 890,
-          dMinus: 970,
-          dMinusLai: 1070,
-          dMinusChap: 1200,
-          hours: '4.5–5.5 ש׳',
-          hoursLai: '5.5–6.5 ש׳',
-          hoursChap: '5–6 ש׳',
           start: 'Refuge de la Roselette (1,871 מ׳)',
           end: 'Refuge de la Gittaz (1,660 מ׳)',
           endLai: 'Refuge du Plan de la Lai (1,818 מ׳)',
           endChap: 'Auberge de la Nova, Les Chapieux (1,554 מ׳)',
           endElev: 1660,
-          capacity: '40 מיטות — כולל 2 דורמים של בדיוק 8 מיטות!',
+          capacity: '40 מקומות (לבקש דורם משותף ל-8)',
           capacityLai: '19 מיטות + יורט של 6 (Plan de la Lai — FFCAM)',
           capacityChap: '55–61 מקומות (Complet ליולי 2027!)',
-          highlight: 'מעקף אלגנטי מחוץ לעומס של ה-TMB: דרך Col du Bonhomme (2,329 מ׳) יורדים לכפר השקט La Gittaz (1,660 מ׳) — 2 דורמיטורים של בדיוק 8 מיטות (Cuisine / Mezza)!',
+          highlight: 'מעקף אלגנטי מחוץ לעומס של ה-TMB: דרך Col du Bonhomme (2,329 מ׳) יורדים לכפר השקט La Gittaz (1,660 מ׳). שימו לב: הנתיב הזה מדלג על Crête des Gittes, ויום המחרת ארוך.',
           highlightLai: 'חציית המרפסת הדרמטית של Crête des Gittes (2,538 מ׳) וירידה לכיוון אגם רוזלנד ו-Plan de la Lai.',
           highlightChap: 'עלייה ל-Col du Bonhomme וירידה לעמק Les Chapieux. שימו לב: נכון לדצמבר 2026 כל יולי ב-Auberge de la Nova סומן Complet!',
-          note: 'המרחקים והטיפוסים של ימים 3–4 משוערים לפי נקודת הלינה שנבחרה — יש לאמת מול GPX סופי.',
+          note: 'דרך Plan de la Lai היום הזה ארוך יותר, אבל יום 4 מתקצר מכ-17 ק״מ לכ-10 ק״מ.',
           warn: 'Croix du Bonhomme סגורה עד 2029, ו-Nova (Chapieux) מלאה בכל יולי 2027! Refuge de la Gittaz ללא אשראי וללא קליטה סלולרית.',
           warnType: 'danger',
-          chips: ['57 € חצי פנסיון (Gittaz)', 'מזומן בלבד + ללא קליטה', 'גיבוי: Plan de la Lai / Roselend']
+          chips: ['58 € חצי פנסיון (Gittaz, 2026)', 'מזומן בלבד + ללא קליטה', 'גיבוי: Plan de la Lai / Roselend']
         },
         {
           id: 4,
+          leg: 's4g', legLai: 's4l', legChap: 's4c',
           date: '13/7',
-          title: 'Refuge de la Gittaz ← Roselend ← Col du Grand Fond ← Presset',
-          titleLai: 'Plan de la Lai ← Col du Grand Fond ← Presset',
-          titleChap: 'Les Chapieux ← Col du Grand Fond ← Presset',
+          title: 'Refuge de la Gittaz ‏←‏ Col de la Sauce ‏←‏ Col du Grand Fond ‏←‏ Presset',
+          titleLai: 'Plan de la Lai ‏←‏ Col du Grand Fond ‏←‏ Presset',
+          titleChap: 'Les Chapieux ‏←‏ Col du Grand Fond ‏←‏ Presset',
           short: 'יום 4',
           color: '#7A4E99',
-          distance: 13.5,
-          distanceLai: 10.5,
-          distanceChap: 15.5,
-          dPlus: 1220,
-          dPlusLai: 950,
-          dPlusChap: 1380,
-          dMinus: 370,
-          dMinusLai: 260,
-          dMinusChap: 420,
-          hours: '5.5–6.5 ש׳',
-          hoursLai: '4.5–5.5 ש׳',
-          hoursChap: '6–7 ש׳',
           start: 'Refuge de la Gittaz (1,660 מ׳)',
           startLai: 'Refuge du Plan de la Lai (1,818 מ׳)',
           startChap: 'Les Chapieux (1,554 מ׳)',
@@ -2144,40 +2163,34 @@
           capacity: '30 מיטות ב-5 דורמים (FFCAM)',
           highlight: 'טיפוס לנקודת השיא של הטיול — Col du Grand Fond (2,671 מ׳) — וירידה אל Lac de Presset למרגלות צוק ה-Pierra Menta (2,714 מ׳).',
           note: 'חלק מהיום עובר ב-Combe de la Neuva, אמפיתיאטרון אלפיני סלעי. המראה של ה-Pierra Menta בשקיעה ממרפסת הבקתה נחשב לשיא הטרק.',
-          warn: 'בדיקת שלג חובה! Col du Grand Fond (2,671 מ׳) הוא הנקודה המאתגרת ביותר בתחילת יולי.',
+          warn: 'בדיקת שלג חובה ב-Col du Grand Fond (2,671 מ׳). מ-Gittaz זה יום קשה: כ-17 ק״מ וכ-1,480 מ׳ טיפוס, אז לצאת מוקדם.',
           warnType: 'normal',
-          chips: ['FFCAM — רבעון 1 של 2027', 'מזומן לתוספות', 'נקודת שיא: 2,671 מ׳']
+          chips: ['FFCAM — לבדוק מתחילת ינואר', 'מזומן לתוספות', 'נקודת שיא: 2,671 מ׳']
         },
         {
           id: 5,
+          leg: 's5',
           date: '14/7',
-          title: 'Refuge de Presset ← Refuge de la Coire',
+          title: 'Refuge de Presset ‏←‏ Refuge de la Coire',
           short: 'יום 5',
           color: '#B93228',
-          distance: 8.3,
-          dPlus: 420,
-          dMinus: 870,
-          hours: '3.5–4.5 ש׳',
           start: 'Refuge de Presset (2,514 מ׳)',
           end: 'Refuge de la Coire (2,059 מ׳)',
           endElev: 2059,
-          capacity: '22 מיטות בדורמים',
+          capacity: 'עד 38 מקומות · ב-26.12.2026 הופיעו 20 פנויים ל-14/7',
           highlight: 'יום קצר ומפנק יחסית דרך Col du Bresson (2,469 מ׳), אגם Lac d’Amour (2,248 מ׳) ו-Col du Coin (2,398 מ׳) אל מרעי הגבינה של La Coire.',
           note: 'בקתה אינטימית ומקסימה בלב שטחי מרעה של גבינת Beaufort AOP. חשמל סולארי מוגבל — ללא שקעי טעינה!',
-          warn: 'יום הבסטיליה (14/7) בצרפת! עומס גבוה בשבילים. בנוסף: אין קבלת כרטיסי אשראי ב-La Coire.',
+          warn: 'יום הבסטיליה (14/7) בצרפת! עומס גבוה בשבילים. ההזמנות ל-La Coire כבר פתוחות: לתפוס עכשיו.',
           warnType: 'danger',
-          chips: ['~56 € חצי פנסיון (מזומן בלבד)', 'ללא טעינה — להביא Power Bank', 'Lac d’Amour']
+          chips: ['52 € חצי פנסיון', 'ללא טעינה — להביא Power Bank', 'Lac d’Amour']
         },
         {
           id: 6,
+          leg: 's6',
           date: '15/7',
-          title: 'Refuge de la Coire ← Refuge des Arolles',
+          title: 'Refuge de la Coire ‏←‏ Refuge des Arolles',
           short: 'יום 6',
           color: '#3D7A57',
-          distance: 15.0,
-          dPlus: 770,
-          dMinus: 930,
-          hours: '5–6 ש׳',
           start: 'Refuge de la Coire (2,059 מ׳)',
           end: 'Refuge des Arolles (1,900 מ׳)',
           endElev: 1900,
@@ -2190,62 +2203,139 @@
         },
         {
           id: 7,
+          leg: 's7',
           date: '16/7',
-          title: 'Refuge des Arolles ← Queige',
+          title: 'Refuge des Arolles ‏←‏ Queige',
           short: 'יום 7',
           color: '#465F73',
-          distance: 16.3,
-          dPlus: 710,
-          dMinus: 2030,
-          hours: '5.5–6.5 ש׳',
           start: 'Refuge des Arolles (1,900 מ׳)',
           end: 'Queige (583 מ׳)',
           endElev: 583,
           capacity: 'חזרה לעמק (מלונות/ג׳יט ב-Beaufort או Albertville)',
-          highlight: 'יום סיום ירוק עם נופים אחרונים על רכס הביפורטיין וירידה ארוכה (2,030 מ׳-) בחזרה לנקודת ההתחלה ב-Queige.',
-          note: 'הירידה הגדולה מאתגרת את הברכיים — מקלות הליכה משנים את המשחק! שקלו לילה נינוח ב-Beaufort או Albertville לפני טיסה.',
+          highlight: 'יום סיום ירוק עם נופים אחרונים על רכס הביפורטיין וירידה ארוכה (כ-1,950 מ׳) בחזרה לנקודת ההתחלה ב-Queige.',
+          note: 'הירידה הגדולה מאתגרת את הברכיים — מקלות הליכה עוזרים מאוד. ב-17–18/7 מתקיים מרוץ UTB ב-Queige, אז להזמין לינה בעמק מוקדם. שקלו לילה נינוח ב-Beaufort או Albertville לפני טיסה.',
           warn: null,
           warnType: 'normal',
-          chips: ['ירידה של 2,030 מ׳', 'אוטובוס Alti 21 חזרה ל-Albertville', 'קניית גבינת בופור ב-Beaufort!']
+          chips: ['ירידה של כ-1,950 מ׳', 'אוטובוס Alti 21 חזרה ל-Albertville', 'קניית גבינת בופור ב-Beaufort!']
+        }
+      ];
+
+      const STAGES_REV = [
+        {
+          id: 1, leg: 'r1', date: '10/7', short: 'יום 1', color: '#2F5D50',
+          title: 'Arêches ‏←‏ Refuge des Arolles',
+          start: 'Arêches (~1,030 מ׳)', end: 'Refuge des Arolles (1,900 מ׳)', endElev: 1900,
+          capacity: '20 מיטות (גיבוי: Refuge de l’Alpage, 28 מקומות)',
+          highlight: 'פתיחה קצרה: עלייה מהכפר Arêches ישר אל הבקתה. אפשר לצאת גם בצהריים, אחרי ההגעה.',
+          note: 'הקטע הזה מחליף את העלייה הארוכה מ-Queige (כ-1,950 מ׳ טיפוס ביום הראשון). הקטע Arolles–Queige לא נכלל באפשרות הזו.',
+          warn: 'המסלול לא מעגלי: מתחילים ב-Arêches ומסיימים ב-Queige. צריך הסעה או אוטובוס ל-Arêches בשבת 10/7.', warnType: 'normal',
+          chips: ['יום קצר', 'הזמנה במייל בלבד', '~50 € חצי פנסיון (2025)']
+        },
+        {
+          id: 2, leg: 's6', date: '11/7', short: 'יום 2', color: '#1B7A8C',
+          title: 'Refuge des Arolles ‏←‏ Refuge de la Coire',
+          start: 'Refuge des Arolles (1,900 מ׳)', end: 'Refuge de la Coire (2,059 מ׳)', endElev: 2059,
+          capacity: 'עד 38 מקומות · ב-26.12.2026 הופיעו 26 פנויים ללילה הזה',
+          highlight: 'דרך Refuge de l’Alpage ואזור Lac de Saint-Guérin (גשר תלוי) אל מרעי גבינת Beaufort של La Coire.',
+          note: 'ביום הזה 16,000 רוכבי Étape du Tour מסיימים ב-Les Saisies. באפשרות הזו אתם בצד השני של ההרים.',
+          warn: null, warnType: 'normal',
+          chips: ['52 € חצי פנסיון', 'הזמנה אונליין פתוחה', 'להביא Power Bank']
+        },
+        {
+          id: 3, leg: 's5', date: '12/7', short: 'יום 3', color: '#C06C28',
+          title: 'Refuge de la Coire ‏←‏ Refuge de Presset',
+          start: 'Refuge de la Coire (2,059 מ׳)', end: 'Refuge de Presset (2,514 מ׳)', endElev: 2514,
+          capacity: '30 מיטות ב-5 דורמים (FFCAM)',
+          highlight: 'יום קצר: Col du Coin, ‏Lac d’Amour ו-Col du Bresson, ואז הבקתה מול ה-Pierra Menta.',
+          note: 'מגיעים מוקדם, ונשאר אחר צהריים שלם ליד האגם ומול ה-Pierra Menta.',
+          warn: 'ההזמנות לקיץ 2027 ב-Presset צפויות להיפתח בתחילת ינואר (ב-2026 נפתחו ב-5 בינואר). התאריך טרם פורסם.', warnType: 'normal',
+          chips: ['FFCAM — לבדוק מתחילת ינואר', 'Lac d’Amour', 'שקיעה על Pierra Menta']
+        },
+        {
+          id: 4, leg: 's4g', legLai: 's4l', legChap: 's4c', date: '13/7', short: 'יום 4', color: '#7A4E99',
+          title: 'Presset ‏←‏ Col du Grand Fond ‏←‏ Refuge de la Gittaz',
+          titleLai: 'Presset ‏←‏ Col du Grand Fond ‏←‏ Plan de la Lai',
+          titleChap: 'Presset ‏←‏ Col du Grand Fond ‏←‏ Les Chapieux',
+          start: 'Refuge de Presset (2,514 מ׳)',
+          end: 'Refuge de la Gittaz (1,660 מ׳)', endLai: 'Refuge du Plan de la Lai (1,818 מ׳)', endChap: 'Auberge de la Nova, Les Chapieux (1,554 מ׳)', endElev: 1660,
+          capacity: '40 מקומות (לבקש דורם משותף ל-8)', capacityLai: '19 מיטות + יורט של 6 (FFCAM)', capacityChap: '55–61 מקומות (Complet ליולי 2027!)',
+          highlight: 'עולים ישר על הבוקר לשיא הגובה, Col du Grand Fond (2,671 מ׳), ואז יורדים ל-Cormet de Roselend וממשיכים דרך Col de la Sauce ל-La Gittaz.',
+          highlightLai: 'עולים ישר על הבוקר לשיא הגובה, Col du Grand Fond (2,671 מ׳), ואז ירידה אל Cormet de Roselend ו-Plan de la Lai.',
+          highlightChap: 'שיא הגובה, Col du Grand Fond (2,671 מ׳), ואז ירידה ארוכה ל-Les Chapieux.',
+          note: 'חוצים את המעבר הגבוה מוקדם בבוקר, כשהשלג עוד קשה. לברר עם שומרי Presset אם צריך מיקרוספייקס.',
+          warn: 'בדיקת שלג חובה ב-Col du Grand Fond (2,671 מ׳).', warnType: 'normal',
+          chips: ['שיא הגובה: 2,671 מ׳', 'ירידה ארוכה', 'גיבוי: Plan de la Lai / Roselend']
+        },
+        {
+          id: 5, leg: 's3g', legLai: 's3l', legChap: 's3c', bypass: true, date: '14/7', short: 'יום 5', color: '#B93228',
+          title: 'Refuge de la Gittaz ‏←‏ Col du Bonhomme ‏←‏ Roselette',
+          titleLai: 'Plan de la Lai ‏←‏ Crête des Gittes ‏←‏ Roselette',
+          titleChap: 'Les Chapieux ‏←‏ Col du Bonhomme ‏←‏ Roselette',
+          start: 'Refuge de la Gittaz (1,660 מ׳)', startLai: 'Refuge du Plan de la Lai (1,818 מ׳)', startChap: 'Les Chapieux (1,554 מ׳)',
+          end: 'Refuge de la Roselette (1,871 מ׳)', endElev: 1871,
+          capacity: '28 מקומות: דורם, אוהלים ל-4 וביבק',
+          highlight: 'עלייה מ-La Gittaz אל Col du Bonhomme (2,329 מ׳), ומשם על ה-GRP אל Roselette עם נוף למון בלאן.',
+          highlightLai: 'יום ארוך ומרהיב: הרכס החשוף Crête des Gittes (~2,530 מ׳), ‏Col du Bonhomme, ואז Roselette מול המון בלאן.',
+          highlightChap: 'עלייה ארוכה מ-Les Chapieux אל Col de la Croix du Bonhomme, ואז Roselette.',
+          note: 'Crête des Gittes חשוף, ועלול להישאר בו שלג. ברוח חזקה או בסופה עדיף הנתיב דרך La Gittaz.',
+          warn: 'יום הבסטיליה (14/7): הקטע חופף ל-TMB ויהיה עמוס. בקתת Croix du Bonhomme סגורה עד 2029.', warnType: 'danger',
+          chips: ['45–80 € חצי פנסיון', 'מקבלים אשראי', 'חופף ל-TMB']
+        },
+        {
+          id: 6, leg: 's2', date: '15/7', short: 'יום 6', color: '#3D7A57',
+          title: 'Refuge de la Roselette ‏←‏ Refuge du Lachat',
+          start: 'Refuge de la Roselette (1,871 מ׳)', end: 'Refuge du Lachat (1,555 מ׳)', endElev: 1555,
+          capacity: '32 מיטות (דורמים של 6 + חדרי 2–4)',
+          highlight: 'היום הארוך ביותר: Col du Joly והרכסים הפתוחים אל Lachat, עם המון בלאן מאחור.',
+          note: 'שלב הטור דה פראנס ב-Les Saisies היה אתמול (14/7), אז העומס כבר אמור לרדת.',
+          warn: null, warnType: 'normal',
+          chips: ['67 € דורם / 77 € חדר', 'יום אחרי הטור דה פראנס', 'היום הארוך ביותר']
+        },
+        {
+          id: 7, leg: 's1', date: '16/7', short: 'יום 7', color: '#465F73',
+          title: 'Refuge du Lachat ‏←‏ Queige',
+          start: 'Refuge du Lachat (1,555 מ׳)', end: 'Queige (583 מ׳)', endElev: 583,
+          capacity: 'חזרה לעמק (Albertville או ז׳נבה)',
+          highlight: 'ירידה ירוקה דרך יערות אל Queige. קלה יותר לברכיים מהסיום באפשרות א׳.',
+          note: 'ב-17–18/7 מתקיים ב-Queige מרוץ Ultra Tour du Beaufortain. להזמין לינה בעמק מוקדם, או להמשיך ל-Albertville.',
+          warn: null, warnType: 'normal',
+          chips: ['ירידה מתונה יותר', 'אוטובוס ל-Albertville', 'מרוץ UTB למחרת']
         }
       ];
 
       const REFUGES = [
         {
           id: 'lachat',
-          night: 'לילה 1 · 10/7',
           name: 'Refuge du Lachat',
           alt: '1,555 מ׳',
           cap: 32,
           capNote: 'דורמים של 6 + חדרי 2–4',
-          price: 'משתנה לפי עונה',
+          price: '67 € דורם / 77 € חדר',
           payment: 'פרטי · שווה לאמת אשראי',
           website: 'https://refugedulachat.com/',
           email: '',
           phone: '+33 4 79 31 87 36',
-          openingHint: 'פרטי — נפתח לרוב פב׳–אפר׳',
-          defaultStatus: 'not_open',
+          openingHint: 'פרטי — לפנות עכשיו, בעיקר ל-10/7',
+          defaultStatus: 'open',
           closed: false
         },
         {
           id: 'roselette',
-          night: 'לילה 2 · 11/7',
           name: 'Refuge de la Roselette',
           alt: '1,871 מ׳',
-          cap: 18,
-          capNote: '18 בדורם + ~10–12 אוהלים/ביבק',
-          price: '~65 € (דורם) / ~45 € (ביבק)',
-          payment: 'פרטי · לאמת מראש',
+          cap: 28,
+          capNote: 'דורם, אוהלים ל-4 וביבק',
+          price: '45–80 €',
+          payment: 'אשראי, צ׳ק או מזומן',
           website: 'https://www.laroselette.com/',
           email: 'laroselette@repaires.com',
           phone: '+33 4 50 47 13 31',
-          openingHint: 'נפתח לרוב פב׳–מרץ',
-          defaultStatus: 'not_open',
+          openingHint: 'עונה 1/6–30/9/2027 — לבדוק עכשיו',
+          defaultStatus: 'open',
           closed: false
         },
         {
           id: 'bonhomme',
-          night: 'סגור · 12/7',
           name: 'Refuge de la Croix du Bonhomme',
           alt: '2,443 מ׳',
           cap: 0,
@@ -2261,23 +2351,21 @@
         },
         {
           id: 'gittaz',
-          night: 'לילה 3 · 12/7 (מומלץ!)',
           name: 'Refuge de la Gittaz',
           alt: '1,660 מ׳',
           cap: 40,
-          capNote: '4 דורמים — כולל 2 של בדיוק 8 מיטות!',
-          price: '57 € חצי פנסיון',
+          capNote: 'לבקש דורם משותף ל-8',
+          price: '58 € (תעריף 2026)',
           payment: 'מזומן/צ׳ק בלבד! ללא קליטה',
           website: 'https://refuge-gittaz.com/',
           email: 'contact@refuge-gittaz.com',
           phone: '+33 6 36 29 09 79',
-          openingHint: 'מחוץ לעומס של TMB — להזמין עכשיו!',
-          defaultStatus: 'not_open',
+          openingHint: 'עונה 7/6–26/9/2027 — לפנות עכשיו',
+          defaultStatus: 'open',
           closed: false
         },
         {
           id: 'plandelalai',
-          night: 'חלופה 2 ללילה 3',
           name: 'Refuge du Plan de la Lai',
           alt: '1,818 מ׳',
           cap: 19,
@@ -2293,7 +2381,6 @@
         },
         {
           id: 'roselend',
-          night: 'חלופה 3 ללילה 3',
           name: 'Chalet de Roselend (מלון 2★)',
           alt: '~1,600 מ׳',
           cap: 20,
@@ -2309,7 +2396,6 @@
         },
         {
           id: 'nova',
-          night: 'לילה 3 · מלא!',
           name: 'Auberge-Refuge de la Nova (Les Chapieux)',
           alt: '1,554 מ׳',
           cap: 58,
@@ -2325,7 +2411,6 @@
         },
         {
           id: 'presset',
-          night: 'לילה 4 · 13/7',
           name: 'Refuge de Presset',
           alt: '2,514 מ׳',
           cap: 30,
@@ -2335,45 +2420,42 @@
           website: 'https://refugedepresset.ffcam.fr/',
           email: 'refugedepresset@ffcam.fr',
           phone: '+33 6 87 54 09 18',
-          openingHint: 'FFCAM — רבעון 1 של 2027 (קריטי!)',
+          openingHint: 'FFCAM — צפוי בתחילת ינואר (ב-2026: 5/1)',
           defaultStatus: 'not_open',
           closed: false
         },
         {
           id: 'coire',
-          night: 'לילה 5 · 14/7 (חג!)',
           name: 'Refuge de la Coire',
           alt: '2,059 מ׳',
-          cap: 22,
-          capNote: '22 מיטות בדורמים',
-          price: 'מ-~56 € חצי פנסיון',
-          payment: 'ללא אשראי! ללא טעינת סלולרי',
-          website: 'https://www.refugedelacoire.fr/',
+          cap: 38,
+          capNote: 'לפי לוח ההזמנות באתר',
+          price: '52 €',
+          payment: 'מקדמה 20 € בכרטיס אונליין · יתרה: לאמת · ללא טעינה',
+          website: 'https://refugedelacoire.fr/reservations-ete/',
           email: 'bonjour@refugedelacoire.fr',
           phone: '+33 6 87 69 98 09',
-          openingHint: 'פרטי — פב׳–אפר׳',
-          defaultStatus: 'not_open',
+          openingHint: 'פתוח להזמנה אונליין!',
+          defaultStatus: 'open',
           closed: false
         },
         {
           id: 'arolles',
-          night: 'לילה 6 · 15/7',
           name: 'Refuge des Arolles',
           alt: '1,900 מ׳',
           cap: 20,
           capNote: '20 מיטות בדורמים/חדרים',
-          price: 'מ-50 € חצי פנסיון (פיקניק 14 €)',
-          payment: 'מזומן מומלץ',
+          price: '50 € (תעריף 2025)',
+          payment: 'מקדמה 20 € לא מוחזרת · יתרה: לאמת',
           website: 'https://lesarolles.org/',
           email: 'restaurantrefugelesarolles@gmail.com',
           phone: '+33 4 79 38 12 63',
-          openingHint: 'הזמנה במייל/טלפון',
-          defaultStatus: 'not_open',
+          openingHint: 'הזמנה במייל בלבד — לכתוב עכשיו',
+          defaultStatus: 'open',
           closed: false
         },
         {
           id: 'alpage',
-          night: 'גיבוי ללילה 6',
           name: 'Refuge de l’Alpage',
           alt: '1,991 מ׳',
           cap: 28,
@@ -2389,108 +2471,72 @@
         }
       ];
 
-      // Verified GPS waypoints [lat, lon, elev_m, label, stageId]
-      const ROUTES = {
-        gittaz: [
-          [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
-          [45.7440, 6.4950, 1140, 'יערות ומעלה ל-Lachat', 1],
-          [45.7573, 6.5387, 1650, 'Les Saisies', 1],
-          [45.7830, 6.5282, 1555, 'Refuge du Lachat', 1],
-          [45.7718, 6.5911, 1976, 'Mont Clocher', 2],
-          [45.7790, 6.6350, 1890, 'מעבר רכס לעבר Col du Joly', 2],
-          [45.7839, 6.6739, 1989, 'Col du Joly', 2],
-          [45.7806, 6.6872, 1871, 'Refuge de la Roselette', 2],
-          [45.7580, 6.6990, 2110, 'טיפוס ל-Col du Bonhomme', 3],
-          [45.7350, 6.7067, 2329, 'Col du Bonhomme', 3],
-          [45.7227, 6.6747, 1660, 'Refuge de la Gittaz', 3],
-          [45.6933, 6.6691, 1818, 'Plan de la Lai', 4],
-          [45.6911, 6.6906, 1968, 'Cormet de Roselend', 4],
-          [45.6720, 6.6810, 2240, 'Combe de la Neuva', 4],
-          [45.6522, 6.6694, 2671, 'Col du Grand Fond (שיא הגובה)', 4],
-          [45.6483, 6.6638, 2514, 'Refuge de Presset', 4],
-          [45.6450, 6.6570, 2469, 'Col du Bresson', 5],
-          [45.6363, 6.6398, 2248, 'Lac d’Amour', 5],
-          [45.6300, 6.6250, 2398, 'Col du Coin', 5],
-          [45.6172, 6.6031, 2108, 'Cormet d’Arêches', 5],
-          [45.6183, 6.6086, 2059, 'Refuge de la Coire', 5],
-          [45.6360, 6.5940, 1790, 'ירידה לעמק Saint-Guérin', 6],
-          [45.6500, 6.5792, 1559, 'Lac de Saint-Guérin', 6],
-          [45.6492, 6.5649, 1991, 'Refuge de l’Alpage (גיבוי)', 6],
-          [45.6571, 6.5335, 1900, 'Refuge des Arolles', 6],
-          [45.6780, 6.5060, 1590, 'רכסי Arêches', 7],
-          [45.7020, 6.4820, 1080, 'ירידה ל-Queige', 7],
-          [45.7203, 6.4597, 583, 'Queige (סיום)', 7]
-        ],
-        chapieux: [
-          // Stage 1
-          [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
-          [45.7440, 6.4950, 1140, 'יערות ומעלה ל-Lachat', 1],
-          [45.7573, 6.5387, 1650, 'Les Saisies', 1],
-          [45.7830, 6.5282, 1555, 'Refuge du Lachat', 1],
-          // Stage 2
-          [45.7718, 6.5911, 1976, 'Mont Clocher', 2],
-          [45.7790, 6.6350, 1890, 'מעבר רכס לעבר Col du Joly', 2],
-          [45.7839, 6.6739, 1989, 'Col du Joly', 2],
-          [45.7806, 6.6872, 1871, 'Refuge de la Roselette', 2],
-          // Stage 3 (bypassing closed Croix du Bonhomme to Les Chapieux)
-          [45.7580, 6.6990, 2110, 'טיפוס ל-Col du Bonhomme', 3],
-          [45.7350, 6.7067, 2329, 'Col du Bonhomme', 3],
-          [45.7221, 6.7173, 2443, 'Col de la Croix du Bonhomme (הבקתה סגורה)', 3],
-          [45.6970, 6.7339, 1554, 'Les Chapieux — Auberge de la Nova', 3],
-          // Stage 4
-          [45.6911, 6.6906, 1968, 'Cormet de Roselend', 4],
-          [45.6720, 6.6810, 2240, 'Combe de la Neuva', 4],
-          [45.6522, 6.6694, 2671, 'Col du Grand Fond (שיא הגובה)', 4],
-          [45.6483, 6.6638, 2514, 'Refuge de Presset', 4],
-          // Stage 5
-          [45.6450, 6.6570, 2469, 'Col du Bresson', 5],
-          [45.6363, 6.6398, 2248, 'Lac d’Amour', 5],
-          [45.6300, 6.6250, 2398, 'Col du Coin', 5],
-          [45.6172, 6.6031, 2108, 'Cormet d’Arêches', 5],
-          [45.6183, 6.6086, 2059, 'Refuge de la Coire', 5],
-          // Stage 6
-          [45.6360, 6.5940, 1790, 'ירידה לעמק Saint-Guérin', 6],
-          [45.6500, 6.5792, 1559, 'Lac de Saint-Guérin', 6],
-          [45.6492, 6.5649, 1991, 'Refuge de l’Alpage (גיבוי)', 6],
-          [45.6571, 6.5335, 1900, 'Refuge des Arolles', 6],
-          // Stage 7
-          [45.6780, 6.5060, 1590, 'רכסי Arêches', 7],
-          [45.7020, 6.4820, 1080, 'ירידה ל-Queige', 7],
-          [45.7203, 6.4597, 583, 'Queige (סיום)', 7]
-        ],
-        plandelalai: [
-          [45.7203, 6.4597, 583, 'Queige (התחלה)', 1],
-          [45.7440, 6.4950, 1140, 'יערות ומעלה ל-Lachat', 1],
-          [45.7573, 6.5387, 1650, 'Les Saisies', 1],
-          [45.7830, 6.5282, 1555, 'Refuge du Lachat', 1],
-          [45.7718, 6.5911, 1976, 'Mont Clocher', 2],
-          [45.7790, 6.6350, 1890, 'מעבר רכס לעבר Col du Joly', 2],
-          [45.7839, 6.6739, 1989, 'Col du Joly', 2],
-          [45.7806, 6.6872, 1871, 'Refuge de la Roselette', 2],
-          [45.7580, 6.6990, 2110, 'טיפוס ל-Col du Bonhomme', 3],
-          [45.7350, 6.7067, 2329, 'Col du Bonhomme', 3],
-          [45.7221, 6.7173, 2443, 'Col de la Croix du Bonhomme (הבקתה סגורה)', 3],
-          [45.7119, 6.7083, 2538, 'Crête des Gittes', 3],
-          [45.7117, 6.6950, 2307, 'Col de la Sauce', 3],
-          [45.6933, 6.6691, 1818, 'Refuge du Plan de la Lai', 3],
-          [45.6911, 6.6906, 1968, 'Cormet de Roselend', 4],
-          [45.6720, 6.6810, 2240, 'Combe de la Neuva', 4],
-          [45.6522, 6.6694, 2671, 'Col du Grand Fond (שיא הגובה)', 4],
-          [45.6483, 6.6638, 2514, 'Refuge de Presset', 4],
-          [45.6450, 6.6570, 2469, 'Col du Bresson', 5],
-          [45.6363, 6.6398, 2248, 'Lac d’Amour', 5],
-          [45.6300, 6.6250, 2398, 'Col du Coin', 5],
-          [45.6172, 6.6031, 2108, 'Cormet d’Arêches', 5],
-          [45.6183, 6.6086, 2059, 'Refuge de la Coire', 5],
-          [45.6360, 6.5940, 1790, 'ירידה לעמק Saint-Guérin', 6],
-          [45.6500, 6.5792, 1559, 'Lac de Saint-Guérin', 6],
-          [45.6492, 6.5649, 1991, 'Refuge de l’Alpage (גיבוי)', 6],
-          [45.6571, 6.5335, 1900, 'Refuge des Arolles', 6],
-          [45.6780, 6.5060, 1590, 'רכסי Arêches', 7],
-          [45.7020, 6.4820, 1080, 'ירידה ל-Queige', 7],
-          [45.7203, 6.4597, 583, 'Queige (סיום)', 7]
-        ]
+      // Trail tracks [lat, lon, elev_m, name?]: OpenStreetMap paths, routed with BRouter along the GRP
+      const TRACKS = {
+        s1: [[45.7202,6.45971,583,"Queige"],[45.72068,6.45811,596],[45.7206,6.4571,611],[45.72093,6.45667,624],[45.72076,6.45425,637],[45.72124,6.45314,669],[45.72094,6.45227,675],[45.72127,6.45285,678],[45.72157,6.45276,696],[45.72215,6.45345,714],[45.72191,6.45249,732],[45.72219,6.45229,743],[45.72232,6.45146,761],[45.72305,6.4519,780],[45.72338,6.45186,787],[45.72349,6.45153,789],[45.72275,6.44871,811],[45.72215,6.44765,818],[45.72212,6.44678,825],[45.72278,6.44754,867],[45.72378,6.44794,891],[45.7244,6.44863,893],[45.72436,6.44809,905],[45.72597,6.44851,958],[45.72776,6.44832,1018],[45.72747,6.44916,1038],[45.72831,6.45047,1061],[45.72928,6.45141,1068],[45.73048,6.45171,1107],[45.73188,6.45477,1168],[45.73291,6.45597,1196],[45.73366,6.45965,1255],[45.73373,6.46011,1261],[45.73421,6.46053,1286],[45.73444,6.46024,1298],[45.73429,6.45861,1289],[45.73453,6.45758,1286],[45.73443,6.45624,1281],[45.73487,6.45473,1294],[45.73513,6.45462,1298],[45.73531,6.45401,1301],[45.73531,6.45303,1312],[45.73562,6.45315,1316],[45.73615,6.45492,1337],[45.73613,6.45878,1367],[45.73618,6.4591,1370],[45.73685,6.46136,1397],[45.73684,6.46211,1408],[45.73654,6.4628,1425],[45.73674,6.46311,1433],[45.73664,6.46522,1474],[45.73716,6.4661,1487],[45.73798,6.46975,1477],[45.73803,6.47,1477],[45.73803,6.47175,1486],[45.73771,6.47356,1503],[45.73816,6.47486,1512],[45.73766,6.477,1533],[45.73788,6.47854,1545],[45.73964,6.48032,1516],[45.74134,6.48063,1489],[45.74173,6.48045,1478],[45.74311,6.48191,1494],[45.7434,6.48254,1498],[45.7434,6.48326,1506],[45.74412,6.48485,1515],[45.74398,6.487,1531],[45.7444,6.48834,1542],[45.74506,6.48885,1550],[45.74543,6.48957,1557],[45.74557,6.49118,1571],[45.7469,6.49197,1583],[45.74708,6.49305,1598],[45.74803,6.4933,1605],[45.74831,6.49374,1613],[45.74839,6.49448,1622],[45.74875,6.4949,1632],[45.74932,6.49498,1630],[45.75034,6.49607,1650],[45.75115,6.49617,1655],[45.75195,6.49701,1662],[45.75227,6.49838,1672],[45.75335,6.50024,1686],[45.75341,6.50072,1686],[45.75453,6.50213,1697],[45.75529,6.50266,1699],[45.7555,6.50334,1700],[45.75619,6.50405,1704],[45.75665,6.50532,1706],[45.75779,6.50657,1710],[45.75822,6.50804,1714],[45.75864,6.50812,1714],[45.75939,6.50744,1716],[45.75979,6.50762,1718],[45.76021,6.50743,1716],[45.76061,6.50781,1718],[45.76079,6.50871,1720],[45.76156,6.50978,1721],[45.76349,6.51059,1716],[45.76491,6.51027,1713],[45.76512,6.50979,1708],[45.76736,6.51023,1678],[45.76828,6.5118,1660],[45.76993,6.51113,1614],[45.7708,6.51029,1604],[45.77119,6.50968,1608],[45.77114,6.50875,1604],[45.77134,6.50796,1597],[45.77254,6.50814,1583],[45.77503,6.50954,1537],[45.77547,6.50969,1528],[45.77635,6.51061,1530],[45.77652,6.51115,1529],[45.77835,6.51381,1526],[45.77885,6.51603,1530],[45.77949,6.51643,1531],[45.77974,6.516,1530],[45.78028,6.516,1533],[45.78164,6.51801,1537],[45.78205,6.51838,1538],[45.7825,6.51814,1526],[45.78356,6.51957,1542],[45.78434,6.52174,1558],[45.78477,6.52214,1567],[45.78435,6.52331,1568],[45.78298,6.52489,1564],[45.78267,6.5257,1562],[45.78193,6.52629,1558],[45.78296,6.52827,1555,"Refuge du Lachat"]],
+        s2: [[45.78296,6.52827,1555,"Refuge du Lachat"],[45.78456,6.53037,1544],[45.78553,6.53062,1535],[45.78622,6.53033,1534],[45.78584,6.53071,1531],[45.7858,6.53162,1522],[45.78487,6.53241,1514],[45.78317,6.531,1490],[45.78186,6.53036,1470],[45.77925,6.53002,1455],[45.77904,6.53025,1456],[45.77946,6.53105,1464],[45.77847,6.53062,1474],[45.77647,6.5307,1493],[45.77482,6.53149,1512],[45.77462,6.53234,1528],[45.77391,6.53238,1540],[45.77309,6.53317,1556],[45.77333,6.53404,1566],[45.77283,6.53621,1600],[45.77241,6.53652,1600],[45.7724,6.53707,1604],[45.77266,6.53712,1610],[45.77301,6.53786,1623],[45.77418,6.53699,1649],[45.77502,6.53716,1665],[45.77605,6.53883,1688],[45.77703,6.53981,1698],[45.77736,6.54054,1705],[45.77588,6.5412,1751],[45.77505,6.54218,1769],[45.77488,6.54319,1785],[45.77423,6.5441,1798],[45.77286,6.54421,1812],[45.77185,6.545,1840],[45.77139,6.54501,1844],[45.77116,6.54597,1847],[45.76997,6.54634,1866],[45.77043,6.54653,1870],[45.76993,6.54672,1882],[45.77002,6.54719,1889],[45.76914,6.54793,1876],[45.76773,6.54807,1851],[45.76745,6.54768,1851],[45.76622,6.54849,1836],[45.76543,6.54841,1827],[45.76494,6.54903,1822],[45.76358,6.5489,1806],[45.76125,6.551,1788],[45.76041,6.55331,1786],[45.76037,6.55443,1784],[45.76003,6.55474,1784],[45.76004,6.55711,1785],[45.75923,6.55851,1785],[45.75907,6.55919,1786],[45.75986,6.56247,1781],[45.76034,6.56338,1793],[45.76082,6.5641,1799],[45.76186,6.56458,1822],[45.76227,6.56515,1820],[45.76273,6.56637,1804],[45.76342,6.56741,1804],[45.76368,6.56836,1797],[45.76534,6.57023,1786],[45.7661,6.57164,1796],[45.76634,6.5732,1806],[45.76615,6.57459,1816],[45.76633,6.57552,1822],[45.76789,6.57726,1844],[45.76841,6.57847,1854],[45.76875,6.58252,1884],[45.76882,6.58298,1888],[45.76986,6.58559,1904],[45.77074,6.58859,1942],[45.77113,6.58922,1957],[45.77139,6.59044,1972],[45.77172,6.59091,1971],[45.77339,6.59157,1946],[45.7738,6.59204,1946],[45.77498,6.59197,1949],[45.77639,6.59289,1959],[45.77688,6.59391,1959],[45.77813,6.59475,1954],[45.77948,6.59671,1940],[45.78095,6.59669,1925],[45.78263,6.59853,1907],[45.78444,6.59884,1911],[45.78632,6.59956,1912],[45.7888,6.60125,1918],[45.79048,6.60325,1920],[45.79078,6.60434,1925],[45.79178,6.60582,1928],[45.79223,6.60704,1927],[45.79317,6.60778,1937],[45.79358,6.60878,1944],[45.79504,6.61057,1959],[45.79588,6.61119,1962],[45.7963,6.61482,1971],[45.79557,6.6179,1986],[45.79481,6.61833,1994],[45.7945,6.61933,1992],[45.79469,6.62114,1983],[45.79438,6.6229,1975],[45.79447,6.62438,1968],[45.79493,6.62529,1962],[45.79499,6.62593,1958],[45.79448,6.62829,1946],[45.79436,6.62986,1944],[45.79456,6.6304,1952],[45.79393,6.63123,1957],[45.79363,6.63254,1963],[45.79395,6.63387,1960],[45.79445,6.6347,1960],[45.79445,6.63542,1954],[45.79518,6.63772,1952],[45.79499,6.63879,1949],[45.79515,6.64019,1948],[45.79464,6.64122,1939],[45.79491,6.64194,1928],[45.7946,6.64292,1916],[45.79542,6.6444,1896],[45.7957,6.64606,1881],[45.79465,6.64754,1853],[45.79379,6.6495,1835],[45.79386,6.64991,1836],[45.79335,6.65031,1843],[45.79293,6.65026,1838],[45.79174,6.65128,1824],[45.78984,6.65321,1815],[45.78932,6.65444,1824],[45.78896,6.65458,1820],[45.78916,6.65473,1830],[45.7891,6.65532,1848],[45.78869,6.65592,1863],[45.78932,6.65719,1890],[45.79033,6.65679,1933],[45.79161,6.65724,1975],[45.79211,6.65702,1992],[45.7917,6.66021,2017],[45.79172,6.66158,2022],[45.79104,6.66312,2028],[45.79078,6.66513,2036],[45.79009,6.66668,2042],[45.78921,6.66796,2035],[45.78887,6.67022,2013],[45.78834,6.67037,2011],[45.78719,6.67194,2000],[45.78621,6.67262,1995],[45.78521,6.67447,1994],[45.78454,6.6745,1990],[45.78392,6.67401,1989,"Col du Joly"],[45.78399,6.67424,1988],[45.78296,6.67704,1957],[45.78232,6.67808,1949],[45.78202,6.68117,1938],[45.78243,6.68288,1935],[45.78266,6.68514,1924],[45.78246,6.68593,1932],[45.78254,6.68743,1936],[45.78168,6.68861,1938],[45.7811,6.68874,1935],[45.78096,6.6902,1915],[45.77996,6.69088,1897],[45.78035,6.69104,1889],[45.78023,6.69133,1883],[45.78121,6.6916,1866],[45.78109,6.69199,1871,"Refuge de la Roselette"]],
+        s3g: [[45.78109,6.69199,1871,"Refuge de la Roselette"],[45.78111,6.69153,1868],[45.78008,6.69131,1885],[45.77806,6.69027,1934],[45.77704,6.69023,1968],[45.77662,6.69062,1977],[45.77501,6.68988,2006],[45.77411,6.68803,2051],[45.77413,6.6875,2065],[45.77366,6.68658,2076],[45.77347,6.68559,2099],[45.77361,6.68475,2108],[45.77265,6.68621,2127],[45.76991,6.68696,2114],[45.76936,6.68718,2119],[45.76779,6.68661,2112],[45.76745,6.6868,2123],[45.76626,6.68647,2132],[45.76468,6.68704,2157],[45.76405,6.68664,2163],[45.76285,6.68656,2173],[45.76298,6.68689,2181],[45.76277,6.68712,2186],[45.76278,6.6876,2195],[45.76304,6.68814,2202],[45.76284,6.68867,2217],[45.76342,6.68897,2244],[45.76343,6.68924,2245,"Col de la Fenêtre"],[45.76379,6.68984,2228],[45.76331,6.69031,2191],[45.76328,6.69115,2166],[45.76213,6.69153,2147],[45.76118,6.6926,2110],[45.76125,6.69295,2098],[45.75912,6.69489,2082],[45.75908,6.69493,2082],[45.75806,6.69449,2073],[45.75832,6.69496,2064],[45.758,6.69494,2057],[45.75742,6.69565,2041],[45.75777,6.69662,2016],[45.75807,6.6968,2008],[45.75804,6.69742,1997],[45.75746,6.69786,1977],[45.75713,6.69906,1951],[45.75666,6.69911,1945],[45.75598,6.70132,1918],[45.75577,6.70159,1914],[45.75532,6.70144,1917],[45.75491,6.70336,1904],[45.75404,6.70286,1904],[45.7537,6.70302,1905],[45.75375,6.70398,1902],[45.75346,6.70553,1893],[45.75373,6.70418,1903],[45.75372,6.70299,1904],[45.75404,6.70286,1904],[45.75505,6.70357,1898],[45.75565,6.70256,1888],[45.75573,6.70439,1853],[45.756,6.70464,1842],[45.75569,6.70498,1838],[45.75621,6.70522,1818],[45.75554,6.70601,1808],[45.7555,6.70679,1794],[45.75512,6.70693,1794],[45.75507,6.70726,1788],[45.75439,6.70731,1804],[45.75338,6.70796,1830],[45.75301,6.70861,1841],[45.75293,6.70962,1846],[45.75174,6.70954,1892],[45.75047,6.71044,1910],[45.74887,6.71379,1925],[45.74723,6.71529,1942],[45.74655,6.7173,1971],[45.74661,6.71818,1979],[45.7459,6.71725,1998],[45.74531,6.71702,2024],[45.74469,6.71603,2047],[45.74289,6.71547,2077],[45.74153,6.71404,2091],[45.74063,6.7136,2105],[45.74048,6.71318,2107],[45.73945,6.71225,2128],[45.7395,6.71197,2136],[45.73779,6.70936,2218],[45.7374,6.70879,2236],[45.73786,6.70828,2247],[45.73767,6.70782,2259],[45.73654,6.70774,2280],[45.735,6.7066,2329,"Col du Bonhomme"],[45.73404,6.70575,2307],[45.73155,6.70432,2248],[45.72962,6.70261,2220],[45.72774,6.70188,2180],[45.72804,6.70171,2174],[45.72637,6.70054,2133],[45.72593,6.7003,2120],[45.72592,6.70069,2118],[45.72547,6.7003,2092],[45.72542,6.7006,2083],[45.72499,6.70029,2056],[45.72488,6.7006,2047],[45.72438,6.69936,2019],[45.7239,6.69951,2004],[45.72399,6.69917,2002],[45.72336,6.69854,1987],[45.7233,6.69666,1980],[45.7238,6.69567,1980],[45.7239,6.69498,1973],[45.72343,6.69283,1949],[45.72315,6.69239,1946],[45.72314,6.69005,1950],[45.72352,6.68879,1941],[45.72404,6.68807,1912],[45.72441,6.68649,1883],[45.72428,6.68587,1876],[45.72403,6.68564,1869],[45.72438,6.68547,1861],[45.72344,6.68466,1830],[45.7221,6.68453,1800],[45.72073,6.68273,1756],[45.72034,6.68271,1754],[45.72021,6.68156,1734],[45.72102,6.67899,1684],[45.72095,6.67819,1674],[45.72128,6.6766,1649],[45.7212,6.67499,1636],[45.72153,6.67486,1633],[45.7218,6.67429,1637],[45.72249,6.67414,1651],[45.72272,6.67448,1660,"Refuge de la Gittaz"]],
+        s3l: [[45.78109,6.69199,1871,"Refuge de la Roselette"],[45.78111,6.69153,1868],[45.78008,6.69131,1885],[45.77806,6.69027,1934],[45.77704,6.69023,1968],[45.77662,6.69062,1977],[45.77501,6.68988,2006],[45.77411,6.68803,2051],[45.77413,6.6875,2065],[45.77366,6.68658,2076],[45.77347,6.68559,2099],[45.77361,6.68475,2108],[45.77265,6.68621,2127],[45.76991,6.68696,2114],[45.76936,6.68718,2119],[45.76779,6.68661,2112],[45.76745,6.6868,2123],[45.76626,6.68647,2132],[45.76468,6.68704,2157],[45.76405,6.68664,2163],[45.76293,6.68653,2173],[45.76278,6.6876,2195],[45.76304,6.68824,2204],[45.76284,6.68867,2217],[45.76342,6.68897,2244],[45.76343,6.68924,2245,"Col de la Fenêtre"],[45.76379,6.68984,2228],[45.76331,6.69031,2191],[45.76328,6.69115,2166],[45.76213,6.69153,2147],[45.76118,6.6926,2110],[45.76125,6.69295,2098],[45.75912,6.69489,2082],[45.75908,6.69493,2082],[45.75806,6.69449,2073],[45.75832,6.69496,2064],[45.758,6.69494,2057],[45.75742,6.69565,2041],[45.75777,6.69662,2016],[45.75807,6.6968,2008],[45.75804,6.69742,1997],[45.75746,6.69786,1977],[45.75713,6.69906,1951],[45.75666,6.69911,1945],[45.75598,6.70132,1918],[45.75577,6.70159,1914],[45.75532,6.70144,1917],[45.75491,6.70336,1904],[45.75404,6.70286,1904],[45.7537,6.70302,1905],[45.75375,6.70398,1902],[45.75346,6.70553,1893],[45.75373,6.70418,1903],[45.75372,6.70299,1904],[45.75404,6.70286,1904],[45.75505,6.70357,1898],[45.75565,6.70256,1888],[45.75573,6.70439,1853],[45.756,6.70464,1842],[45.75569,6.70498,1838],[45.75621,6.70522,1818],[45.75554,6.70601,1808],[45.7555,6.70679,1794],[45.75512,6.70693,1794],[45.75507,6.70726,1788],[45.75439,6.70731,1804],[45.75338,6.70796,1830],[45.75301,6.70861,1841],[45.75293,6.70962,1846],[45.75174,6.70954,1892],[45.75047,6.71044,1910],[45.74887,6.71379,1925],[45.74723,6.71529,1942],[45.74655,6.7173,1971],[45.74662,6.71817,1978],[45.7459,6.71725,1998],[45.74531,6.71702,2024],[45.74469,6.71603,2047],[45.74289,6.71547,2077],[45.74153,6.71404,2091],[45.74063,6.7136,2105],[45.74048,6.71318,2107],[45.73945,6.71225,2128],[45.7395,6.71197,2136],[45.73779,6.70936,2218],[45.7374,6.70879,2236],[45.73786,6.70828,2247],[45.73767,6.70782,2259],[45.73654,6.70774,2280],[45.735,6.7066,2329,"Col du Bonhomme"],[45.7339,6.7084,2351],[45.73314,6.70864,2369],[45.73236,6.70825,2378],[45.73091,6.70853,2393],[45.73073,6.70897,2405],[45.72988,6.70941,2408],[45.72941,6.71026,2418],[45.72834,6.71026,2408],[45.72788,6.71094,2417],[45.72707,6.71131,2417],[45.72639,6.7129,2432],[45.72549,6.71377,2435],[45.72544,6.71611,2474],[45.72502,6.71633,2477],[45.72451,6.71618,2474],[45.72354,6.71707,2471],[45.72268,6.71719,2458],[45.72212,6.71759,2446],[45.72211,6.71874,2433,"Col de la Croix du Bonhomme (הבקתה סגורה)"],[45.72201,6.71784,2444],[45.72216,6.71756,2447],[45.72188,6.71731,2438],[45.72212,6.7166,2436],[45.72197,6.71606,2431],[45.72105,6.71544,2423],[45.72054,6.71452,2414],[45.71927,6.71501,2416],[45.71801,6.71441,2442],[45.71825,6.7144,2443],[45.71722,6.71326,2474],[45.71657,6.71183,2478],[45.71524,6.71084,2497],[45.71431,6.71058,2512],[45.71451,6.71048,2512],[45.71262,6.70882,2518],[45.71251,6.7086,2522,"Crête des Gittes"],[45.71156,6.70662,2488],[45.71026,6.70305,2442],[45.71016,6.70278,2430],[45.70929,6.69937,2416],[45.70954,6.69719,2367],[45.70944,6.69613,2372],[45.70974,6.69586,2350],[45.70947,6.69551,2339],[45.71006,6.69561,2331],[45.71025,6.6952,2326],[45.71095,6.6951,2316],[45.71169,6.69439,2307,"Col de la Sauce"],[45.71169,6.69428,2306],[45.71012,6.6922,2289],[45.70981,6.6914,2282],[45.71008,6.69066,2278],[45.71004,6.69007,2275],[45.70965,6.68973,2270],[45.70968,6.68902,2268],[45.70928,6.68858,2259],[45.70852,6.68685,2233],[45.70706,6.68499,2199],[45.70685,6.68401,2193],[45.70625,6.68321,2178],[45.70518,6.68271,2158],[45.70468,6.68275,2146],[45.70389,6.68351,2107],[45.70347,6.68299,2091],[45.70331,6.68332,2084],[45.70315,6.68284,2074],[45.70293,6.68313,2064],[45.70288,6.68257,2057],[45.70234,6.68288,2042],[45.70202,6.68276,2034],[45.70168,6.68242,2018],[45.70166,6.68184,1999],[45.70089,6.68149,1978],[45.69992,6.67988,1931],[45.69967,6.67988,1925],[45.69941,6.67946,1915],[45.69956,6.6792,1912],[45.69904,6.67905,1896],[45.69882,6.67934,1891],[45.69801,6.67809,1860],[45.69742,6.67781,1848],[45.69653,6.67675,1824],[45.69619,6.67574,1822],[45.6953,6.67446,1814],[45.69497,6.67409,1813],[45.69456,6.67419,1812],[45.69422,6.67324,1814],[45.69392,6.67305,1815],[45.69368,6.67118,1815],[45.69301,6.66998,1819],[45.6932,6.66906,1818,"Refuge du Plan de la Lai"]],
+        s3c: [[45.78109,6.69199,1871,"Refuge de la Roselette"],[45.78111,6.69153,1868],[45.78008,6.69131,1885],[45.77806,6.69027,1934],[45.77704,6.69023,1968],[45.77662,6.69062,1977],[45.77501,6.68988,2006],[45.77411,6.68803,2051],[45.77413,6.6875,2065],[45.77366,6.68658,2076],[45.77347,6.68559,2099],[45.77361,6.68475,2108],[45.77265,6.68621,2127],[45.76991,6.68696,2114],[45.76936,6.68718,2119],[45.76779,6.68661,2112],[45.76745,6.6868,2123],[45.76626,6.68647,2132],[45.76468,6.68704,2157],[45.76405,6.68664,2163],[45.76285,6.68656,2173],[45.76298,6.68689,2181],[45.76277,6.68712,2186],[45.76278,6.6876,2195],[45.76304,6.68814,2202],[45.76284,6.68867,2217],[45.76342,6.68897,2244],[45.76343,6.68924,2245,"Col de la Fenêtre"],[45.76379,6.68984,2228],[45.76331,6.69031,2191],[45.76328,6.69115,2166],[45.76213,6.69153,2147],[45.76118,6.6926,2110],[45.76125,6.69295,2098],[45.75912,6.69489,2082],[45.75908,6.69493,2082],[45.75806,6.69449,2073],[45.75832,6.69496,2064],[45.758,6.69494,2057],[45.75742,6.69565,2041],[45.75777,6.69662,2016],[45.75807,6.6968,2008],[45.75804,6.69742,1997],[45.75746,6.69786,1977],[45.75713,6.69906,1951],[45.75666,6.69911,1945],[45.75598,6.70132,1918],[45.75577,6.70159,1914],[45.75532,6.70144,1917],[45.75491,6.70336,1904],[45.75404,6.70286,1904],[45.7537,6.70302,1905],[45.75375,6.70398,1902],[45.75346,6.70553,1893],[45.75373,6.70418,1903],[45.75372,6.70299,1904],[45.75404,6.70286,1904],[45.75505,6.70357,1898],[45.75565,6.70256,1888],[45.75573,6.70439,1853],[45.756,6.70464,1842],[45.75569,6.70498,1838],[45.75621,6.70522,1818],[45.75554,6.70601,1808],[45.7555,6.70679,1794],[45.75512,6.70693,1794],[45.75507,6.70726,1788],[45.75439,6.70731,1804],[45.75338,6.70796,1830],[45.75301,6.70861,1841],[45.75293,6.70962,1846],[45.75174,6.70954,1892],[45.75047,6.71044,1910],[45.74887,6.71379,1925],[45.74723,6.71529,1942],[45.74655,6.7173,1971],[45.74662,6.71817,1978],[45.7459,6.71725,1998],[45.74531,6.71702,2024],[45.74469,6.71603,2047],[45.74289,6.71547,2077],[45.74153,6.71404,2091],[45.74063,6.7136,2105],[45.74048,6.71318,2107],[45.73945,6.71225,2128],[45.7395,6.71197,2136],[45.73779,6.70936,2218],[45.7374,6.70879,2236],[45.73786,6.70828,2247],[45.73767,6.70782,2259],[45.73654,6.70774,2280],[45.735,6.7066,2329,"Col du Bonhomme"],[45.7339,6.7084,2351],[45.73314,6.70864,2369],[45.73236,6.70825,2378],[45.73091,6.70853,2393],[45.73073,6.70897,2405],[45.72988,6.70941,2408],[45.72941,6.71026,2418],[45.72816,6.71035,2406],[45.72788,6.71094,2417],[45.72696,6.71143,2418],[45.72639,6.7129,2432],[45.72549,6.71377,2435],[45.72544,6.71611,2474],[45.72502,6.71633,2477],[45.72451,6.71618,2474],[45.72354,6.71707,2471],[45.72268,6.71719,2458],[45.72209,6.71763,2446],[45.72219,6.71866,2432],[45.72211,6.71874,2433,"Col de la Croix du Bonhomme (הבקתה סגורה)"],[45.72164,6.71908,2422],[45.72137,6.72018,2397],[45.72089,6.72044,2384],[45.72086,6.7211,2378],[45.72049,6.72111,2368],[45.7205,6.72157,2364],[45.71966,6.72254,2349],[45.71977,6.72287,2346],[45.71949,6.7235,2344],[45.71901,6.72391,2340],[45.71871,6.72541,2330],[45.71788,6.72564,2308],[45.71783,6.72596,2305],[45.71758,6.72562,2294],[45.7174,6.7261,2286],[45.71679,6.72575,2266],[45.71565,6.72572,2241],[45.71567,6.72537,2234],[45.7152,6.72556,2224],[45.71498,6.72518,2215],[45.71484,6.72544,2210],[45.71457,6.7251,2201],[45.7136,6.72528,2156],[45.71352,6.7247,2146],[45.71338,6.72477,2140],[45.71345,6.72441,2135],[45.71304,6.72487,2122],[45.71265,6.72452,2107],[45.71256,6.72496,2100],[45.71223,6.72481,2092],[45.71189,6.7256,2078],[45.71155,6.72568,2074],[45.70984,6.72767,2033],[45.70892,6.72828,2020],[45.70838,6.72817,2013],[45.70748,6.72908,1992],[45.70729,6.72856,1984],[45.7068,6.73001,1964],[45.70643,6.72941,1952],[45.70571,6.72981,1926],[45.70527,6.72914,1903],[45.70497,6.72992,1887],[45.70384,6.73029,1858],[45.7013,6.72947,1790],[45.70028,6.72814,1773],[45.70022,6.72736,1771],[45.69885,6.72779,1734],[45.69826,6.72709,1727],[45.69864,6.72867,1710],[45.69803,6.72832,1694],[45.6975,6.72879,1676],[45.69725,6.72974,1660],[45.69745,6.731,1637],[45.69693,6.73105,1628],[45.69733,6.73192,1608],[45.69702,6.73248,1594],[45.69707,6.73322,1570],[45.69681,6.73345,1562],[45.69699,6.73391,1554,"Les Chapieux (Nova)"]],
+        s4g: [[45.72272,6.67448,1660,"Refuge de la Gittaz"],[45.72249,6.67414,1651],[45.7218,6.67429,1637],[45.72153,6.67486,1633],[45.7212,6.67499,1636],[45.72128,6.6766,1649],[45.72095,6.67819,1674],[45.72102,6.67899,1684],[45.72021,6.68156,1734],[45.72034,6.68271,1754],[45.72073,6.68273,1756],[45.7221,6.68453,1800],[45.72344,6.68466,1830],[45.72438,6.68547,1861],[45.72403,6.68564,1869],[45.72428,6.68587,1876],[45.72441,6.68649,1883],[45.72404,6.68807,1912],[45.72352,6.68879,1941],[45.72314,6.69005,1950],[45.72315,6.69239,1946],[45.72343,6.69283,1949],[45.7239,6.69498,1973],[45.7238,6.69567,1980],[45.7233,6.69666,1980],[45.72336,6.69921,1986],[45.72272,6.70053,1994],[45.72176,6.70179,2003],[45.71984,6.70219,2020],[45.71913,6.70033,2050],[45.71896,6.6988,2095],[45.71874,6.69904,2100],[45.71877,6.69845,2111],[45.71816,6.69924,2130],[45.71774,6.69929,2149],[45.71777,6.69783,2183],[45.7173,6.69816,2196],[45.71587,6.69785,2215],[45.71408,6.69855,2243],[45.71347,6.69844,2252],[45.71287,6.69787,2264],[45.71202,6.69691,2286],[45.71157,6.6951,2308],[45.71169,6.69439,2307,"Col de la Sauce"],[45.71167,6.69421,2305],[45.71085,6.69302,2298],[45.71042,6.69278,2295],[45.70982,6.69145,2282],[45.71008,6.69029,2277],[45.70965,6.68973,2270],[45.70968,6.68902,2268],[45.70808,6.68617,2220],[45.70706,6.68499,2199],[45.70685,6.68401,2193],[45.70625,6.68321,2178],[45.70518,6.68271,2158],[45.7046,6.68277,2144],[45.70389,6.68351,2107],[45.70347,6.68299,2091],[45.70331,6.68332,2084],[45.70315,6.68284,2074],[45.70293,6.68313,2064],[45.70288,6.68257,2057],[45.70234,6.68288,2042],[45.70202,6.68276,2034],[45.70168,6.68242,2018],[45.70166,6.68184,1999],[45.70089,6.68149,1978],[45.69996,6.68003,1934],[45.69985,6.68043,1930],[45.69885,6.6814,1916],[45.69916,6.68405,1901],[45.69907,6.6855,1895],[45.69883,6.68589,1897],[45.69845,6.68574,1901],[45.69861,6.68829,1942],[45.69946,6.69019,1962],[45.69935,6.69165,1978],[45.69903,6.6916,1992],[45.69827,6.69297,1994],[45.69733,6.69364,1990],[45.69615,6.69333,1988],[45.69507,6.69377,1984],[45.69351,6.69186,1973],[45.69147,6.6914,1967],[45.69133,6.69062,1969],[45.6913,6.69062,1968,"Cormet de Roselend"],[45.69056,6.69041,1979],[45.69018,6.69162,1988],[45.69026,6.69234,1990],[45.68985,6.69353,1984],[45.69015,6.6944,1983],[45.69023,6.69585,1983],[45.68967,6.69857,1981],[45.68986,6.70026,1984],[45.68975,6.70159,1986],[45.6881,6.70163,1992],[45.68774,6.70288,1994],[45.68696,6.70372,1995],[45.68594,6.70348,1999],[45.68421,6.70392,2001],[45.68328,6.70384,2002],[45.6806,6.70196,2007],[45.67992,6.7019,2008],[45.67952,6.70222,2008],[45.67928,6.70202,2016],[45.67862,6.701,2028],[45.67639,6.6992,2054],[45.67549,6.69755,2072],[45.67435,6.69658,2104],[45.67385,6.69557,2127],[45.67307,6.69536,2150],[45.6711,6.69338,2174],[45.66975,6.69298,2190],[45.66861,6.69443,2231],[45.66815,6.69403,2240],[45.66795,6.69339,2255],[45.66723,6.69288,2273],[45.6671,6.69138,2286],[45.66572,6.6886,2293],[45.66514,6.68818,2300],[45.66416,6.68604,2320],[45.66248,6.68387,2341],[45.66252,6.68278,2354],[45.6619,6.68138,2369],[45.65991,6.67908,2406],[45.65905,6.67734,2434],[45.65938,6.67369,2458],[45.65922,6.67176,2485],[45.65876,6.67057,2516],[45.65797,6.66939,2540],[45.65687,6.66914,2562],[45.65511,6.66689,2646],[45.65465,6.66712,2652],[45.65419,6.66693,2671,"Col du Grand Fond"],[45.65411,6.66668,2666],[45.65388,6.66688,2652],[45.65365,6.66637,2633],[45.65357,6.66657,2628],[45.65325,6.66628,2608],[45.65206,6.66661,2583],[45.65173,6.66636,2572],[45.65102,6.66646,2555],[45.65057,6.66606,2540],[45.65008,6.66644,2530],[45.64966,6.6664,2524],[45.64922,6.66497,2504],[45.64863,6.66451,2502],[45.64857,6.66386,2507],[45.64835,6.66379,2514,"Refuge de Presset"]],
+        s4l: [[45.6932,6.66906,1818,"Refuge du Plan de la Lai"],[45.69301,6.66998,1819],[45.69368,6.67118,1815],[45.69389,6.67293,1814],[45.69351,6.67329,1818],[45.69319,6.67445,1823],[45.69185,6.67569,1836],[45.69162,6.67712,1852],[45.69118,6.6779,1880],[45.69127,6.67816,1886],[45.69033,6.67985,1928],[45.69004,6.68096,1937],[45.69013,6.68179,1940],[45.69087,6.68251,1942],[45.69157,6.68416,1951],[45.69122,6.68494,1954],[45.69105,6.68674,1962],[45.69146,6.68768,1965],[45.69113,6.69058,1971],[45.6913,6.69062,1968,"Cormet de Roselend"],[45.69048,6.69049,1979],[45.69017,6.69167,1989],[45.69026,6.69234,1990],[45.68985,6.69353,1984],[45.69015,6.6944,1983],[45.69023,6.69585,1983],[45.68967,6.69857,1981],[45.6898,6.70149,1984],[45.68805,6.70167,1992],[45.68774,6.70288,1994],[45.68696,6.70372,1995],[45.68594,6.70348,1999],[45.68342,6.70386,2002],[45.68091,6.70214,2007],[45.6806,6.70196,2007],[45.67992,6.7019,2008],[45.67952,6.70222,2008],[45.67928,6.70202,2016],[45.67862,6.701,2028],[45.67639,6.6992,2054],[45.67549,6.69755,2072],[45.67435,6.69658,2104],[45.67385,6.69557,2127],[45.67307,6.69536,2150],[45.6711,6.69338,2174],[45.66975,6.69298,2190],[45.66861,6.69443,2231],[45.66815,6.69403,2240],[45.66795,6.69339,2255],[45.66723,6.69288,2273],[45.6671,6.69138,2286],[45.66572,6.6886,2293],[45.66514,6.68818,2300],[45.66416,6.68604,2320],[45.66248,6.68387,2341],[45.66252,6.68278,2354],[45.6619,6.68138,2369],[45.65991,6.67908,2406],[45.65905,6.67734,2434],[45.65938,6.67369,2458],[45.65922,6.67176,2485],[45.65876,6.67057,2516],[45.65797,6.66939,2540],[45.65687,6.66914,2562],[45.65511,6.66689,2646],[45.65465,6.66712,2652],[45.65419,6.66693,2671,"Col du Grand Fond"],[45.65411,6.66668,2666],[45.65388,6.66688,2652],[45.65365,6.66637,2633],[45.65357,6.66657,2628],[45.65325,6.66628,2608],[45.65206,6.66661,2583],[45.65173,6.66636,2572],[45.65102,6.66646,2555],[45.65057,6.66606,2540],[45.65008,6.66644,2530],[45.64966,6.6664,2524],[45.64922,6.66497,2504],[45.64863,6.66451,2502],[45.64857,6.66386,2507],[45.64835,6.66379,2514,"Refuge de Presset"]],
+        s4c: [[45.69699,6.73391,1554,"Les Chapieux (Nova)"],[45.69681,6.73345,1562],[45.69707,6.73322,1570],[45.69702,6.73248,1594],[45.69733,6.73192,1608],[45.69693,6.73105,1628],[45.69745,6.731,1637],[45.69725,6.72974,1660],[45.69754,6.72866,1678],[45.69803,6.72832,1694],[45.69863,6.7287,1709],[45.69822,6.72713,1724],[45.69887,6.7278,1735],[45.699,6.72706,1750],[45.69922,6.72705,1754],[45.69882,6.72623,1759],[45.69865,6.7252,1762],[45.69809,6.72495,1762],[45.69741,6.72382,1768],[45.6977,6.72234,1766],[45.69727,6.72155,1774],[45.69711,6.71989,1772],[45.69639,6.71999,1770],[45.69558,6.71955,1774],[45.69526,6.71736,1776],[45.69467,6.71775,1780],[45.69393,6.71685,1789],[45.69412,6.71458,1809],[45.69434,6.71572,1812],[45.69409,6.71457,1809],[45.69393,6.71685,1789],[45.69373,6.71714,1789],[45.69348,6.71657,1794],[45.69353,6.71458,1815],[45.69272,6.71262,1826],[45.69249,6.71123,1834],[45.69214,6.71124,1839],[45.6914,6.71046,1852],[45.68924,6.70763,1875],[45.68658,6.70656,1924],[45.68619,6.70637,1934],[45.6855,6.70642,1956],[45.68517,6.70569,1962],[45.68263,6.70488,1986],[45.6821,6.70431,1992],[45.68212,6.70343,1995],[45.68191,6.70291,2005],[45.6806,6.70196,2007],[45.67992,6.7019,2008],[45.67952,6.70222,2008],[45.67862,6.701,2028],[45.67639,6.6992,2054],[45.67549,6.69755,2072],[45.67435,6.69658,2104],[45.67385,6.69557,2127],[45.67307,6.69536,2150],[45.67135,6.69356,2172],[45.67012,6.69276,2183],[45.66931,6.69275,2193],[45.66904,6.69248,2199],[45.66905,6.69175,2203],[45.66738,6.68923,2258],[45.66495,6.6878,2304],[45.66416,6.68604,2320],[45.66248,6.68387,2341],[45.66252,6.68278,2354],[45.6619,6.68138,2369],[45.6596,6.67862,2417],[45.65899,6.67712,2435],[45.6593,6.6758,2435],[45.65938,6.67369,2458],[45.65922,6.67176,2485],[45.6589,6.67085,2504],[45.65797,6.66939,2540],[45.65687,6.66914,2562],[45.65525,6.66698,2642],[45.65417,6.66692,2671,"Col du Grand Fond"],[45.65454,6.66623,2684],[45.65604,6.66621,2690],[45.65454,6.66623,2684],[45.65417,6.66692,2672],[45.65325,6.66628,2608],[45.65206,6.66661,2583],[45.65173,6.66636,2572],[45.65102,6.66646,2555],[45.65057,6.66606,2540],[45.65008,6.66644,2530],[45.64966,6.6664,2524],[45.64922,6.66497,2504],[45.64863,6.66451,2502],[45.64857,6.66386,2507],[45.64835,6.66379,2514,"Refuge de Presset"]],
+        s5: [[45.64835,6.66379,2514,"Refuge de Presset"],[45.64855,6.66253,2488],[45.64838,6.66182,2478],[45.64687,6.66022,2448],[45.64618,6.65852,2456],[45.645,6.65681,2469,"Col du Bresson"],[45.64487,6.65596,2452],[45.6453,6.65492,2432],[45.64524,6.65436,2406],[45.64488,6.65425,2395],[45.64493,6.65396,2383],[45.64594,6.6537,2362],[45.64634,6.6527,2328],[45.64644,6.65176,2310],[45.64706,6.65126,2284],[45.64722,6.64982,2254],[45.64582,6.64705,2182],[45.646,6.6469,2173],[45.64592,6.64594,2156],[45.64663,6.64602,2149],[45.64695,6.64546,2139],[45.64593,6.64527,2130],[45.64508,6.64257,2112],[45.64238,6.63975,2110],[45.64189,6.63885,2117],[45.6404,6.6388,2156],[45.63994,6.63923,2183],[45.63946,6.63916,2202],[45.63893,6.63949,2227],[45.63811,6.63917,2244],[45.63739,6.63951,2252],[45.63663,6.6393,2248,"Lac d’Amour"],[45.63542,6.63882,2256],[45.63383,6.63653,2306],[45.63396,6.63616,2306],[45.63381,6.63515,2302],[45.63243,6.63111,2322],[45.6311,6.6275,2329],[45.63091,6.62701,2332],[45.63049,6.6256,2357],[45.63056,6.62523,2367],[45.63023,6.62545,2380],[45.63,6.6253,2398,"Col du Coin"],[45.6296,6.62503,2372],[45.62876,6.62517,2347],[45.62902,6.62411,2332],[45.62736,6.62325,2278],[45.62718,6.62268,2273],[45.62648,6.62185,2258],[45.62623,6.62099,2251],[45.62416,6.62025,2218],[45.62402,6.61912,2209],[45.6235,6.61896,2204],[45.62361,6.61743,2199],[45.62403,6.61648,2193],[45.62387,6.61346,2163],[45.6231,6.61357,2150],[45.62223,6.61308,2124],[45.62137,6.61146,2104],[45.61933,6.6095,2072],[45.61869,6.60824,2062],[45.61835,6.60848,2059,"Refuge de la Coire"]],
+        s6: [[45.61835,6.60848,2059,"Refuge de la Coire"],[45.6185,6.60818,2060],[45.61831,6.60806,2062],[45.61818,6.60666,2087],[45.61838,6.60572,2103],[45.61782,6.60511,2100],[45.61725,6.60302,2108,"Cormet d’Arêches"],[45.61711,6.6027,2102],[45.61866,6.60014,2079],[45.61963,6.59959,2065],[45.6197,6.60001,2065],[45.61996,6.59988,2057],[45.62014,6.60016,2042],[45.62105,6.5999,2014],[45.62097,6.60024,2014],[45.6216,6.60041,1994],[45.62163,6.60013,1988],[45.62278,6.5993,1959],[45.62356,6.59967,1950],[45.62411,6.59924,1939],[45.62571,6.6004,1915],[45.62588,6.60098,1911],[45.6264,6.6003,1905],[45.62719,6.60059,1899],[45.62713,6.59976,1883],[45.62675,6.59898,1864],[45.62707,6.59807,1842],[45.6273,6.59801,1840],[45.6273,6.59748,1836],[45.62789,6.59609,1830],[45.62857,6.59603,1819],[45.62985,6.59481,1789],[45.62991,6.59543,1788],[45.6303,6.59512,1779],[45.63064,6.59558,1782],[45.63139,6.59574,1779],[45.63224,6.59291,1757],[45.63251,6.59284,1756],[45.63289,6.59207,1735],[45.63284,6.59162,1723],[45.63418,6.59046,1702],[45.63484,6.59025,1696],[45.63521,6.58949,1685],[45.63621,6.58864,1675],[45.63778,6.58805,1647],[45.63774,6.58746,1639],[45.63818,6.58675,1622],[45.64035,6.58565,1595],[45.64109,6.58454,1588],[45.64186,6.58408,1590],[45.64199,6.58363,1584],[45.64279,6.58325,1578],[45.64174,6.58218,1567],[45.64165,6.58118,1565],[45.64204,6.58024,1562],[45.64199,6.57945,1564],[45.64143,6.57701,1562],[45.64078,6.57639,1563],[45.64066,6.5759,1564],[45.64076,6.57553,1562],[45.64142,6.57596,1563],[45.64191,6.57564,1573],[45.64191,6.57485,1590],[45.64113,6.5737,1607],[45.64114,6.57179,1644],[45.64155,6.57149,1662],[45.6415,6.5711,1674],[45.64285,6.57182,1702],[45.64514,6.57365,1731],[45.64505,6.57333,1741],[45.64614,6.57353,1766],[45.64611,6.57326,1774],[45.64654,6.57315,1790],[45.64727,6.57369,1798],[45.64745,6.5733,1812],[45.64893,6.57341,1852],[45.64912,6.57298,1862],[45.64899,6.57243,1870],[45.64923,6.57192,1872],[45.64908,6.57162,1878],[45.64922,6.57131,1885],[45.64901,6.57095,1892],[45.64917,6.57067,1900],[45.64893,6.57032,1910],[45.64834,6.5702,1917],[45.64867,6.56985,1925],[45.64823,6.56947,1934],[45.64759,6.56818,1943],[45.64722,6.56553,1967],[45.64742,6.56542,1971],[45.64746,6.56485,1980],[45.64907,6.56486,1994],[45.64916,6.56479,1991,"Refuge de l’Alpage"],[45.64974,6.56386,2002],[45.65003,6.56268,2011],[45.65081,6.56247,2017],[45.65213,6.56307,2026],[45.65257,6.56261,2034],[45.65307,6.56252,2038],[45.65132,6.56113,2062],[45.65085,6.55994,2065],[45.65,6.55898,2066],[45.64967,6.55547,2087],[45.64872,6.55404,2068],[45.64819,6.55386,2060],[45.64759,6.5532,2042],[45.64698,6.54987,2033],[45.64573,6.54748,2054],[45.6451,6.54515,2050],[45.64386,6.54318,2003],[45.64387,6.54262,2001],[45.64461,6.5423,1998],[45.64504,6.54165,1976],[45.64495,6.53985,1971],[45.64558,6.53931,1964],[45.64722,6.53952,1969],[45.64906,6.54098,1927],[45.6494,6.54077,1921],[45.6489,6.53988,1899],[45.65031,6.53979,1888],[45.65052,6.53936,1901],[45.6519,6.53897,1907],[45.65233,6.53819,1900],[45.65272,6.53843,1886],[45.65322,6.53825,1876],[45.65399,6.53887,1838],[45.65497,6.53847,1828],[45.65534,6.53781,1825],[45.65487,6.53593,1840],[45.65512,6.53443,1843],[45.6555,6.53419,1854],[45.65545,6.53381,1861],[45.65615,6.534,1864],[45.65629,6.5338,1873],[45.65617,6.53301,1888],[45.65704,6.53352,1900,"Refuge des Arolles"]],
+        s7: [[45.65704,6.53352,1900,"Refuge des Arolles"],[45.65652,6.53277,1898],[45.6564,6.5318,1913],[45.65658,6.53098,1905],[45.65625,6.53041,1911],[45.65637,6.53003,1895],[45.65658,6.5302,1878],[45.65658,6.52961,1862],[45.65682,6.52942,1848],[45.65697,6.52851,1836],[45.65609,6.52593,1889],[45.65599,6.52442,1897],[45.65616,6.52286,1894],[45.65547,6.52172,1904],[45.65508,6.52036,1922],[45.65565,6.517,1888],[45.65494,6.51378,1878],[45.65414,6.51186,1866],[45.65352,6.50925,1855],[45.6534,6.50776,1854],[45.65384,6.50665,1853],[45.65439,6.50379,1863],[45.6542,6.50304,1863],[45.65387,6.50305,1867],[45.65358,6.50255,1886],[45.65396,6.50237,1899],[45.65394,6.50186,1913],[45.65471,6.50084,1954],[45.65393,6.49995,1980],[45.65441,6.49941,2003],[45.65423,6.49928,2008],[45.65445,6.49843,2028],[45.65539,6.49826,2049],[45.65707,6.49737,2081],[45.65948,6.49721,2121],[45.65931,6.49571,2153],[45.65947,6.49549,2161],[45.66121,6.4945,2181],[45.66209,6.49451,2197],[45.66296,6.49345,2221],[45.66371,6.49442,2243],[45.66452,6.49492,2224],[45.66664,6.49569,2177],[45.66925,6.4949,2110],[45.67144,6.49402,2058],[45.67216,6.494,2054],[45.67384,6.49306,2062],[45.67415,6.49218,2046],[45.67478,6.49169,2055],[45.6759,6.48929,2024],[45.67603,6.48827,2019],[45.67585,6.48836,2012],[45.67583,6.48812,2005],[45.67608,6.48584,2012],[45.67688,6.48477,2030],[45.67718,6.48265,2012],[45.67755,6.48215,2016],[45.67761,6.48154,2009],[45.67892,6.4784,1985],[45.67911,6.4773,1988],[45.68062,6.4751,2038],[45.68237,6.4711,2057],[45.6829,6.46982,2025],[45.68336,6.47008,2012],[45.68377,6.46982,1992],[45.68501,6.47057,1956],[45.68465,6.46947,1938],[45.68484,6.46923,1927],[45.68545,6.46929,1905],[45.68564,6.46899,1894],[45.68549,6.46813,1872],[45.68596,6.46783,1852],[45.68568,6.46744,1843],[45.68569,6.46655,1826],[45.68604,6.4663,1818],[45.6859,6.46588,1812],[45.68658,6.46481,1768],[45.68721,6.46263,1733],[45.68811,6.46116,1718],[45.68894,6.46117,1726],[45.68964,6.46042,1720],[45.69002,6.45931,1685],[45.69,6.45852,1662],[45.68913,6.45611,1610],[45.69056,6.45675,1591],[45.69189,6.45674,1572],[45.69246,6.45647,1563],[45.69259,6.45617,1551],[45.69246,6.45595,1547],[45.69508,6.45425,1479],[45.69592,6.45358,1461],[45.69697,6.45361,1451],[45.69674,6.45311,1436],[45.69752,6.45299,1424],[45.69794,6.45324,1413],[45.69808,6.45278,1396],[45.69878,6.45302,1379],[45.69952,6.45289,1348],[45.70069,6.45331,1316],[45.70149,6.45321,1292],[45.70213,6.45398,1265],[45.70319,6.45304,1220],[45.70401,6.45428,1186],[45.70635,6.45574,1128],[45.70602,6.45695,1104],[45.70684,6.45714,1083],[45.70769,6.45829,1038],[45.70694,6.46128,977],[45.70737,6.4619,962],[45.70778,6.46176,955],[45.70766,6.46258,948],[45.70797,6.4628,934],[45.70804,6.46487,909],[45.70862,6.46482,890],[45.70952,6.46524,857],[45.70952,6.46563,850],[45.7099,6.46543,845],[45.71021,6.46594,824],[45.70874,6.46907,800],[45.70964,6.46931,788],[45.71047,6.46844,778],[45.7113,6.4669,764],[45.71158,6.46704,743],[45.71167,6.46658,732],[45.71241,6.46678,695],[45.71245,6.46729,688],[45.71276,6.46737,675],[45.71467,6.46464,609],[45.71473,6.46437,608],[45.71509,6.46466,592],[45.71565,6.46415,570],[45.71524,6.46173,550],[45.71596,6.46006,545],[45.71672,6.46042,541],[45.71718,6.45947,540],[45.71841,6.45893,555],[45.71926,6.4595,571],[45.71937,6.4592,572],[45.7202,6.45969,583,"Queige"]],
+        r1: [[45.68651,6.569,1030,"Arêches"],[45.6864,6.56881,1036],[45.68602,6.5693,1042],[45.6858,6.56887,1040],[45.6852,6.56869,1043],[45.68596,6.56615,1009],[45.68538,6.56575,1018],[45.6852,6.56431,1013],[45.68475,6.564,1012],[45.68466,6.56324,1012],[45.68561,6.56335,1022],[45.68543,6.56313,1025],[45.68593,6.56267,1034],[45.68561,6.56266,1042],[45.68541,6.56139,1080],[45.6856,6.55988,1114],[45.68583,6.55954,1122],[45.68507,6.55969,1135],[45.68436,6.56033,1148],[45.68505,6.55846,1175],[45.684,6.5592,1194],[45.684,6.55851,1208],[45.68337,6.55741,1232],[45.68146,6.55474,1271],[45.68131,6.55459,1272],[45.68165,6.55462,1284],[45.68092,6.55351,1310],[45.68124,6.55365,1321],[45.68106,6.55328,1328],[45.68143,6.55341,1339],[45.68125,6.5529,1349],[45.68091,6.5526,1352],[45.68067,6.55188,1374],[45.67853,6.54946,1340],[45.67631,6.54685,1276],[45.6756,6.54529,1253],[45.67552,6.54409,1244],[45.67489,6.54394,1241],[45.67451,6.54325,1240],[45.67395,6.54352,1221],[45.67375,6.54331,1213],[45.67339,6.54394,1196],[45.67326,6.54475,1184],[45.67291,6.54398,1175],[45.67285,6.54157,1190],[45.67263,6.54111,1192],[45.67187,6.54115,1199],[45.67205,6.54035,1205],[45.67112,6.54074,1210],[45.67089,6.54026,1218],[45.6692,6.5388,1293],[45.66899,6.53985,1313],[45.66803,6.53978,1341],[45.66812,6.5396,1345],[45.66795,6.53952,1352],[45.66814,6.53935,1357],[45.66775,6.53925,1367],[45.66783,6.53894,1378],[45.66751,6.53859,1398],[45.66761,6.53841,1406],[45.66719,6.53852,1416],[45.66713,6.5382,1429],[45.66689,6.53815,1436],[45.66707,6.53768,1450],[45.66679,6.53755,1460],[45.66686,6.53737,1464],[45.66623,6.53751,1476],[45.6666,6.53689,1486],[45.665,6.53611,1535],[45.66462,6.53468,1552],[45.66389,6.53408,1581],[45.66348,6.53411,1599],[45.66314,6.53504,1616],[45.66271,6.53435,1636],[45.66235,6.53461,1648],[45.6616,6.53744,1702],[45.66132,6.53803,1709],[45.66094,6.53823,1714],[45.65839,6.53606,1777],[45.657,6.53525,1808],[45.65609,6.53509,1832],[45.65541,6.53398,1858],[45.65615,6.534,1864],[45.65629,6.5338,1873],[45.65617,6.53301,1888],[45.65704,6.53352,1900,"Refuge des Arolles"]]
       };
+      // [km, ascent m, descent m], measured along the full-resolution tracks
+      const LEG_STATS = {"s1": [14.8, 1250, 280], "s2": [21.3, 990, 680], "s3g": [14.1, 990, 1210], "s3l": [18.5, 1240, 1290], "s3c": [16.6, 1120, 1420], "s4g": [17.1, 1480, 630], "s4l": [9.8, 850, 160], "s4c": [11.0, 1150, 200], "s5": [7.4, 300, 750], "s6": [13.6, 700, 860], "s7": [16.0, 640, 1950], "r1": [7.7, 1100, 240]};
+
+      // ================= DIRECTION (א׳ classic / ב׳ reverse) =================
+      const NIGHTS = {
+        fwd: { lachat: 1, roselette: 2, gittaz: 3, plandelalai: 3, roselend: 3, nova: 3, bonhomme: 3, presset: 4, coire: 5, arolles: 6, alpage: 6 },
+        rev: { arolles: 1, alpage: 1, coire: 2, presset: 3, gittaz: 4, plandelalai: 4, roselend: 4, nova: 4, bonhomme: 4, roselette: 5, lachat: 6 }
+      };
+      let direction = 'fwd';
+      let STAGES = STAGES_FWD;
+      const nightOf = id => NIGHTS[direction][id];
+      const nightDate = id => `${9 + nightOf(id)}/7`;
+      const variantKey = (s, k) => {
+        const suffix = currentVariant === 'plandelalai' ? 'Lai' : currentVariant === 'chapieux' ? 'Chap' : '';
+        return s[k + suffix] !== undefined ? s[k + suffix] : s[k];
+      };
+      // Walking time without breaks: 4 km/h, 300 m/h up, 500 m/h down (DIN 33466)
+      function legHours(km, up, down) {
+        const flat = km / 4, vert = up / 300 + down / 500;
+        return Math.round((Math.max(flat, vert) + Math.min(flat, vert) / 2) * 2) / 2;
+      }
+      [[STAGES_FWD, false], [STAGES_REV, true]].forEach(([list, isRev]) => list.forEach(s => {
+        ['', 'Lai', 'Chap'].forEach(v => {
+          const leg = s['leg' + v];
+          if (!leg) return;
+          const [km, a, b] = LEG_STATS[leg];
+          const flip = isRev && leg !== 'r1';
+          s['distance' + v] = km;
+          s['dPlus' + v] = flip ? b : a;
+          s['dMinus' + v] = flip ? a : b;
+          s['hours' + v] = `~${legHours(km, s['dPlus' + v], s['dMinus' + v])} ש׳`;
+        });
+      }));
+      function tripTotals(list) {
+        const sum = k => list.reduce((n, s) => n + variantKey(s, k), 0);
+        return { km: Math.round(sum('distance')), up: Math.round(sum('dPlus') / 50) * 50 };
+      }
+      // Full route as [lat, lon, elev, name, stageId]
+      function buildRoute() {
+        const pts = [];
+        STAGES.forEach(s => {
+          const leg = variantKey(s, 'leg');
+          let track = TRACKS[leg];
+          if (direction === 'rev' && leg !== 'r1') track = track.slice().reverse();
+          track.forEach((p, i) => {
+            if (i === 0 && pts.length) return;
+            pts.push([p[0], p[1], p[2], p[3] || '', s.id]);
+          });
+        });
+        return pts;
+      }
 
       const CHECKLIST = [
         {
@@ -2508,7 +2554,7 @@
         {
           cat: 'שלג, בטיחות ומזג אוויר (יולי)',
           items: [
-            'מקלות הליכה מתכווננים (מעולה גם בירידה של 2,030 מ׳)',
+            'מקלות הליכה מתכווננים (חשובים גם בירידות הארוכות)',
             'מיקרוספייקס קלים (לבדוק מצב שלג ב-Grand Fond לפני יציאה)',
             'מעיל גשם/רוח איכותי (Gore-Tex / 3 שכבות)',
             'מכנסי גשם קלים או כיסוי תרמיל',
@@ -2607,8 +2653,8 @@
         return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
       }
 
-      function buildScaledProfile(variant) {
-        const pts = ROUTES[variant];
+      function buildScaledProfile() {
+        const pts = buildRoute();
         // Compute raw segment lengths, then scale each stage to official/realistic km
         const raw = [0];
         for (let i = 1; i < pts.length; i++) {
@@ -2617,11 +2663,7 @@
         // Build cumulative km matching stage distance sums
         const targetDist = {};
         STAGES.forEach(s => {
-          targetDist[s.id] = (variant === 'plandelalai' && s.distanceLai !== undefined)
-            ? s.distanceLai
-            : (variant === 'chapieux' && s.distanceChap !== undefined)
-            ? s.distanceChap
-            : s.distance;
+          targetDist[s.id] = variantKey(s, 'distance');
         });
 
         const stageRaw = {};
@@ -2703,7 +2745,7 @@
         routeLayers = [];
         markerLayer.clearLayers();
 
-        const pts = ROUTES[currentVariant];
+        const pts = buildRoute();
 
         // Draw stage segments
         const grouped = {};
@@ -2722,7 +2764,7 @@
           const coords = grouped[sid];
           if (isFocus) bounds = bounds.concat(coords);
 
-          const isBypass = sid === 3;
+          const isBypass = !!stage.bypass;
           const line = L.polyline(coords, {
             color: stage.color,
             weight: isFocus ? 5 : 3,
@@ -2736,36 +2778,39 @@
         });
 
         // Core refuge markers (main loop)
-        const night3Pin = currentVariant === 'gittaz'
-          ? { lat: 45.7227, lon: 6.6747, label: '3', cls: 'hut-pin alt', size: 25, title: 'לילה 3 (מומלץ!): Refuge de la Gittaz (12/7)', meta: '1,660 מ׳ · 40 מיטות (2 דורמים של 8!) · 57 € · מזומן בלבד, ללא קליטה<br><a href="https://refuge-gittaz.com/" target="_blank" rel="noopener">refuge-gittaz.com ↗</a>' }
-          : currentVariant === 'plandelalai'
-          ? { lat: 45.6933, lon: 6.6691, label: '3', cls: 'hut-pin alt', size: 25, title: 'לילה 3 (חלופה 2): Refuge du Plan de la Lai (12/7)', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 · נפתח תחילת פברואר 2027<br><a href="https://chaletplandelalai.ffcam.fr/" target="_blank" rel="noopener">FFCAM ↗</a>' }
-          : { lat: 45.6970, lon: 6.7339, label: '3', cls: 'hut-pin full', size: 25, title: 'לילה 3 (מלא!): Auberge de la Nova — Les Chapieux', meta: '1,554 מ׳ · כל יולי 2027 סומן Complet! לבדוק ביטולים: info@refugelanova.com' };
-
+        const midNight = nightOf('gittaz');
+        const mid = {
+          gittaz: { lat: 45.7227, lon: 6.6747, name: 'Refuge de la Gittaz', meta: '1,660 מ׳ · 40 מקומות · 58 € (2026) · מזומן בלבד, ללא קליטה<br><a href="https://refuge-gittaz.com/" target="_blank" rel="noopener">refuge-gittaz.com ↗</a>', b: 'G' },
+          plandelalai: { lat: 45.6933, lon: 6.6691, name: 'Refuge du Plan de la Lai', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 · נפתח בתחילת פברואר 2027<br><a href="https://chaletplandelalai.ffcam.fr/" target="_blank" rel="noopener">FFCAM ↗</a>', b: 'P' },
+          chapieux: { lat: 45.6970, lon: 6.7339, name: 'Auberge de la Nova — Les Chapieux', meta: '1,554 מ׳ · כל יולי 2027 סומן Complet! לבדוק ביטולים: info@refugelanova.com', b: '✕' }
+        };
+        const nightPin = (id, lat, lon, name, meta) => ({ lat, lon, label: String(nightOf(id)), cls: 'hut-pin', size: 24, title: `לילה ${nightOf(id)}: ${name} (${nightDate(id)})`, meta });
         const hutMarkers = [
-          { lat: 45.7203, lon: 6.4597, label: 'S', cls: 'hut-pin start', size: 26, title: 'Queige — התחלה וסיום', meta: '583 מ׳ · גישה באוטובוס Alti 21 מ-Albertville' },
-          { lat: 45.7830, lon: 6.5282, label: '1', cls: 'hut-pin', size: 24, title: 'לילה 1: Refuge du Lachat (10/7)', meta: '1,555 מ׳ · 32 מיטות' },
-          { lat: 45.7806, lon: 6.6872, label: '2', cls: 'hut-pin', size: 24, title: 'לילה 2: Refuge de la Roselette (11/7)', meta: '1,871 מ׳ · 18 מיטות בדורם + אוהלים' },
-          { lat: 45.7221, lon: 6.7173, label: '✕', cls: 'hut-pin closed', size: 24, title: 'Refuge de la Croix du Bonhomme — סגורה!', meta: '2,443 מ׳ · סגורה לשיפוץ עד קיץ 2029 (אין מים/מחסה)' },
-          night3Pin,
-          { lat: 45.6483, lon: 6.6638, label: '4', cls: 'hut-pin', size: 24, title: 'לילה 4: Refuge de Presset (13/7)', meta: '2,514 מ׳ · 30 מיטות (FFCAM)' },
-          { lat: 45.6183, lon: 6.6086, label: '5', cls: 'hut-pin', size: 24, title: 'לילה 5: Refuge de la Coire (14/7 — חג!)', meta: '2,059 מ׳ · 22 מיטות · ללא אשראי/חשמל' },
-          { lat: 45.6571, lon: 6.5335, label: '6', cls: 'hut-pin', size: 24, title: 'לילה 6: Refuge des Arolles (15/7)', meta: '1,900 מ׳ · 20 מיטות (גיבוי: l’Alpage)' }
+          { lat: 45.7203, lon: 6.4597, label: direction === 'fwd' ? 'S' : 'F', cls: 'hut-pin start', size: 26, title: direction === 'fwd' ? 'Queige — התחלה וסיום' : 'Queige — סיום', meta: '583 מ׳ · אוטובוס Alti 21 מ/אל Albertville' },
+          nightPin('lachat', 45.7830, 6.5282, 'Refuge du Lachat', '1,555 מ׳ · 32 מיטות · 67–77 €'),
+          nightPin('roselette', 45.7810, 6.6918, 'Refuge de la Roselette', '1,871 מ׳ · 28 מקומות · 45–80 €'),
+          { lat: 45.7221, lon: 6.7187, label: '✕', cls: 'hut-pin closed', size: 24, title: 'Refuge de la Croix du Bonhomme — סגורה!', meta: '2,443 מ׳ · סגורה לשיפוץ עד קיץ 2029 (אין מים/מחסה)' },
+          nightPin('presset', 45.6483, 6.6639, 'Refuge de Presset', '2,514 מ׳ · 30 מיטות (FFCAM)'),
+          nightPin('coire', 45.6183, 6.6085, 'Refuge de la Coire', '2,059 מ׳ · עד 38 מקומות · 52 € · פתוח להזמנה<br><a href="https://refugedelacoire.fr/reservations-ete/" target="_blank" rel="noopener">להזמנה ↗</a>'),
+          nightPin('arolles', 45.6571, 6.5335, 'Refuge des Arolles', '1,900 מ׳ · 20 מיטות (גיבוי: l’Alpage)')
         ];
-
-        // Show ALL Night-3 and Night-6 backup alternatives simultaneously on the map!
-        if (currentVariant !== 'gittaz') {
-          hutMarkers.push({ lat: 45.7227, lon: 6.6747, label: 'G', cls: 'hut-pin backup', size: 22, title: 'חלופה מומלצת: Refuge de la Gittaz', meta: '1,660 מ׳ · 40 מיטות (2 דורמים של 8!) · 57 € · מזומן בלבד<br><a href="https://refuge-gittaz.com/" target="_blank" rel="noopener">refuge-gittaz.com ↗</a>' });
+        if (direction === 'rev') {
+          hutMarkers.push({ lat: 45.6865, lon: 6.5690, label: 'S', cls: 'hut-pin start', size: 26, title: 'Arêches — התחלה', meta: '~1,030 מ׳ · הסעה או אוטובוס דרך Beaufort' });
         }
-        if (currentVariant !== 'plandelalai') {
-          hutMarkers.push({ lat: 45.6933, lon: 6.6691, label: 'P', cls: 'hut-pin backup', size: 22, title: 'חלופה 2 ללילה 3: Plan de la Lai', meta: '1,818 מ׳ · 19 מיטות + יורט של 6 · נפתח תחילת פברואר 2027<br><a href="https://chaletplandelalai.ffcam.fr/" target="_blank" rel="noopener">FFCAM ↗</a>' });
-        }
-        if (currentVariant !== 'chapieux') {
-          hutMarkers.push({ lat: 45.6970, lon: 6.7339, label: '✕', cls: 'hut-pin full', size: 22, title: 'Auberge de la Nova — מלאה ביולי 2027!', meta: '1,554 מ׳ · כל יולי Complet (לבדוק ביטולים ב-info@refugelanova.com או שאטל ל-Bourg-Saint-Maurice)' });
-        }
+        Object.keys(mid).forEach(k => {
+          const h = mid[k], active = k === currentVariant, full = k === 'chapieux';
+          hutMarkers.push({
+            lat: h.lat, lon: h.lon, meta: h.meta,
+            label: active ? String(midNight) : h.b,
+            cls: full ? 'hut-pin full' : active ? 'hut-pin alt' : 'hut-pin backup',
+            size: active ? 25 : 22,
+            title: `${active ? '' : 'חלופה ל'}לילה ${midNight}${full ? ' (מלא!)' : ''}: ${h.name} (${nightDate('gittaz')})`
+          });
+        });
         hutMarkers.push(
-          { lat: 45.6949, lon: 6.6336, label: 'H', cls: 'hut-pin backup', size: 22, title: 'חלופה 3 (מלון): Chalet de Roselend', meta: 'מלון 2★ ליד אגם רוזלנד · חדרים פרטיים/משפחתיים על ציר יום 4' },
-          { lat: 45.6492, lon: 6.5649, label: 'A', cls: 'hut-pin backup', size: 22, title: 'גיבוי ללילה 6: Refuge de l’Alpage', meta: '1,991 מ׳ · 28 מקומות (במקום Arolles עם 20 מיטות)<br><a href="https://www.refuge-alpage.com/" target="_blank" rel="noopener">refuge-alpage.com ↗</a>' }
+          { lat: 45.6949, lon: 6.6336, label: 'H', cls: 'hut-pin backup', size: 22, title: `חלופה ללילה ${midNight} (מלון): Chalet de Roselend`, meta: 'מלון ליד אגם רוזלנד · חדרים פרטיים · לאמת זמינות' },
+          { lat: 45.6492, lon: 6.5649, label: 'A', cls: 'hut-pin backup', size: 22, title: `גיבוי ללילה ${nightOf('alpage')}: Refuge de l’Alpage`, meta: '1,991 מ׳ · 28 מקומות<br><a href="https://www.refuge-alpage.com/" target="_blank" rel="noopener">refuge-alpage.com ↗</a>' },
+          { lat: 45.7573, lon: 6.5387, label: '!', cls: 'hut-pin full', size: 22, title: 'Les Saisies — אירועי אופניים', meta: '11/7: סיום Étape du Tour (16,000 רוכבים)<br>14/7: סיום שלב 11 של הטור דה פראנס' }
         );
 
         hutMarkers.forEach(m => {
@@ -2778,8 +2823,8 @@
         const pois = [
           [45.6842, 6.6217, 'Lac de Roselend (1,557 מ׳)', 'האגם הטורקיז האייקוני של הביפורטיין'],
           [45.6381, 6.6514, 'Pierra Menta (2,714 מ׳)', 'צוק המונולית המרשים מעל Refuge de Presset'],
-          [45.6363, 6.6398, 'Lac d’Amour (2,248 מ׳)', 'אגם לב אלפיני על הדרך ל-La Coire (יום 5)'],
-          [45.6522, 6.6694, 'Col du Grand Fond (2,671 מ׳)', 'שיא הגובה — לבדוק תנאי שלג לפני היציאה!']
+          [45.6363, 6.6398, 'Lac d’Amour (2,248 מ׳)', 'אגם לב אלפיני בין Presset ל-La Coire'],
+          [45.6542, 6.6669, 'Col du Grand Fond (2,671 מ׳)', 'שיא הגובה — לבדוק תנאי שלג לפני היציאה!']
         ];
         pois.forEach(p => {
           L.marker([p[0], p[1]], { icon: makeIcon('', 'poi-pin', 12) })
@@ -2845,7 +2890,7 @@
 
       // ================= ELEVATION SVG PROFILE =================
       function renderElevation() {
-        basePoints = buildScaledProfile(currentVariant);
+        basePoints = buildScaledProfile();
         const totalKm = basePoints[basePoints.length - 1].km;
         const W = 1040, H = 225;
         const pad = { top: 24, right: 24, bottom: 32, left: 52 };
@@ -2886,28 +2931,22 @@
         }
 
         // Key labels along top
-        const labelTargets = currentVariant === 'gittaz'
-          ? ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Refuge de la Gittaz', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)']
-          : currentVariant === 'chapieux'
-          ? ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Les Chapieux — Auberge de la Nova', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)']
-          : ['Queige (התחלה)', 'Refuge du Lachat', 'Refuge de la Roselette', 'Refuge du Plan de la Lai', 'Col du Grand Fond (שיא הגובה)', 'Refuge de la Coire', 'Refuge des Arolles', 'Queige (סיום)'];
-
         const shortLabels = {
-          'Queige (התחלה)': 'Queige',
+          'Queige': 'Queige',
+          'Arêches': 'Arêches',
           'Refuge du Lachat': 'Lachat',
           'Refuge de la Roselette': 'Roselette',
-          'Refuge de la Gittaz': 'La Gittaz',
-          'Les Chapieux — Auberge de la Nova': 'Chapieux',
-          'Refuge du Plan de la Lai': 'Plan Lai',
-          'Col du Grand Fond (שיא הגובה)': 'Grand Fond 2,671 מ׳',
           'Refuge de la Coire': 'La Coire',
           'Refuge des Arolles': 'Arolles',
-          'Queige (סיום)': 'Queige'
+          'Col du Grand Fond': 'Grand Fond 2,671 מ׳'
         };
+        if (currentVariant === 'gittaz') shortLabels['Refuge de la Gittaz'] = 'La Gittaz';
+        else if (currentVariant === 'chapieux') shortLabels['Les Chapieux (Nova)'] = 'Chapieux';
+        else shortLabels['Refuge du Plan de la Lai'] = 'Plan Lai';
 
         let labelsSvg = '';
         basePoints.forEach(p => {
-          if (labelTargets.includes(p.name)) {
+          if (shortLabels[p.name]) {
             const x = xOf(p.km);
             const y = yOf(p.elev);
             const isPeak = p.name.includes('Grand Fond');
@@ -2965,7 +3004,7 @@
           const lon = a.lon + (b.lon - a.lon) * t;
           const elev = Math.round(a.elev + (b.elev - a.elev) * t);
           const stageId = b.stage;
-          const nearest = t < 0.5 ? a.name : b.name;
+          const nearest = basePoints.reduce((best, p) => p.name && (!best || Math.abs(p.km - km) < Math.abs(best.km - km)) ? p : best, null).name;
 
           const px = xOf(km);
           const py = yOf(elev);
@@ -3017,16 +3056,17 @@
       function renderActiveStageBox() {
         const box = document.getElementById('activeStageBox');
         if (currentStage === 'all') {
-          const totalDist = currentVariant === 'gittaz' ? '~101.5 ק״מ' : currentVariant === 'chapieux' ? '100–105 ק״מ' : '99–102 ק״מ';
-          const totalPlus = currentVariant === 'gittaz' ? '~6,210 מ׳' : currentVariant === 'chapieux' ? '~6,450 מ׳' : '~6,080 מ׳';
+          const totals = tripTotals(STAGES);
+          const totalDist = `~${totals.km} ק״מ`;
+          const totalPlus = `~${totals.up.toLocaleString()} מ׳`;
           const vText = currentVariant === 'gittaz'
-            ? '<strong>חלופת Refuge de la Gittaz (מומלץ!):</strong> 40 מיטות עם <strong>2 דורמיטורים של בדיוק 8 מיטות</strong>, 57 € חצי פנסיון, מחוץ להצפה של TMB.'
+            ? '<strong>לינה ב-Refuge de la Gittaz:</strong> 40 מקומות, 58 €, ואפשר לפנות כבר עכשיו. החיסרון: יום ארוך בין Gittaz ל-Presset, ומדלגים על Crête des Gittes.'
             : currentVariant === 'chapieux'
             ? '<strong>חלופת Les Chapieux:</strong> שימו לב — כל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! שווה לבדוק ביטולים במייל או לרדת בשאטל ל-Bourg-Saint-Maurice.'
-            : '<strong>חלופת Plan de la Lai:</strong> דרך Crête des Gittes אל Plan de la Lai (19 מיטות + יורט של 6 — נפתחת תחילת פברואר 2027!).';
+            : '<strong>לינה ב-Plan de la Lai:</strong> עוברים ב-Crête des Gittes, והיום עם Col du Grand Fond מתקצר לכ-10 ק״מ. החיסרון: יום ארוך של ~18.5 ק״מ מול Roselette. רק 19 מיטות + יורט של 6, ונפתחת בתחילת פברואר 2027.';
           box.innerHTML = `
             <span class="stage-date-tag">10–16 ביולי 2027 · 7 ימים</span>
-            <h3>סקירת המסלול המלא</h3>
+            <h3>${direction === 'fwd' ? 'אפשרות א׳: Queige ‏←‏ Queige' : 'אפשרות ב׳: Arêches ‏←‏ Queige'}</h3>
             <div class="mini-stats">
               <div class="mini-stat"><div class="v">${totalDist}</div><div class="k">מרחק כולל (משוער)</div></div>
               <div class="mini-stat"><div class="v">${totalPlus}</div><div class="k">טיפוס מצטבר</div></div>
@@ -3034,7 +3074,7 @@
               <div class="mini-stat"><div class="v">6 לילות</div><div class="k">בבקתות הרים</div></div>
             </div>
             <p class="stage-note-text">${vText}</p>
-            <div class="stage-warn danger">כל החלופות ללילה 3 ולילה 6 מסומנות בכתום/אדום על המפה — לחצו עליהן לפרטים!</div>
+            <div class="stage-warn danger">כל חלופות הלינה מסומנות בכתום/אדום על המפה — לחצו עליהן לפרטים!</div>
           `;
           return;
         }
@@ -3094,8 +3134,8 @@
           const hl = pick(s, 'highlight');
 
           return `
-            <article class="stage-card ${idx === 0 || s.id === 3 ? 'open' : ''}" data-stage="${s.id}">
-              <button type="button" class="stage-summary" aria-expanded="${idx === 0 || s.id === 3 ? 'true' : 'false'}">
+            <article class="stage-card ${idx === 0 || s.bypass ? 'open' : ''}" data-stage="${s.id}">
+              <button type="button" class="stage-summary" aria-expanded="${idx === 0 || s.bypass ? 'true' : 'false'}">
                 <span class="stage-day-badge" style="background:${s.color}">
                   <span class="d">${s.short}</span>
                   <span class="dt">${s.date}</span>
@@ -3160,11 +3200,14 @@
       function renderRefugesTable() {
         const saved = loadRefugeState();
         const tbody = document.getElementById('refugesTableBody');
-        tbody.innerHTML = REFUGES.map(r => {
+        tbody.innerHTML = REFUGES.slice().sort((a, b) => nightOf(a.id) - nightOf(b.id)).map(r => {
+          const main = { gittaz: 'gittaz', plandelalai: 'plandelalai', nova: 'chapieux' }[r.id];
+          const isBackup = r.id === 'alpage' || r.id === 'roselend' || (main && main !== currentVariant);
+          const night = `${r.closed ? 'סגור' : isBackup ? 'חלופה ללילה ' + nightOf(r.id) : 'לילה ' + nightOf(r.id)} · ${nightDate(r.id)}`;
           if (r.closed) {
             return `
               <tr class="closed-row">
-                <td><strong>${r.night}</strong></td>
+                <td><strong>${night}</strong></td>
                 <td><strong>${r.name}</strong><div style="font-size:0.82rem;">${r.alt}</div></td>
                 <td><strong>0</strong> · ${r.capNote}</td>
                 <td>—</td>
@@ -3179,7 +3222,7 @@
           const tight = r.cap <= 22;
           return `
             <tr>
-              <td style="white-space:nowrap;"><strong>${r.night}</strong></td>
+              <td style="white-space:nowrap;"><strong>${night}</strong></td>
               <td>
                 <strong>${r.name}</strong>
                 <div style="font-size:0.82rem;color:var(--ink-muted);">${r.alt} · ${r.openingHint}</div>
@@ -3201,6 +3244,7 @@
               <td>
                 <select class="status-select" data-refuge="${r.id}" data-state="${st}" aria-label="סטטוס הזמנה ל-${r.name}">
                   <option value="not_open" ${st === 'not_open' ? 'selected' : ''}>טרם נפתח</option>
+                  <option value="open" ${st === 'open' ? 'selected' : ''}>פתוח — להזמין</option>
                   <option value="sent" ${st === 'sent' ? 'selected' : ''}>נשלח מייל</option>
                   <option value="confirmed" ${st === 'confirmed' ? 'selected' : ''}>מאושר ✓</option>
                   <option value="full" ${st === 'full' ? 'selected' : ''}>מלא (Complet)</option>
@@ -3223,18 +3267,7 @@
 
       // ================= FRENCH EMAIL GENERATOR =================
       const EMAIL_REFUGES = REFUGES.filter(r => !r.closed);
-      const DATE_MAP = {
-        lachat: '10/07/2027',
-        roselette: '11/07/2027',
-        gittaz: '12/07/2027',
-        plandelalai: '12/07/2027',
-        roselend: '12/07/2027',
-        nova: '12/07/2027',
-        presset: '13/07/2027',
-        coire: '14/07/2027',
-        arolles: '15/07/2027',
-        alpage: '15/07/2027'
-      };
+      const emailDate = id => `${9 + nightOf(id)}/07/2027`;
 
       function initEmailGenerator() {
         const sel = document.getElementById('emRefuge');
@@ -3283,12 +3316,13 @@ ${sender}`;
         }
 
         sel.addEventListener('change', () => {
-          dateIn.value = DATE_MAP[sel.value] || '10/07/2027';
+          dateIn.value = emailDate(sel.value);
           buildEmail();
         });
         [sizeIn, dateIn, senderIn, dietIn].forEach(el => el.addEventListener('input', buildEmail));
         document.getElementById('emCopyBtn').addEventListener('click', () => copyText(preview.value, 'נוסח המייל בצרפתית הועתק!'));
 
+        dateIn.value = emailDate(sel.value);
         buildEmail();
       }
 
@@ -3392,7 +3426,41 @@ ${sender}`;
           renderMap();
           renderElevation();
           renderStagesList();
+          renderDirection();
+          renderRefugesTable();
         });
+      });
+
+      // ================= DIRECTION SWITCH =================
+      function renderDirection() {
+        document.querySelectorAll('.dir-card').forEach(card => {
+          const on = card.dataset.dir === direction;
+          const tt = tripTotals(card.dataset.dir === 'rev' ? STAGES_REV : STAGES_FWD);
+          card.setAttribute('aria-pressed', on ? 'true' : 'false');
+          card.querySelector('.dir-state').textContent = on ? 'מוצג עכשיו' : 'לחצו להצגה';
+          card.querySelector('.dir-nums').textContent = `~${tt.km} ק״מ · ~${tt.up.toLocaleString()} מ׳ טיפוס · 7 ימים`;
+        });
+        const now = tripTotals(STAGES);
+        document.getElementById('heroKm').textContent = `~${now.km} ק״מ`;
+        document.getElementById('heroUp').textContent = `~${now.up.toLocaleString()} מ׳ טיפוס מצטבר`;
+      }
+      function applyDirection(dir) {
+        direction = dir;
+        STAGES = dir === 'rev' ? STAGES_REV : STAGES_FWD;
+      }
+      function setDirection(dir) {
+        applyDirection(dir);
+        const url = new URL(window.location.href);
+        if (dir === 'rev') url.searchParams.set('dir', 'reverse'); else url.searchParams.delete('dir');
+        try { history.replaceState(null, '', url); } catch {}
+        renderStagesList();
+        setStage('all');
+        renderRefugesTable();
+        renderDirection();
+        document.getElementById('emRefuge').dispatchEvent(new Event('change'));
+      }
+      document.querySelectorAll('.dir-card').forEach(card => {
+        card.addEventListener('click', () => setDirection(card.dataset.dir));
       });
 
       // ================= SHARE & PRINT =================
@@ -3405,12 +3473,13 @@ ${sender}`;
 
       document.getElementById('copyWaBtn').addEventListener('click', () => {
         const msg = `היי כולם! עדכון לטור דה ביפורטיין (10–16 ביולי 2027, 8 מבוגרים) 🏔️
-בגלל שבקתות הרים מתמלאות מהר (ובמיוחד כי Croix du Bonhomme סגורה עד 2029 ויום הבסטיליה הוא ב-14/7), צריך לסגור 4 דברים כדי שאתחיל להזמין:
+בגלל שבקתות הרים מתמלאות מהר (ובמיוחד כי Croix du Bonhomme סגורה עד 2029 ויום הבסטיליה הוא ב-14/7), צריך לסגור 5 דברים כדי שאתחיל להזמין:
 
-1️⃣ משך וקצב: מתאים 7 ימי הליכה (כ-100 ק"מ, 6,080 מ' טיפוס), או מעדיפים לרווח ל-8 ימים?
+1️⃣ משך וקצב: מתאים 7 ימי הליכה (כ-100 ק"מ), או מעדיפים לרווח ל-8 ימים?
 2️⃣ לינה: כולם סבבה עם דורמיטורים משותפים בבקתות, או שמישהו מעדיף פרטי/אוהל איפה שיש?
-3️⃣ טיסות: מעדיפים ז'נבה (GVA) או ליון (LYS)? ורוצים לילה נוסף בעמק לפני/אחרי?
-4️⃣ תזונה מיוחדת: צמחוני / טבעוני / ללא גלוטן / כשרות — כתבו לי שאודיע לבקתות מראש.
+3️⃣ כיוון: א׳ קלאסי מ-Queige (ליד Les Saisies בסוף השבוע של Étape du Tour), או ב׳ הפוך מ-Arêches (עוקף את העומס)? שתי האפשרויות באתר.
+4️⃣ טיסות: מעדיפים ז'נבה (GVA) או ליון (LYS)? ורוצים לילה נוסף בעמק לפני/אחרי?
+5️⃣ תזונה מיוחדת: צמחוני / טבעוני / ללא גלוטן / כשרות — כתבו לי שאודיע לבקתות מראש.
 
 תענו כאן בהקדם ונרוץ קדימה!`;
         copyText(msg, 'השאלון לווטסאפ הועתק! אפשר להדביק בקבוצה');
@@ -3463,6 +3532,8 @@ ${sender}`;
         renderMap();
         renderElevation();
         renderStagesList();
+        renderDirection();
+        renderRefugesTable();
       }
 
       function jumpToEmailFor(refugeId) {
@@ -3523,15 +3594,36 @@ ${sender}`;
         const intents = [];
 
         // Specific Stage matching (day 1-7 or exact dates or hut names)
-        const stageMatchers = [
-          { id: 1, re: /(יום 1|יום א |יום ראשון|10\/7|10 ביולי|lachat|לאשט|סאיזי|saisies)/ },
-          { id: 2, re: /(יום 2|יום ב |יום שני|11\/7|11 ביולי|roselette|רוזלט|clocher|joly|גולי)/ },
-          { id: 3, re: /(יום 3|יום ג |יום שלישי|12\/7|12 ביולי|gittaz|גיטז|chapieux|שאפיו|nova|נובה|plan de la lai|פלאן דה לה ליי|gittes|roselend|רוזלנד)/ },
-          { id: 4, re: /(יום 4|יום ד |יום רביעי|13\/7|13 ביולי|presset|פרסט|grand fond|גרנד פונד|pierra menta|פיארה)/ },
-          { id: 5, re: /(יום 5|יום ה |יום חמישי|14\/7|14 ביולי|coire|קואר|bresson|lac d ?amour|לאק דאמור|בסטיליה)/ },
-          { id: 6, re: /(יום 6|יום ו |יום שישי|15\/7|15 ביולי|arolles|ארול|alpage|אלפאז|saint guerin|סן גרן|גשר תלוי)/ },
-          { id: 7, re: /(יום 7|יום ז |יום שבת|16\/7|16 ביולי)/ }
-        ];
+        const hutWords = {
+          lachat: /(lachat|לאשט)/,
+          roselette: /(roselette|רוזלט|clocher|joly|גולי)/,
+          gittaz: /(gittaz|גיטז|chapieux|שאפיו|nova|נובה|plan de la lai|פלאן דה לה ליי|gittes|roselend|רוזלנד)/,
+          presset: /(presset|פרסט|pierra menta|פיארה)/,
+          coire: /(coire|קואר|bresson|lac d ?amour|לאק דאמור)/,
+          arolles: /(arolles|ארול|alpage|אלפאז|saint guerin|סן גרן|גשר תלוי)/
+        };
+        const dayLetters = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז'];
+        const stageMatchers = dayLetters.map((l, i) => ({ id: i + 1, re: new RegExp(`(יום ${i + 1}|יום ${l} |${10 + i}/7|${10 + i} ביולי)`) }))
+          .concat([{ id: 4, re: /(grand fond|גרנד פונד)/ }])
+          .concat(Object.keys(hutWords).map(k => ({ id: nightOf(k), re: hutWords[k] })));
+
+        // Direction and bike events
+        if (/(כיוון|הפוך|אפשרות|areches|arêches|ארש|אופניים|רוכבים|טור דה פראנס|etape|étape|saisies|סאיזי)/.test(q)) {
+          intents.push({
+            score: 9,
+            build: () => ({
+              html: `<p><strong>שתי אפשרויות כיוון:</strong></p>
+                <ul>
+                  <li><strong>א׳ (קלאסי, מ-Queige):</strong> מעגל שלם, אבל ב-10–11/7 אתם ליד Les Saisies, שבה מסתיים Étape du Tour עם 16,000 רוכבים.</li>
+                  <li><strong>ב׳ (הפוך, מ-Arêches):</strong> רחוקים משם ב-11/7, ומגיעים ל-Lachat יום אחרי שלב הטור דה פראנס (14/7). לא מעגל: צריך הסעה ל-Arêches.</li>
+                </ul>`,
+              actions: [
+                { label: 'הצג אפשרות א׳', run: () => { setDirection('fwd'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+                { label: 'הצג אפשרות ב׳', run: () => { setDirection('rev'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+              ]
+            })
+          });
+        }
 
         // Booking opening dates
         const bookingScore = scoreTerms(q, [
@@ -3544,11 +3636,12 @@ ${sender}`;
               html: `<p><strong>מתי אפשר להתחיל להזמין לקיץ 2027?</strong></p>
                 <ul>
                   <li><strong>Auberge de la Nova (Les Chapieux):</strong> נפתחה 15.10.2026 — <u>כל יולי 2027 כבר Complet!</u> (שווה לנסות מייל ביטולים).</li>
-                  <li><strong>Refuge de la Gittaz (החלופה המומלצת ללילה 3!):</strong> 40 מיטות, 2 דורמים של 8, 57 € — <u>לפנות עכשיו!</u> (contact@refuge-gittaz.com).</li>
+                  <li><strong>Refuge de la Gittaz:</strong> 40 מקומות, 58 € (2026) — <u>לפנות עכשיו</u> (contact@refuge-gittaz.com).</li>
+                  <li><strong>La Coire:</strong> <u>כבר פתוחה אונליין</u>.</li>
                   <li><strong>Roselette:</strong> עונת 1.6–30.9.2027 — לבדוק כבר עכשיו.</li>
-                  <li><strong>Plan de la Lai (FFCAM):</strong> פתיחה אונליין ב<strong>תחילת פברואר 2027</strong> (גיבוי ללילה 3!).</li>
-                  <li><strong>Refuge de Presset (FFCAM, 30 מיטות!):</strong> נפתחת ברבעון הראשון (פברואר–מרץ).</li>
-                  <li><strong>Lachat, La Coire, Arolles, l’Alpage:</strong> לרוב פברואר–אפריל — מומלץ מייל גישוש כבר עכשיו.</li>
+                  <li><strong>Plan de la Lai (FFCAM):</strong> פתיחה אונליין ב<strong>תחילת פברואר 2027</strong> (דרך Crête des Gittes).</li>
+                  <li><strong>Refuge de Presset (FFCAM, 30 מיטות):</strong> צפויה להיפתח ב<strong>תחילת ינואר</strong> (ב-2026 נפתחה ב-5/1). התאריך טרם פורסם.</li>
+                  <li><strong>Lachat, Arolles, l’Alpage:</strong> לפנות כבר עכשיו. Lachat דחוף במיוחד אם בוחרים באפשרות א׳.</li>
                 </ul>`,
               actions: [
                 { label: 'שלח מייל ל-Gittaz', run: () => jumpToEmailFor('gittaz') },
@@ -3567,15 +3660,15 @@ ${sender}`;
             score: bonhommeScore + (q.includes('bonhomme') || q.includes('סגור') || q.includes('מלא') || q.includes('חלופ') || q.includes('אלטרנטיב') || q.includes('gittaz') ? 5 : 0),
             build: () => ({
               html: `<p><strong>Croix du Bonhomme סגורה עד 2029, וכל יולי 2027 ב-Nova (Chapieux) כבר Complet!</strong></p>
-                <p>החלופות הפעילות ללילה 3 (12/7), כולן מסומנות על המפה:</p>
+                <p>החלופות ללילה ${nightOf('gittaz')} (${nightDate('gittaz')}), כולן מסומנות על המפה:</p>
                 <ul>
-                  <li><strong>🥇 Refuge de la Gittaz (מומלץ!):</strong> 40 מיטות (2 דורמים של בדיוק 8!), <strong>57 €</strong>, מזומן בלבד, ללא קליטה, מחוץ להצפה של TMB.</li>
-                  <li><strong>🥈 Plan de la Lai (FFCAM):</strong> 19 מיטות + יורט של 6 — נפתחת בתחילת פברואר 2027.</li>
-                  <li><strong>🥉 Chalet de Roselend:</strong> מלון 2★ ליד האגם (חדרים פרטיים/משפחתיים).</li>
+                  <li><strong>Refuge de la Gittaz:</strong> 40 מקומות, <strong>58 €</strong>, מזומן בלבד, ללא קליטה. אפשר לפנות עכשיו, אבל היום בינה לבין Presset ארוך (~17 ק״מ).</li>
+                  <li><strong>Plan de la Lai (FFCAM):</strong> עוברת ב-Crête des Gittes, והיום מול Presset קצר (~10 ק״מ), אבל היום מול Roselette ארוך (~18.5 ק״מ). 19 מיטות + יורט של 6, נפתחת בתחילת פברואר 2027.</li>
+                  <li><strong>Chalet de Roselend:</strong> מלון ליד האגם (חדרים פרטיים).</li>
                 </ul>`,
               actions: [
-                { label: 'הצג חלופת Gittaz במפה', run: () => { switchVariantUI('gittaz'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
-                { label: 'הצג חלופת Plan de la Lai', run: () => { switchVariantUI('plandelalai'); setStage(3); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+                { label: 'הצג חלופת Gittaz במפה', run: () => { switchVariantUI('gittaz'); setStage(nightOf('gittaz')); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+                { label: 'הצג חלופת Plan de la Lai', run: () => { switchVariantUI('plandelalai'); setStage(nightOf('gittaz')); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
                 { label: 'מייל ל-Gittaz', run: () => jumpToEmailFor('gittaz') }
               ]
             })
@@ -3592,7 +3685,7 @@ ${sender}`;
             build: () => ({
               html: `<p><strong>תשלום, מזומן וחשמל בבקתות:</strong></p>
                 <ul>
-                  <li><strong>ללא כרטיסי אשראי (מזומן חובה!):</strong> <strong>Refuge de la Gittaz</strong> (57 €), <strong>Refuge de la Coire</strong> (~56 €) ו-<strong>Auberge de la Nova</strong> (~72 € בדורם).</li>
+                  <li><strong>ללא אשראי:</strong> <strong>Refuge de la Gittaz</strong> (58 €, מזומן או צ׳ק) ו-<strong>Auberge de la Nova</strong>. ב-<strong>La Coire</strong> המקדמה בכרטיס אונליין; את היתרה כדאי לברר.</li>
                   <li><strong>ללא טעינת סלולרי:</strong> ב-<strong>La Coire</strong> החשמל סולארי מוגבל — חובה להביא Power Bank!</li>
                   <li><strong>המלצה:</strong> להגיע עם <strong>150–250 € במזומן לאדם</strong> (לתשלום באלו שללא אשראי + בירה, מקלחת, קפה ופיקניקים).</li>
                 </ul>`,
@@ -3615,7 +3708,7 @@ ${sender}`;
               const bookable = REFUGES.filter(r => !r.closed);
               const confirmed = bookable.filter(r => saved[r.id] === 'confirmed');
               const sent = bookable.filter(r => saved[r.id] === 'sent');
-              const open = bookable.filter(r => !saved[r.id] || saved[r.id] === 'not_open');
+              const open = bookable.filter(r => !saved[r.id] || saved[r.id] === 'not_open' || saved[r.id] === 'open');
               return {
                 html: `<p><strong>סטטוס המעקב השמור בדפדפן שלך:</strong></p>
                   <ul>
@@ -3672,13 +3765,13 @@ ${sender}`;
             build: () => ({
               html: `<p><strong>צווארי הבקבוק הכי צפופים ל-8 מבוגרים:</strong></p>
                 <ul>
-                  <li><strong>Roselette:</strong> 18 מיטות בדורם (+ אוהלי גלמפינג/ביבק) — 44% מתפוסת הפנים!</li>
+                  <li><strong>Roselette:</strong> 28 מקומות, כולל אוהלים וביבק. הדורם עצמו קטן יותר.</li>
                   <li><strong>Plan de la Lai:</strong> 19 מיטות + יורט של 6 — 42%.</li>
                   <li><strong>Arolles:</strong> 20 מיטות (40%) — <u>גיבוי טוב:</u> Refuge de l’Alpage (28).</li>
-                  <li><strong>La Coire:</strong> 22 מיטות (36%).</li>
+                  <li><strong>La Coire:</strong> עד 38 מקומות, אבל חלק מהלילות כבר מתמלאים.</li>
                   <li><strong>Presset:</strong> 30 מיטות (5 דורמים, 27%) — קריטי בגלל הביקוש.</li>
                 </ul>
-                <p><strong>הכי מרווחות:</strong> <strong>Refuge de la Gittaz</strong> (40 מיטות — 2 דורמים של בדיוק 8!) ו-Lachat (32 מיטות, חדרים של 2–4 + דורמים של 6). (Nova ב-Chapieux מרווחת אך כל יולי 2027 מלא).</p>`,
+                <p><strong>הכי מרווחות:</strong> <strong>Refuge de la Gittaz</strong> (40 מקומות) ו-Lachat (32 מיטות, חדרים של 2–4 + דורמים של 6). (Nova ב-Chapieux מרווחת אך כל יולי 2027 מלא).</p>`,
               actions: [
                 { label: 'השוואה בטבלת הבקתות', run: () => document.getElementById('refuges-section').scrollIntoView({ behavior: 'smooth' }) }
               ]
@@ -3696,7 +3789,7 @@ ${sender}`;
             build: () => ({
               html: `<p><strong>שלג ומזג אוויר בתחילת–אמצע יולי:</strong></p>
                 <ul>
-                  <li>הנקודה הרגישה ביותר היא <strong>Col du Grand Fond (2,671 מ׳)</strong> ביום 4, וכן קטעים ב-<strong>Crête des Gittes</strong>. בהתאם לחורף, עלולים להישאר כתמי שלג קפואים בבוקר.</li>
+                  <li>הנקודה הרגישה ביותר היא <strong>Col du Grand Fond (2,671 מ׳)</strong> (יום 4 בשני הכיוונים), וכן קטעים ב-<strong>Crête des Gittes</strong>. בהתאם לחורף, עלולים להישאר כתמי שלג קפואים בבוקר.</li>
                   <li><strong>מה עושים:</strong> מקלות הליכה חובה, לשקול מיקרוספייקס קלים, ולהתקשר/לשלוח מייל לשומרי <strong>Refuge de Presset</strong> כשבוע לפני היציאה (1–3 ביולי).</li>
                   <li><strong>סופות רעמים:</strong> נוטות להגיע אחה״צ — כדאי לצאת מוקדם (07:00–07:30) ולחצות מעברים גבוהים לפני הצהריים.</li>
                 </ul>`,
@@ -3715,14 +3808,18 @@ ${sender}`;
           intents.push({
             score: diffScore + 2,
             build: () => ({
-              html: `<p><strong>מספרי שיא של הטיול (7 ימים, ~100–105 ק״מ, ~6,080–6,450 מ׳ טיפוס):</strong></p>
-                <ul>
-                  <li><strong>היום הארוך ביותר:</strong> יום 2 (Lachat ← Roselette, <strong>21.5 ק״מ</strong>, +1,030 מ׳).</li>
-                  <li><strong>הטיפוס הגדול ביותר:</strong> יום 4 ב-Chapieux (+1,380 מ׳) או יום 1 (+1,300 מ׳).</li>
-                  <li><strong>שיא הגובה:</strong> יום 4 — <strong>Col du Grand Fond, 2,671 מ׳</strong>.</li>
-                  <li><strong>היום הקצר והמפנק:</strong> יום 5 (Presset ← La Coire, <strong>8.3 ק״מ</strong>, דרך Lac d’Amour).</li>
-                  <li><strong>הירידה הארוכה ביותר:</strong> יום 7 (Arolles ← Queige, <strong>-2,030 מ׳</strong> — מקלות הליכה חובה!).</li>
-                </ul>`,
+              html: (() => {
+                const top = k => STAGES.reduce((a, s) => variantKey(s, k) > variantKey(a, k) ? s : a);
+                const low = STAGES.reduce((a, s) => variantKey(s, 'distance') < variantKey(a, 'distance') ? s : a);
+                const row = (label, s, val) => `<li><strong>${label}:</strong> ${s.short} (${variantKey(s, 'title')}), <strong>${val}</strong>.</li>`;
+                const tt = tripTotals(STAGES), a = top('distance'), b = top('dPlus'), c = top('dMinus');
+                return `<p><strong>מספרי שיא, אפשרות ${direction === 'fwd' ? 'א׳' : 'ב׳'} (7 ימים, ~${tt.km} ק״מ, ~${tt.up.toLocaleString()} מ׳ טיפוס):</strong></p><ul>`
+                  + row('היום הארוך ביותר', a, `${variantKey(a, 'distance')} ק״מ`)
+                  + row('הטיפוס הגדול ביותר', b, `+${variantKey(b, 'dPlus').toLocaleString()} מ׳`)
+                  + row('הירידה הגדולה ביותר', c, `-${variantKey(c, 'dMinus').toLocaleString()} מ׳`)
+                  + row('היום הקצר ביותר', low, `${variantKey(low, 'distance')} ק״מ`)
+                  + '<li><strong>שיא הגובה:</strong> יום 4, <strong>Col du Grand Fond, 2,671 מ׳</strong>.</li></ul>';
+              })(),
               actions: [
                 { label: 'הצג פרופיל גבהים', run: () => { setStage('all'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
               ]
@@ -3738,7 +3835,7 @@ ${sender}`;
           intents.push({
             score: transScore + 2,
             build: () => ({
-              html: `<p><strong>איך מגיעים ל-Queige (התחלה וסיום):</strong></p>
+              html: `<p><strong>איך מגיעים</strong> (אפשרות א׳: מתחילים ומסיימים ב-Queige; אפשרות ב׳: מתחילים ב-Arêches ומסיימים ב-Queige):</p>
                 <ul>
                   <li><strong>הכי נוח ל-8:</strong> מיניבוס / טרנספר פרטי משדה <strong>ז׳נבה (GVA)</strong> או <strong>ליון (LYS)</strong> ישירות ל-Queige או Beaufort (≈110–140 € לאדם הלוך-חזור).</li>
                   <li><strong>תחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> ביולי–אוגוסט.</li>
@@ -3764,7 +3861,7 @@ ${sender}`;
               html: `<p><strong>ציוד חובה שחייבים לזכור:</strong></p>
                 <ul>
                   <li><strong>לבקתות:</strong> ציפת שינה דקה (<code>drap-sac</code>), כפכפים/סנדלים, אטמי אוזניים, מגבת מיקרופייבר, מזומן באירו ו-Power Bank.</li>
-                  <li><strong>להרים:</strong> מקלות הליכה (מצילי ברכיים ב--2,030 מ׳!), מעיל גשם 3 שכבות, פליז/פוך קל ל-2,500 מ׳, משקפי שמש + קרם הגנה, ומיקרוספייקס אם יהיה שלג.</li>
+                  <li><strong>להרים:</strong> מקלות הליכה (עוזרים בירידות הארוכות), מעיל גשם 3 שכבות, פליז/פוך קל ל-2,500 מ׳, משקפי שמש + קרם הגנה, ומיקרוספייקס אם יהיה שלג.</li>
                   <li><strong>התקדמות ברשימה שלך:</strong> סימנת <strong>${cnt} מתוך ${all}</strong> פריטים.</li>
                 </ul>`,
               actions: [
@@ -3822,12 +3919,12 @@ ${sender}`;
             score: 8,
             build: () => ({
               html: `<p><strong>איך ה-TMB קשור לביפורטיין ולמה Nova מלאה?</strong></p>
-                <p>ה-TMB (מסומן בסגול מקווקו על המפה) יורד מ-Les Contamines ← Nant Borrant ← La Balme וחופף בדיוק למסלול שלנו ב-<strong>Col du Bonhomme</strong> וב-<strong>Croix du Bonhomme</strong>.</p>
-                <p>בגלל שבקתת Croix du Bonhomme סגורה עד 2029, מטיילי ה-TMB זורמים ישר ל-<strong>Les Chapieux (Nova)</strong> ול-Mottets. לכן <strong>Refuge de la Gittaz</strong> (ממערב לציר ה-TMB!) היא ההימור הכי חכם שלנו ללילה 3.</p>`,
+                <p>ה-TMB (מסומן בסגול מקווקו על המפה) יורד מ-Les Contamines ‏←‏ Nant Borrant ‏←‏ La Balme וחופף בדיוק למסלול שלנו ב-<strong>Col du Bonhomme</strong> וב-<strong>Croix du Bonhomme</strong>.</p>
+                <p>בגלל שבקתת Croix du Bonhomme סגורה עד 2029, מטיילי ה-TMB זורמים ישר ל-<strong>Les Chapieux (Nova)</strong> ול-Mottets. לכן <strong>Refuge de la Gittaz</strong> (ממערב לציר ה-TMB!) ו-Plan de la Lai הן החלופות שלנו.</p>`,
               actions: [
-                { label: 'הצג TMB ויום 3 במפה', run: () => {
+                { label: 'הצג TMB במפה', run: () => {
                   if (!showTmb) tmbToggleBtn.click();
-                  setStage(3);
+                  setStage(STAGES.find(s => s.bypass).id);
                   document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
                 } }
               ]
@@ -3840,8 +3937,8 @@ ${sender}`;
           intents.push({
             score: 7,
             build: () => ({
-              html: `<p><strong>יום הבסטיליה (14 ביולי)</strong> נופל בדיוק על <strong>יום 5</strong> (Presset ← Refuge de la Coire).</p>
-                <p>זהו חג לאומי בצרפת והשבילים/בקתות עמוסים יותר: הקדימו יציאה בבוקר, שמרו אישור הזמנה אופליין/מודפס, והביאו מזומן כי ב-La Coire אין כרטיסי אשראי ואין טעינת סלולרי.</p>`,
+              html: `<p><strong>יום הבסטיליה (14 ביולי)</strong> נופל על <strong>יום 5</strong> (${variantKey(STAGES[4], 'title')}).</p>
+                <p>זהו חג לאומי בצרפת והשבילים/בקתות עמוסים יותר: הקדימו יציאה בבוקר, שמרו אישור הזמנה אופליין/מודפס, והביאו מזומן. באותו יום מסתיים שלב של הטור דה פראנס ב-Les Saisies, אז לא לתכנן נסיעות באזור.</p>`,
               actions: [
                 { label: 'הצג יום 5 במפה', run: () => { setStage(5); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
               ]
@@ -3979,6 +4076,8 @@ ${sender}`;
       });
 
       // ================= INIT =================
+      if (new URLSearchParams(window.location.search).get('dir') === 'reverse') applyDirection('rev');
+      renderDirection();
       renderStagePills();
       renderActiveStageBox();
       renderStagesList();
