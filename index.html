@@ -694,6 +694,41 @@
     .hut-pin.alt { background: var(--lac); }
     .hut-pin.backup { background: #C06C28; font-size: 10px; width: 22px; height: 22px; }
     .hut-pin.full { background: #9E4139; border-radius: 4px; width: 22px; height: 22px; font-size: 10px; }
+    .tmb-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #5B3FA3;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 5px rgba(22, 36, 33, 0.35);
+    }
+    .tmb-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(91, 63, 163, 0.38);
+      background: #FFFFFF;
+      color: #462F82;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tmb-toggle-btn .tmb-swatch {
+      width: 14px;
+      height: 0;
+      border-top: 2.5px dashed #5B3FA3;
+      display: inline-block;
+    }
+    .tmb-toggle-btn.active {
+      background: #5B3FA3;
+      border-color: #5B3FA3;
+      color: #FFFFFF;
+    }
+    .tmb-toggle-btn.active .tmb-swatch {
+      border-top-color: #FFFFFF;
+    }
     .poi-pin {
       width: 12px;
       height: 12px;
@@ -1647,10 +1682,16 @@
         <div class="map-workspace">
           <div class="map-toolbar">
             <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
-            <div class="variant-toggle" role="group" aria-label="בחירת חלופת יום 3">
-              <button type="button" class="active" data-variant="gittaz">Refuge de la Gittaz (מומלץ!)</button>
-              <button type="button" data-variant="plandelalai">Plan de la Lai (נפתח פבר׳)</button>
-              <button type="button" data-variant="chapieux">Les Chapieux (Nova מלאה)</button>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <button type="button" class="tmb-toggle-btn active" id="tmbToggleBtn" aria-pressed="true" title="הצג/הסתר את קטע ה-Tour du Mont-Blanc הסמוך">
+                <span class="tmb-swatch" aria-hidden="true"></span>
+                <span>TMB סמוך</span>
+              </button>
+              <div class="variant-toggle" role="group" aria-label="בחירת חלופת יום 3">
+                <button type="button" class="active" data-variant="gittaz">Refuge de la Gittaz (מומלץ!)</button>
+                <button type="button" data-variant="plandelalai">Plan de la Lai (נפתח פבר׳)</button>
+                <button type="button" data-variant="chapieux">Les Chapieux (Nova מלאה)</button>
+              </div>
             </div>
           </div>
 
@@ -1667,6 +1708,7 @@
                 <div class="legend-row"><span class="leg-x">✕</span><span>סגור (Bonhomme) או מלא (Nova ביולי)</span></div>
                 <div class="legend-row"><span class="leg-dot" style="background: var(--grp-yellow); border: 1.5px solid #162421;"></span><span>מעבר הרים / נקודת עניין</span></div>
                 <div class="legend-row"><span class="leg-line"></span><span>עקיפה חלופית (יום 3)</span></div>
+                <div class="legend-row"><span class="leg-line" style="border-top-color:#5B3FA3;"></span><span>מסלול TMB סמוך (חפיפה ב-Col du Bonhomme)</span></div>
               </div>
             </aside>
           </div>
@@ -2514,7 +2556,8 @@
       // ================= STATE =================
       let currentVariant = 'gittaz';
       let currentStage = 'all';
-      let map, routeLayers = [], markerLayer, cursorMarker, closedMarker;
+      let showTmb = true;
+      let map, routeLayers = [], markerLayer, tmbLayer, cursorMarker;
       let basePoints = []; // cumulative km array for elevation profile
 
       const STORAGE_REFUGES = 'tdb2027_refuge_status_v1';
@@ -2632,6 +2675,7 @@
         }, null, { position: 'topleft' }).addTo(map);
 
         markerLayer = L.layerGroup().addTo(map);
+        tmbLayer = L.layerGroup().addTo(map);
         cursorMarker = L.circleMarker([45.7203, 6.4597], {
           radius: 7,
           color: '#162421',
@@ -2742,6 +2786,57 @@
             .bindPopup(`<h4>${p[2]}</h4><div class="meta">${p[3]}</div>`)
             .addTo(markerLayer);
         });
+
+        // Render nearby Tour du Mont-Blanc (TMB) corridor overlay
+        tmbLayer.clearLayers();
+        if (showTmb) {
+          const tmbMain = [
+            [45.8214, 6.7292], // Les Contamines-Montjoie
+            [45.7785, 6.7143], // Refuge de Nant Borrant
+            [45.7575, 6.7111], // Refuge de la Balme
+            [45.7350, 6.7067], // Col du Bonhomme (OVERLAP!)
+            [45.7221, 6.7173], // Col de la Croix du Bonhomme (CLOSED)
+            [45.6970, 6.7339], // Les Chapieux (Nova FULL)
+            [45.7274, 6.7675], // La Ville des Glaciers
+            [45.7373, 6.7792], // Refuge des Mottets
+            [45.7513, 6.8067]  // Col de la Seigne (border France-Italy)
+          ];
+          const tmbFours = [
+            [45.7221, 6.7173], // Croix du Bonhomme
+            [45.7312, 6.7239], // Col des Fours (2,665m)
+            [45.7274, 6.7675]  // La Ville des Glaciers
+          ];
+          const tmbPresSpur = [
+            [45.7575, 6.7111], // Refuge de la Balme
+            [45.7629, 6.7016], // Refuge des Prés
+            [45.7350, 6.7067]  // Col du Bonhomme
+          ];
+
+          L.polyline(tmbMain, { color: '#5B3FA3', weight: 3.5, opacity: 0.85, dashArray: '5, 7', lineJoin: 'round' })
+            .bindPopup('<h4>Tour du Mont-Blanc (TMB)</h4><div class="meta">הציר הראשי של TMB חופף לביפורטיין ב-<strong>Col du Bonhomme</strong> וב-<strong>Croix du Bonhomme</strong>. בגלל שהבקתה שם סגורה, אלפי מטיילי TMB גולשים ל-Les Chapieux — ומכאן העומס והסולד-אאוט ב-Nova!</div>')
+            .addTo(tmbLayer);
+          L.polyline(tmbFours, { color: '#5B3FA3', weight: 2.3, opacity: 0.65, dashArray: '3, 6' })
+            .bindPopup('<h4>וריאנט Col des Fours (TMB)</h4><div class="meta">2,665 מ׳ · עקיפה גבוהה ב-TMB מ-Croix du Bonhomme ישר ל-La Ville des Glaciers (בלי לעבור ב-Les Chapieux).</div>')
+            .addTo(tmbLayer);
+          L.polyline(tmbPresSpur, { color: '#5B3FA3', weight: 2, opacity: 0.55, dashArray: '3, 5' })
+            .addTo(tmbLayer);
+
+          const tmbPins = [
+            [45.8214, 6.7292, 'Les Contamines-Montjoie (TMB)', 'נקודת מוצא פופולרית של ה-TMB מצפון (מזרחית ל-Roselette).'],
+            [45.7785, 6.7143, 'Refuge de Nant Borrant (1,459 מ׳)', 'בקתת TMB בעמק העליון של Les Contamines.'],
+            [45.7629, 6.7016, 'Refuge des Prés (1,935 מ׳)', 'בקתה מודרנית שנבנתה ב-2021 (30 מיטות), יושבת ממש בין Roselette ל-Col du Bonhomme — אופציה מעניינת נוספת באזור!'],
+            [45.7575, 6.7111, 'Refuge de la Balme (1,706 מ׳)', '40–50 מיטות על ציר TMB, מתחת ל-Col du Bonhomme.'],
+            [45.7312, 6.7239, 'Col des Fours (2,665 מ׳)', 'מעבר גבוה בוריאנט של ה-TMB לכיוון איטליה.'],
+            [45.7274, 6.7675, 'La Ville des Glaciers (1,789 מ׳)', 'תחנת השאטל מ-Les Chapieux בעמק הקרחונים (TMB).'],
+            [45.7373, 6.7792, 'Refuge des Mottets (1,870 מ׳)', 'בקתת TMB פופולרית כשעה הליכה מעבר ל-Les Chapieux.'],
+            [45.7513, 6.8067, 'Col de la Seigne (2,516 מ׳)', 'גבול צרפת–איטליה על ה-TMB.']
+          ];
+          tmbPins.forEach(p => {
+            L.marker([p[0], p[1]], { icon: makeIcon('', 'tmb-pin', 14) })
+              .bindPopup(`<h4>${p[2]}</h4><div class="meta">${p[3]}</div>`)
+              .addTo(tmbLayer);
+          });
+        }
 
         if (bounds.length > 0) {
           map.fitBounds(L.latLngBounds(bounds).pad(0.16));
@@ -3275,6 +3370,18 @@ ${sender}`;
         showToast('כל סימוני הציוד אופסו');
       });
 
+      // TMB overlay toggle
+      const tmbToggleBtn = document.getElementById('tmbToggleBtn');
+      if (tmbToggleBtn) {
+        tmbToggleBtn.addEventListener('click', () => {
+          showTmb = !showTmb;
+          tmbToggleBtn.classList.toggle('active', showTmb);
+          tmbToggleBtn.setAttribute('aria-pressed', showTmb ? 'true' : 'false');
+          renderMap();
+          showToast(showTmb ? 'שכבת ה-TMB מוצגת על המפה' : 'שכבת ה-TMB הוסתרה');
+        });
+      }
+
       // ================= VARIANT TOGGLE =================
       document.querySelectorAll('.variant-toggle button').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3704,6 +3811,25 @@ ${sender}`;
                 </ul>`,
               actions: [
                 { label: 'למפת המסלול', run: () => document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }) }
+              ]
+            })
+          });
+        }
+
+        // TMB overlap explanation
+        if (q.includes('tmb') || q.includes('מון בלאן') || q.includes('mont blanc') || q.includes('balme') || q.includes('mottets') || q.includes('seigne') || q.includes('חופף')) {
+          intents.push({
+            score: 8,
+            build: () => ({
+              html: `<p><strong>איך ה-TMB קשור לביפורטיין ולמה Nova מלאה?</strong></p>
+                <p>ה-TMB (מסומן בסגול מקווקו על המפה) יורד מ-Les Contamines ← Nant Borrant ← La Balme וחופף בדיוק למסלול שלנו ב-<strong>Col du Bonhomme</strong> וב-<strong>Croix du Bonhomme</strong>.</p>
+                <p>בגלל שבקתת Croix du Bonhomme סגורה עד 2029, מטיילי ה-TMB זורמים ישר ל-<strong>Les Chapieux (Nova)</strong> ול-Mottets. לכן <strong>Refuge de la Gittaz</strong> (ממערב לציר ה-TMB!) היא ההימור הכי חכם שלנו ללילה 3.</p>`,
+              actions: [
+                { label: 'הצג TMB ויום 3 במפה', run: () => {
+                  if (!showTmb) tmbToggleBtn.click();
+                  setStage(3);
+                  document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
+                } }
               ]
             })
           });
