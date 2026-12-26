@@ -688,7 +688,7 @@
     .elev-stops .stop-src { margin: 10px 0 0; font-size: 0.78rem; }
     .leaflet-tooltip.route-tip { direction: rtl; text-align: right; font: 0.82rem/1.5 Heebo, sans-serif; white-space: nowrap; }
     .leaflet-tooltip { left: 0; }
-    @media (max-width: 640px) { .leaflet-tooltip.route-tip { white-space: normal; width: 210px; } }
+    @media (max-width: 640px) { .leaflet-tooltip.route-tip { white-space: normal; width: 170px; font-size: 0.76rem; } .route-tip .tip-title { display: none; } }
     .route-hit { cursor: pointer; }
     .dir-card { display: flex; flex-direction: column; justify-content: flex-start; }
     @media (min-width: 1001px) { #map { height: 100%; min-height: 460px; } }
@@ -3124,7 +3124,7 @@
       function positionHtml(p) {
         const s = STAGES.find(x => x.id === p.sid), len = variantKey(s, 'distance');
         const next = stopsOnStage(p.sid).find(x => x.kind !== 'closed' && x.at.dayKm > p.dayKm + 0.15);
-        return `<strong style="color:${s.color}">${s.short} · ${s.date}</strong><br>${variantKey(s, 'title')}<br>`
+        return `<strong style="color:${s.color}">${s.short} · ${s.date}</strong><br><span class="tip-title">${variantKey(s, 'title')}<br></span>`
           + `עברתם <strong>${p.dayKm.toFixed(1)}</strong> מתוך ${len} ק״מ · ~${fmtHours(p.hours)}<br>`
           + `גובה <strong>${p.elev.toLocaleString()} מ׳</strong>`
           + (next ? `<br>העצירה הבאה: ${next.name}, עוד ${(next.at.dayKm - p.dayKm).toFixed(1)} ק״מ` : '');
