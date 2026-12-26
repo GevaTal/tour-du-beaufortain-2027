@@ -8,6 +8,10 @@
   <meta property="og:title" content="טור דה ביפורטיין | 10–16 ביולי 2027">
   <meta property="og:description" content="כל מה שצריך לטיול של 8 מבוגרים בביפורטיין: מפה, גבהים, בקתות (כולל עקיפת Croix du Bonhomme הסגורה), תקציב וציוד.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gevatal.github.io/tour-du-beaufortain-2027/crew.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,6 +269,14 @@
     .btn-outline:hover {
       background: var(--bg-soft);
       border-color: var(--lac);
+    }
+
+    .crew { margin: 0; padding: 24px 20px; }
+    .crew a { display: block; max-width: 940px; margin: 0 auto; }
+    .crew img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+    @media (max-width: 640px) {
+      .crew { padding: 0; }
+      .crew img { border-radius: 0; box-shadow: none; }
     }
 
     /* ================= CRITICAL ALERT STRIP ================= */
@@ -1654,6 +1666,11 @@
       </div>
     </div>
   </header>
+
+  <!-- GROUP PICTURE -->
+  <figure class="crew">
+    <a href="crew.jpg" target="_blank" rel="noopener" aria-label="פתיחת התמונה בגודל מלא"><img src="crew.jpg" width="1600" height="1200" alt="איור של שמונת חברי הקבוצה מטפסים בשביל ומתלוננים, תחת הכותרת: טור דו בופורטן 2027, מטפסים וסובלים"></a>
+  </figure>
 
   <!-- CRITICAL 2027 ALERTS -->
   <div class="alert-strip">
