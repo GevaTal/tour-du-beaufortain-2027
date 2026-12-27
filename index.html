@@ -465,8 +465,10 @@
       color: #FFFFFF;
     }
 
-    .dir-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; }
-    @media (max-width: 1000px) { .dir-cards { grid-template-columns: 1fr; } }
+    .dir-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 0 0 18px; }
+    .dir-cards .dir-card { grid-column: span 2; }
+    .dir-cards .dir-card:nth-child(n + 4) { grid-column: span 3; }
+    @media (max-width: 1000px) { .dir-cards { grid-template-columns: 1fr; } .dir-cards .dir-card:nth-child(n) { grid-column: auto; } }
     .dir-card {
       text-align: right; background: #FFFFFF; color: var(--ink); cursor: pointer;
       border: 2px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px;
@@ -1708,7 +1710,7 @@
           <span>GRP Tour du Beaufortain · האלפים הצרפתיים (Savoie)</span>
         </div>
         <h1>טור דה ביפורטיין</h1>
-        <p class="hero-sub">מדריך תכנון משותף ל-8 מבוגרים ביולי 2027. מסלול של 7 ימים בשני כיוונים, או גרסה קצרה של 5 ימים, בין אגמי טורקיז, מרעי גבינת בופור ופסגות גרניט — כולל ההתאמות ההכרחיות לקיץ 2027.</p>
+        <p class="hero-sub">מדריך תכנון משותף ל-8 מבוגרים ביולי 2027. מסלול של 7 ימים בשני כיוונים, גרסה קצרה של 5 ימים, או המסלול הישן שלנו, בין אגמי טורקיז, מרעי גבינת בופור ופסגות גרניט — כולל ההתאמות ההכרחיות לקיץ 2027.</p>
         <div class="hero-stats">
           <div class="hero-stat">
             <div class="val" id="heroDates">10–16/7</div>
@@ -1815,6 +1817,22 @@
             <span class="dir-line pro">מדלגים על Lachat ועל סוף השבוע של Étape du Tour</span>
             <span class="dir-line con">לא מעגל: בבוקר 12/7 מגיעים להתחלה במונית מ-Queige או ברכבל מ-Les Contamines</span>
           </button>
+          <button type="button" class="dir-card" data-dir="old" aria-pressed="false">
+            <span class="dir-top"><strong class="dir-name">אפשרות ד׳: המסלול הישן שלנו, מ-Queige</strong><span class="dir-state"></span></span>
+            <span class="dir-nums"></span>
+            <span class="dir-line pro">המסלול שתכננו בעבר, עם Gittaz במקום הבקתה הסגורה. היום האחרון הוא רק ירידה קצרה</span>
+            <span class="dir-line pro">בלי הירידה הארוכה (כ-1,950 מ׳) ל-Queige</span>
+            <span class="dir-line con">יום 3 קשה מאוד: כ-23 ק״מ ויותר מ-10 שעות הליכה</span>
+            <span class="dir-line con">לא מעגל: מסיימים ב-Arêches וחוזרים במונית או באוטובוס</span>
+          </button>
+          <button type="button" class="dir-card" data-dir="lachat" aria-pressed="false">
+            <span class="dir-top"><strong class="dir-name">אפשרות ה׳: המסלול הישן, מ-Lachat</strong><span class="dir-state"></span></span>
+            <span class="dir-nums"></span>
+            <span class="dir-line pro">כמו ד׳, בלי העלייה הראשונה: מגיעים ל-Lachat בכביש, כ-35–45 דקות מ-Queige</span>
+            <span class="dir-line pro">מתחילים ב-12/7, יום אחרי Étape du Tour</span>
+            <span class="dir-line con">יום 2 קשה מאוד: כ-23 ק״מ ויותר מ-10 שעות הליכה</span>
+            <span class="dir-line con">לא מעגל: צריך הסעה ל-Lachat, ומ-Arêches בסוף</span>
+          </button>
         </div>
 
         <div class="map-workspace">
@@ -1822,7 +1840,7 @@
             <div class="stage-pills" id="stagePills" role="tablist" aria-label="סינון לפי יום"></div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <div class="opt-switch" role="group" aria-label="בחירת אפשרות מסלול">
-                <button type="button" data-opt="fwd">א׳</button><button type="button" data-opt="rev">ב׳</button><button type="button" data-opt="short">ג׳ קצר</button>
+                <button type="button" data-opt="fwd">א׳</button><button type="button" data-opt="rev">ב׳</button><button type="button" data-opt="short">ג׳ קצר</button><button type="button" data-opt="old">ד׳</button><button type="button" data-opt="lachat">ה׳</button>
               </div>
               <button type="button" class="compare-btn" id="compareBtn" aria-pressed="false" title="הצגת המסלול הקצר והמסלול הרגיל יחד על המפה">
                 <span class="cmp-line" style="background:#E0004D"></span><span class="cmp-line" style="background:#0B57D0"></span>
@@ -1882,7 +1900,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="stagesTitle">תוכנית יומית (10–16 ביולי 2027)</h2>
-          <p>לחצו על כל יום לפרטי השטח, קיבולת הבקתה, אפשרויות תשלום ודגשים מיוחדים. המרחקים והטיפוסים נמדדו על שבילי המפה; שעות ההליכה הן ללא הפסקות. האפשרות (א׳, ב׳ או ג׳) נבחרת למעלה, מעל המפה.</p>
+          <p>לחצו על כל יום לפרטי השטח, קיבולת הבקתה, אפשרויות תשלום ודגשים מיוחדים. המרחקים והטיפוסים נמדדו על שבילי המפה; שעות ההליכה הן ללא הפסקות. האפשרות (א׳ עד ה׳) נבחרת למעלה, מעל המפה.</p>
         </div>
 
         <div class="stages-list" id="stagesList"></div>
@@ -2065,6 +2083,7 @@
               <li><strong>אפשרות ב׳:</strong> מתחילים ב-<strong>Arêches</strong> ומסיימים ב-Queige. לבדוק לוח אוטובוסים לשבת 10/7 או לסגור הסעה.</li>
               <li><strong>אפשרות ג׳:</strong> משאירים את הרכב ב-<strong>Queige</strong> (לאמת חניית לילה) ולוקחים מונית ל-<strong>Col du Joly</strong> בבוקר 12/7. הכביש סלול עד המעבר מצד Hauteluce. ל-<a href="https://www.gregory-vibert-taxi.com/tourisme-taxi-savoie.html" target="_blank" rel="noopener">Grégory Vibert Taxi ↗</a> יש מיניבוס ל-8. לא מצאנו אוטובוס עד המעבר, אז להזמין מראש.</li>
               <li><strong>אפשרות ג׳, בלי רכב:</strong> לישון ב-<strong>Les Contamines</strong> ב-11/7 ולעלות בבוקר בשתי גונדולות, Montjoie ואז Signal, עד ליד Roselette. לבדוק את <a href="https://skipass.lescontamines.net/fr/horairesete" target="_blank" rel="noopener">שעות הקיץ ↗</a> של 2027. בסוף: אוטובוס מ-Queige ל-Albertville.</li>
+              <li><strong>אפשרויות ד׳ ו-ה׳:</strong> מסיימים ב-<strong>Arêches</strong>. חוזרים במונית, או באוטובוס דרך Beaufort. ב-ה׳ מגיעים ל-<strong>Lachat</strong> בכביש בבוקר 12/7: כ-28 ק״מ וכ-35–45 דקות מ-Queige. הכביש עובר ב-Les Saisies.</li>
               <li><strong>חסימות כבישים:</strong> צפויות ב-11/7 (Étape du Tour) וב-14/7 (הטור דה פראנס). לא לתכנן נסיעות באזור בימים האלה בלי לבדוק.</li>
               <li><strong>אחסון ציוד עודף:</strong> אם ממשיכים לטייל אחרי הטרק, כדאי להשאיר מזוודות במלון של לילת הפתיחה/סיום ב-Albertville או ז׳נבה.</li>
             </ul>
@@ -2120,8 +2139,8 @@
             <h2>מה צריך לסגור ביחד בקבוצה?</h2>
             <p style="margin: 0; color: #CFE0DC;">ברגע שתענו על 5 השאלות האלו, אפשר לעבור משלב התכנון לשליחת מיילים והזמנת טיסות:</p>
             <ol>
-              <li><strong>קצב ומשך:</strong> 7 ימים (א׳ או ב׳), או 5 ימים (ג׳)?</li>
-              <li><strong>כיוון:</strong> א׳ הקלאסי מ-Queige, ב׳ ההפוך מ-Arêches, או ג׳ הקצר מ-Col du Joly ל-Queige? ‏ב׳ ו-ג׳ עוקפות את אירועי האופניים.</li>
+              <li><strong>קצב ומשך:</strong> 7 ימים (א׳ או ב׳), 6 ימים (ד׳), או 5 ימים (ג׳ או ה׳)?</li>
+              <li><strong>כיוון:</strong> א׳ הקלאסי מ-Queige, ב׳ ההפוך מ-Arêches, ג׳ הקצר מ-Col du Joly ל-Queige, או המסלול הישן ל-Arêches (ד׳ מ-Queige, ה׳ מ-Lachat)? ‏ב׳, ג׳ ו-ה׳ עוקפות את Étape du Tour.</li>
               <li><strong>סגנון לינה:</strong> כולם סבבה עם דורמיטורים משותפים, או שחלק רוצים חדרים פרטיים/אוהל איפה שאפשר?</li>
               <li><strong>שדה תעופה ותאריכי טיסה:</strong> ז׳נבה (GVA) או ליון (LYS)? האם יש לילה לפני/אחרי הטרק?</li>
               <li><strong>תזונה מיוחדת:</strong> מי צמחוני, טבעוני, ללא גלוטן או שומר כשרות — כדי להודיע לבקתות מראש.</li>
@@ -2425,7 +2444,78 @@
         highlight: 'יום סיום ירוק עם נופים אחרונים על רכס הביפורטיין וירידה ארוכה (כ-1,950 מ׳) אל Queige.'
       });
 
+      // The group's old plan, with Gittaz in place of the closed Croix du Bonhomme hut
+      const STAGES_OLD = [
+        { ...STAGES_FWD[0], date: '11/7',
+          warn: 'היום מסתיים Étape du Tour ב-Les Saisies הסמוכה, עם 16,000 רוכבים. ההליכה מ-Queige לא עוברת שם, אבל Lachat עלולה להתמלא. להזמין מוקדם.' },
+        {
+          id: 2, leg: 'o2', date: '12/7', short: 'יום 2', color: '#0077C8',
+          title: 'Refuge du Lachat ‏←‏ Refuge de la Croix de Pierre',
+          start: 'Refuge du Lachat (1,555 מ׳)', end: 'Refuge de la Croix de Pierre (~1,960 מ׳)', endElev: 1960,
+          capacity: 'חדרים, דורם, יורט ל-6 וביבק (מספר המקומות לא פורסם)',
+          highlight: 'יום נוח דרך Les Saisies ורכס Mont Clocher אל הבקתה ליד Col de Véry, מול המון בלאן.',
+          note: 'לנוח ולישון מוקדם: מחר היום הקשה ביותר. בבקתה יש מקלחות קרות בלבד.',
+          warn: 'מזמינים רק במייל, ולא משלמים בכרטיס במקום. להביא מזומן ולוודא אמצעי תשלום.',
+          warnType: 'normal',
+          chips: ['60 € חצי פנסיון (65 € ביורט)', 'ללא אשראי במקום', 'פתוחה כל יום 11/6–12/9/2027']
+        },
+        {
+          ...STAGES_FWD[2], id: 3, leg: 'o3g', legLai: 'o3l', legChap: 'o3c', date: '13/7', short: 'יום 3',
+          title: 'Croix de Pierre ‏←‏ Col du Joly ‏←‏ Refuge de la Gittaz',
+          titleLai: 'Croix de Pierre ‏←‏ Col du Joly ‏←‏ Crête des Gittes ‏←‏ Plan de la Lai',
+          titleChap: 'Croix de Pierre ‏←‏ Col du Joly ‏←‏ Les Chapieux',
+          start: 'Refuge de la Croix de Pierre (~1,960 מ׳)',
+          highlight: 'יום ארוך וגבוה: Col du Joly, ליד Roselette, Col du Bonhomme (2,329 מ׳), ואז ירידה של כ-700 מ׳ ל-La Gittaz (1,660 מ׳).',
+          highlightLai: 'יום ארוך מאוד על הרכס: Col du Joly, Col du Bonhomme, ליד הבקתה הסגורה, Crête des Gittes (2,538 מ׳) וירידה ל-Plan de la Lai.',
+          note: 'בגלל הבקתה הסגורה יורדים ל-Gittaz כ-700 מ׳, ולמחרת מטפסים אותם חזרה. זה מוסיף כ-3 שעות על פני יומיים. דרך Plan de la Lai נשארים על הרכס, אבל היום מתארך לכ-28 ק״מ.',
+          warn: 'היום הקשה ביותר: כ-23 ק״מ ויותר מ-10 שעות הליכה, בלי הפסקות. לצאת עם אור ראשון ולהודיע לבקתה על הגעה מאוחרת. Refuge de la Gittaz ללא אשראי וללא קליטה.',
+          chips: ['58 € חצי פנסיון (Gittaz, 2026)', 'מזומן בלבד + ללא קליטה', 'אפשר לקצר: לישון ב-Roselette']
+        },
+        { ...STAGES_FWD[3], date: '14/7',
+          warn: 'יום הבסטיליה: עומס בשבילים ובבקתות. בדיקת שלג חובה ב-Col du Grand Fond (2,671 מ׳). מ-Gittaz זה יום קשה: כ-17 ק״מ וכ-1,480 מ׳ טיפוס, אז לצאת מוקדם.' },
+        {
+          id: 5, leg: 'o5', date: '15/7', short: 'יום 5', color: '#D81B1B',
+          title: 'Refuge de Presset ‏←‏ La Coire ‏←‏ Refuge de l’Alpage',
+          start: 'Refuge de Presset (2,514 מ׳)', end: 'Refuge de l’Alpage (1,991 מ׳)', endElev: 1991,
+          capacity: '28 מקומות (דורם + cab’tentes)',
+          highlight: 'Col du Bresson (2,469 מ׳), אגם Lac d’Amour, Col du Coin, ואז ליד בקתת La Coire וסכר Saint-Guérin אל l’Alpage.',
+          note: 'La Coire היא מקום טוב לצהריים, בערך באמצע הדרך. מי שעייף יכול לישון שם במקום ב-l’Alpage.',
+          warn: 'חצי פנסיון ל-8 ב-l’Alpage: לא מצאנו מחיר או זמינות ליולי 2027. לפנות עכשיו.',
+          warnType: 'normal',
+          chips: ['לילה אחרון בהרים', 'צהריים ב-La Coire', 'גיבוי: La Coire']
+        },
+        {
+          id: 6, leg: 'o6', date: '16/7', short: 'יום 6', color: '#00897B',
+          title: 'Refuge de l’Alpage ‏←‏ Arêches',
+          start: 'Refuge de l’Alpage (1,991 מ׳)', end: 'Arêches (~1,030 מ׳)', endElev: 1030,
+          capacity: 'חזרה לעמק (Arêches, ‏Beaufort או Albertville)',
+          highlight: 'רק ירידה, כשלוש שעות, אל הכפר Arêches. מסיימים לפני הצהריים.',
+          note: 'מ-Arêches חוזרים במונית, או באוטובוס דרך Beaufort. לבדוק את לוח הקיץ של 2027.',
+          warn: null, warnType: 'normal',
+          chips: ['ירידה של כ-1,000 מ׳', 'מסעדות ומאפייה ב-Arêches', 'קניית גבינת בופור']
+        }
+      ];
+      // The same plan without the first climb: straight to Lachat by road, a day later
+      const STAGES_LACHAT = STAGES_OLD.slice(1).map((s, i) => ({ ...s, id: i + 1, short: `יום ${i + 1}` }));
+      STAGES_LACHAT[0].note = 'מגיעים ל-Lachat בכביש בבוקר: כ-28 ק״מ וכ-35–45 דקות מ-Queige. היום קצר, אז אפשר להתחיל גם ב-11:00. מחר היום הקשה ביותר. בבקתה יש מקלחות קרות בלבד.';
+
       const REFUGES = [
+        {
+          id: 'pierre',
+          name: 'Refuge de la Croix de Pierre',
+          alt: '~1,960 מ׳',
+          cap: 0,
+          capText: 'מספר המקומות לא פורסם',
+          capNote: 'חדרים, דורם, יורט ל-6, ביבק',
+          price: '60 € (65 € ביורט)',
+          payment: 'לא מקבלים כרטיס במקום · לאמת מזומן',
+          website: 'https://www.refugedelacroixdepierre.fr/',
+          email: 'info@refugedelacroixdepierre.fr',
+          phone: '+33 6 08 55 26 60',
+          openingHint: 'כל יום 11/6–12/9/2027 — הזמנה במייל בלבד',
+          defaultStatus: 'open',
+          closed: false
+        },
         {
           id: 'lachat',
           name: 'Refuge du Lachat',
@@ -2611,6 +2701,12 @@
       // Short option, day 1: from Col du Joly, then the same way as day 3 of the classic route
       const fromJoly = [[...TRACKS.s2[150].slice(0, 3), 'Col du Joly'], ...TRACKS.s2.slice(151)];
       ['g', 'l', 'c'].forEach(v => { TRACKS['j3' + v] = fromJoly.concat(TRACKS['s3' + v].slice(1)); });
+      // Options ד׳ and ה׳ (the group's old plan): split at Refuge de la Croix de Pierre and at l’Alpage, then down to Arêches
+      const PIERRE = [...TRACKS.s2[95].slice(0, 3), 'Refuge de la Croix de Pierre'];
+      TRACKS.o2 = [...TRACKS.s2.slice(0, 95), PIERRE];
+      ['g', 'l', 'c'].forEach(v => { TRACKS['o3' + v] = [PIERRE, ...TRACKS.s2.slice(96), ...TRACKS['s3' + v].slice(1)]; });
+      TRACKS.o5 = TRACKS.s5.concat(TRACKS.s6.slice(1, 93));
+      TRACKS.o6 = [[45.64925,6.56507,1989,"Refuge de l’Alpage"],[45.64911,6.5651,1990],[45.64886,6.56487,1993],[45.64901,6.56488,1994],[45.64941,6.56448,1996],[45.64974,6.56386,2002],[45.64989,6.5635,2004],[45.64994,6.56283,2009],[45.65003,6.56268,2011],[45.65081,6.56247,2017],[45.65134,6.56284,2021],[45.65156,6.56282,2024],[45.65213,6.56307,2026],[45.65241,6.56297,2029],[45.65257,6.56261,2034],[45.65306,6.56261,2036],[45.65344,6.5629,2029],[45.65499,6.56337,1993],[45.6554,6.56313,1986],[45.65592,6.56322,1982],[45.65622,6.56393,1972],[45.65655,6.56419,1966],[45.65703,6.565,1957],[45.65776,6.56547,1947],[45.65867,6.56627,1934],[45.659,6.56636,1933],[45.65948,6.56592,1930],[45.65985,6.56584,1922],[45.66027,6.56591,1912],[45.66128,6.56641,1890],[45.6614,6.56635,1888],[45.66197,6.56463,1860],[45.66242,6.5642,1842],[45.66236,6.56346,1832],[45.66263,6.56325,1822],[45.66308,6.56343,1809],[45.66358,6.5641,1804],[45.66467,6.56469,1776],[45.66676,6.56509,1724],[45.66887,6.56567,1704],[45.66913,6.56536,1697],[45.66949,6.56526,1690],[45.67018,6.56553,1680],[45.67056,6.56587,1674],[45.67082,6.56575,1665],[45.67087,6.56555,1662],[45.67117,6.56559,1651],[45.67137,6.56499,1636],[45.67153,6.56517,1634],[45.67178,6.56485,1622],[45.67202,6.56478,1612],[45.67243,6.56527,1597],[45.6726,6.56573,1585],[45.6729,6.56538,1575],[45.67303,6.56561,1568],[45.67323,6.56545,1558],[45.67335,6.56572,1551],[45.67353,6.56533,1540],[45.67377,6.5655,1530],[45.67387,6.5658,1523],[45.67466,6.56588,1496],[45.67507,6.56575,1483],[45.67517,6.56583,1482],[45.67521,6.56637,1472],[45.67569,6.56668,1454],[45.67587,6.56706,1442],[45.67625,6.56684,1428],[45.67647,6.56648,1418],[45.67666,6.567,1406],[45.67668,6.56737,1401],[45.67734,6.56662,1377],[45.67871,6.56682,1308],[45.67903,6.5666,1291],[45.67889,6.56574,1275],[45.67901,6.56585,1269],[45.67904,6.56572,1265],[45.67915,6.56595,1264],[45.67977,6.56611,1249],[45.68017,6.56646,1233],[45.6805,6.56587,1209],[45.68085,6.5659,1196],[45.6812,6.5657,1183],[45.68131,6.56549,1173],[45.6815,6.56552,1167],[45.68226,6.56598,1143],[45.68287,6.56674,1125],[45.6829,6.56719,1122],[45.68312,6.56764,1108],[45.683,6.5679,1104],[45.6832,6.56813,1089],[45.68337,6.5679,1090],[45.68324,6.56857,1075],[45.68365,6.56889,1060],[45.68409,6.56983,1044],[45.68431,6.56977,1041],[45.68463,6.5694,1047],[45.68499,6.5696,1052],[45.68517,6.56944,1050],[45.68565,6.5696,1047],[45.68636,6.56893,1036],[45.68647,6.56858,1034],[45.68696,6.56837,1028],[45.68805,6.56815,1021,"Arêches"]];
       // Option ג׳: two ways to the start. Road from OSRM, gondolas and path from OpenStreetMap: [lat, lon]
       const ACCESS_COLORS = { taxi: '#F2B705', gondola: '#00A0C6' };
       const ACCESS = {
@@ -2624,7 +2720,7 @@
         gondola: '<strong>רכבל מ-Les Contamines:</strong> שתי גונדולות, Montjoie ואז Signal, ועוד 0.8 ק״מ כמעט ישרים ל-Roselette. מתחילים ללכת ב-9:45 בערך, ומדלגים על 1.9 ק״מ הראשונים. מתאים בלי רכב. ב-2026: ‏27/6–30/8, ‏Montjoie מ-8:45, ‏Signal מ-9:15. זמני 2027 טרם פורסמו.'
       };
       // [km, ascent m, descent m], measured along the full-resolution tracks
-      const LEG_STATS = {"s1": [14.8, 1250, 280], "s2": [21.3, 990, 680], "s3g": [14.1, 990, 1210], "s3l": [18.5, 1240, 1290], "s3c": [16.6, 1120, 1420], "s4g": [17.1, 1480, 630], "s4l": [9.8, 850, 160], "s4c": [11.0, 1150, 200], "s5": [7.4, 300, 750], "s6": [13.6, 700, 860], "s7": [16.0, 640, 1950], "r1": [7.7, 1100, 240], "j3g": [15.9, 1000, 1340], "j3l": [20.3, 1250, 1420], "j3c": [18.4, 1130, 1550]};
+      const LEG_STATS = {"s1": [14.8, 1250, 280], "s2": [21.3, 990, 680], "s3g": [14.1, 990, 1210], "s3l": [18.5, 1240, 1290], "s3c": [16.6, 1120, 1420], "s4g": [17.1, 1480, 630], "s4l": [9.8, 850, 160], "s4c": [11.0, 1150, 200], "s5": [7.4, 300, 750], "s6": [13.6, 700, 860], "s7": [16.0, 640, 1950], "r1": [7.7, 1100, 240], "j3g": [15.9, 1000, 1340], "j3l": [20.3, 1250, 1420], "j3c": [18.4, 1130, 1550], "o2": [12.3, 700, 280], "o3g": [23.1, 1280, 1610], "o3l": [27.5, 1530, 1690], "o3c": [25.6, 1410, 1820], "o5": [15.8, 770, 1290], "o6": [5.7, 50, 1020]};
 
       // Places to stop, from OpenStreetMap (checked 26 Dec 2026): [lat, lon, kind, name, what]
       const STOPS = [
@@ -2667,12 +2763,16 @@
       const NIGHTS = {
         fwd: { lachat: 1, roselette: 2, gittaz: 3, plandelalai: 3, roselend: 3, nova: 3, bonhomme: 3, presset: 4, coire: 5, arolles: 6, alpage: 6 },
         rev: { arolles: 1, alpage: 1, coire: 2, presset: 3, gittaz: 4, plandelalai: 4, roselend: 4, nova: 4, bonhomme: 4, roselette: 5, lachat: 6 },
-        short: { gittaz: 1, plandelalai: 1, roselend: 1, nova: 1, bonhomme: 1, presset: 2, coire: 3, arolles: 4, alpage: 4 }
+        short: { gittaz: 1, plandelalai: 1, roselend: 1, nova: 1, bonhomme: 1, presset: 2, coire: 3, arolles: 4, alpage: 4 },
+        old: { lachat: 1, pierre: 2, gittaz: 3, plandelalai: 3, roselend: 3, nova: 3, bonhomme: 3, presset: 4, alpage: 5 },
+        lachat: { pierre: 1, gittaz: 2, plandelalai: 2, roselend: 2, nova: 2, bonhomme: 2, presset: 3, alpage: 4 }
       };
       const OPTIONS = {
         fwd: { letter: 'א׳', stages: STAGES_FWD, url: null, first: 10, dates: '10–16', route: 'Queige ‏←‏ Queige' },
         rev: { letter: 'ב׳', stages: STAGES_REV, url: 'reverse', first: 10, dates: '10–16', route: 'Arêches ‏←‏ Queige' },
-        short: { letter: 'ג׳', stages: STAGES_SHORT, url: 'short', first: 12, dates: '12–16', route: 'Col du Joly ‏←‏ Queige' }
+        short: { letter: 'ג׳', stages: STAGES_SHORT, url: 'short', first: 12, dates: '12–16', route: 'Col du Joly ‏←‏ Queige' },
+        old: { letter: 'ד׳', stages: STAGES_OLD, url: 'old', first: 11, dates: '11–16', route: 'Queige ‏←‏ Arêches' },
+        lachat: { letter: 'ה׳', stages: STAGES_LACHAT, url: 'lachat', first: 12, dates: '12–16', route: 'Lachat ‏←‏ Arêches' }
       };
       let direction = 'fwd';
       let STAGES = STAGES_FWD;
@@ -2681,7 +2781,8 @@
       const dayOf = n => OPTIONS[direction].first - 1 + n;
       const nightDate = id => `${dayOf(nightOf(id))}/7`;
       const stageOn = date => STAGES.find(s => s.date === date);
-      const peakDay = () => direction === 'short' ? 2 : 4;
+      const isOld = () => direction === 'old' || direction === 'lachat';
+      const peakDay = () => direction === 'rev' ? 4 : nightOf('presset');
       const variantKey = (s, k) => {
         const suffix = currentVariant === 'plandelalai' ? 'Lai' : currentVariant === 'chapieux' ? 'Chap' : '';
         return s[k + suffix] !== undefined ? s[k + suffix] : s[k];
@@ -2691,7 +2792,7 @@
         const flat = km / 4, vert = up / 300 + down / 500;
         return Math.round((Math.max(flat, vert) + Math.min(flat, vert) / 2) * 2) / 2;
       }
-      [[STAGES_FWD, false], [STAGES_REV, true], [STAGES_SHORT, false]].forEach(([list, isRev]) => list.forEach(s => {
+      [[STAGES_FWD, false], [STAGES_REV, true], [STAGES_SHORT, false], [STAGES_OLD, false], [STAGES_LACHAT, false]].forEach(([list, isRev]) => list.forEach(s => {
         ['', 'Lai', 'Chap'].forEach(v => {
           const leg = s['leg' + v];
           if (!leg) return;
@@ -2889,6 +2990,8 @@
           <p class="stage-note-text"><strong>משותף לשניהם: ~${full === 'fwd' ? tripTotals(STAGES_SHORT).km : sharedParts(buildRoute('short'), buildRoute(full)).km} ק״מ</strong>. על המפה: פסים בשני הצבעים.</p>
           <p class="stage-note-text">${full === 'fwd'
             ? '<strong>הקצר כולו על המסלול הרגיל.</strong> מוותרים רק על היומיים הראשונים: מ-Queige דרך Lachat ו-Les Saisies עד Col du Joly.'
+            : full === 'old' || full === 'lachat'
+            ? `<strong>רק ב-${OPTIONS[full].letter}:</strong> הקטע ${full === 'old' ? 'Queige–' : ''}Lachat–Col du Joly, והירידה ל-Arêches.<br><strong>רק בקצר:</strong> הקטע מ-l’Alpage דרך Arolles עד Queige.`
             : '<strong>רק ברגיל:</strong> העלייה מ-Arêches, והקטע Col du Joly–Lachat–Queige.<br><strong>רק בקצר:</strong> הקטע Arolles–Queige.'}</p>`;
       }
       function setCompare(on) {
@@ -3090,8 +3193,9 @@
         };
         const nightPin = (id, lat, lon, name, meta) => inRoute(id) && ({ lat, lon, label: String(nightOf(id)), cls: 'hut-pin', size: 24, title: `לילה ${nightOf(id)}: ${name} (${nightDate(id)})`, meta });
         const hutMarkers = [
-          { lat: 45.7203, lon: 6.4597, label: direction === 'fwd' ? 'S' : 'F', cls: 'hut-pin start', size: 26, title: direction === 'fwd' ? 'Queige — התחלה וסיום' : 'Queige — סיום', meta: '583 מ׳ · אוטובוס Alti 21 מ/אל Albertville' },
+          direction !== 'lachat' && { lat: 45.7203, lon: 6.4597, label: direction === 'fwd' || direction === 'old' ? 'S' : 'F', cls: 'hut-pin start', size: 26, title: direction === 'fwd' ? 'Queige — התחלה וסיום' : direction === 'old' ? 'Queige — התחלה' : 'Queige — סיום', meta: '583 מ׳ · אוטובוס Alti 21 מ/אל Albertville' },
           nightPin('lachat', 45.7830, 6.5282, 'Refuge du Lachat', '1,555 מ׳ · 32 מיטות · 67–77 €'),
+          nightPin('pierre', 45.79514, 6.61064, 'Refuge de la Croix de Pierre', '~1,960 מ׳ · 60–65 € · הזמנה במייל בלבד<br><a href="https://www.refugedelacroixdepierre.fr/" target="_blank" rel="noopener">לאתר ↗</a>'),
           nightPin('roselette', 45.7810, 6.6918, 'Refuge de la Roselette', '1,871 מ׳ · 28 מקומות · 45–80 €'),
           { lat: 45.7221, lon: 6.7187, label: '✕', cls: 'hut-pin closed', size: 24, title: 'Refuge de la Croix du Bonhomme — סגורה!', meta: '2,443 מ׳ · סגורה לשיפוץ עד קיץ 2029 (אין מים/מחסה)' },
           nightPin('presset', 45.6483, 6.6639, 'Refuge de Presset', '2,514 מ׳ · 30 מיטות (FFCAM)'),
@@ -3100,6 +3204,14 @@
         ].filter(Boolean);
         if (direction === 'short') {
           hutMarkers.push({ lat: 45.78392, lon: 6.67401, label: 'S', cls: 'hut-pin start', size: 26, title: 'Col du Joly — התחלה', meta: '1,988 מ׳ · מגיעים במונית מ-Queige · מסעדה במעבר' });
+        }
+        if (direction === 'lachat') {
+          hutMarkers.push({ lat: 45.7830, lon: 6.5282, label: 'S', cls: 'hut-pin start', size: 26, title: 'Refuge du Lachat — התחלה', meta: '1,555 מ׳ · מגיעים בכביש, כ-28 ק״מ מ-Queige' });
+        }
+        if (isOld()) {
+          hutMarkers.push({ lat: 45.6865, lon: 6.5690, label: 'F', cls: 'hut-pin start', size: 26, title: 'Arêches — סיום', meta: '~1,030 מ׳ · מונית או אוטובוס דרך Beaufort' },
+            nightPin('alpage', 45.6492, 6.5649, 'Refuge de l’Alpage', '1,991 מ׳ · 28 מקומות<br><a href="https://www.refuge-alpage.com/" target="_blank" rel="noopener">refuge-alpage.com ↗</a>'),
+            { lat: 45.7810, lon: 6.6918, label: 'R', cls: 'hut-pin backup', size: 22, title: 'Refuge de la Roselette', meta: '1,871 מ׳ · 28 מקומות · מקום לעצור אם היום הארוך ארוך מדי' });
         }
         if (direction === 'rev') {
           hutMarkers.push({ lat: 45.6865, lon: 6.5690, label: 'S', cls: 'hut-pin start', size: 26, title: 'Arêches — התחלה', meta: '~1,030 מ׳ · הסעה או אוטובוס דרך Beaufort' });
@@ -3116,7 +3228,7 @@
         });
         hutMarkers.push(
           { lat: 45.6949, lon: 6.6336, label: 'H', cls: 'hut-pin backup', size: 22, title: `חלופה ללילה ${nightOf('roselend')} (מלון): Chalet de Roselend`, meta: 'מלון ליד אגם רוזלנד · חדרים פרטיים · לאמת זמינות' },
-          inRoute('alpage') && { lat: 45.6492, lon: 6.5649, label: 'A', cls: 'hut-pin backup', size: 22, title: `גיבוי ללילה ${nightOf('alpage')}: Refuge de l’Alpage`, meta: '1,991 מ׳ · 28 מקומות<br><a href="https://www.refuge-alpage.com/" target="_blank" rel="noopener">refuge-alpage.com ↗</a>' },
+          inRoute('alpage') && inRoute('arolles') && { lat: 45.6492, lon: 6.5649, label: 'A', cls: 'hut-pin backup', size: 22, title: `גיבוי ללילה ${nightOf('alpage')}: Refuge de l’Alpage`, meta: '1,991 מ׳ · 28 מקומות<br><a href="https://www.refuge-alpage.com/" target="_blank" rel="noopener">refuge-alpage.com ↗</a>' },
           { lat: 45.7573, lon: 6.5387, label: '!', cls: 'hut-pin full', size: 22, title: 'Les Saisies — אירועי אופניים', meta: '11/7: סיום Étape du Tour (16,000 רוכבים)<br>14/7: סיום שלב 11 של הטור דה פראנס' }
         );
 
@@ -3374,6 +3486,7 @@
           'Refuge de la Roselette': 'Roselette',
           'Refuge de la Coire': 'La Coire',
           'Refuge des Arolles': 'Arolles',
+          ...(isOld() && { 'Refuge de la Croix de Pierre': 'Croix de Pierre', 'Refuge de l’Alpage': 'l’Alpage' }),
           'Col du Grand Fond': 'Grand Fond 2,671 מ׳'
         };
         if (currentVariant === 'gittaz') shortLabels['Refuge de la Gittaz'] = 'La Gittaz';
@@ -3502,11 +3615,11 @@
           const totals = tripTotals(STAGES);
           const totalDist = `~${totals.km} ק״מ`;
           const totalPlus = `~${totals.up.toLocaleString()} מ׳`;
-          const vText = (direction === 'short' ? '<strong>5 ימים, בלי לחזור לנקודת ההתחלה:</strong> ימים 3–7 של המסלול הקלאסי. יש שתי דרכים להתחלה, ושתיהן על המפה.<br>' : '') + (currentVariant === 'gittaz'
+          const vText = (direction === 'short' ? '<strong>5 ימים, בלי לחזור לנקודת ההתחלה:</strong> ימים 3–7 של המסלול הקלאסי. יש שתי דרכים להתחלה, ושתיהן על המפה.<br>' : isOld() ? `<strong>המסלול הישן שלנו${direction === 'lachat' ? ', מ-Lachat' : ''}:</strong> ${STAGES.length - 1} ימים מלאים וירידה קצרה בבוקר האחרון.<br>` : '') + (currentVariant === 'gittaz'
             ? '<strong>לינה ב-Refuge de la Gittaz:</strong> 40 מקומות, 58 €, ואפשר לפנות כבר עכשיו. החיסרון: יום ארוך בין Gittaz ל-Presset, ומדלגים על Crête des Gittes.'
             : currentVariant === 'chapieux'
             ? '<strong>חלופת Les Chapieux:</strong> שימו לב — כל יולי 2027 ב-<strong>Auberge de la Nova</strong> כבר סומן <code>Complet</code>! שווה לבדוק ביטולים במייל או לרדת בשאטל ל-Bourg-Saint-Maurice.'
-            : '<strong>לינה ב-Plan de la Lai:</strong> עוברים ב-Crête des Gittes, והיום עם Col du Grand Fond מתקצר לכ-10 ק״מ. החיסרון: יום ארוך של ' + (direction === 'short' ? '~20 ק״מ מ-Col du Joly' : '~18.5 ק״מ מול Roselette') + '. רק 19 מיטות + יורט של 6, ונפתחת בתחילת פברואר 2027.');
+            : '<strong>לינה ב-Plan de la Lai:</strong> עוברים ב-Crête des Gittes, והיום עם Col du Grand Fond מתקצר לכ-10 ק״מ. החיסרון: יום ארוך של ' + (direction === 'short' ? '~20 ק״מ מ-Col du Joly' : isOld() ? '~28 ק״מ מ-Croix de Pierre' : '~18.5 ק״מ מול Roselette') + '. רק 19 מיטות + יורט של 6, ונפתחת בתחילת פברואר 2027.');
           box.innerHTML = `
             <span class="stage-date-tag">${OPTIONS[direction].dates} ביולי 2027 · ${STAGES.length} ימים</span>
             <h3>אפשרות ${OPTIONS[direction].letter}: ${OPTIONS[direction].route}</h3>
@@ -3648,7 +3761,7 @@
         const tbody = document.getElementById('refugesTableBody');
         tbody.innerHTML = REFUGES.filter(r => inRoute(r.id)).sort((a, b) => nightOf(a.id) - nightOf(b.id)).map(r => {
           const main = { gittaz: 'gittaz', plandelalai: 'plandelalai', nova: 'chapieux' }[r.id];
-          const isBackup = r.id === 'alpage' || r.id === 'roselend' || (main && main !== currentVariant);
+          const isBackup = (r.id === 'alpage' && inRoute('arolles')) || r.id === 'roselend' || (main && main !== currentVariant);
           const night = `${r.closed ? 'סגור' : isBackup ? 'חלופה ללילה ' + nightOf(r.id) : 'לילה ' + nightOf(r.id)} · ${nightDate(r.id)}`;
           if (r.closed) {
             return `
@@ -3664,8 +3777,8 @@
             `;
           }
           const st = saved[r.id] || r.defaultStatus;
-          const sharePct = Math.min(100, Math.round((8 / r.cap) * 100));
-          const tight = r.cap <= 22;
+          const sharePct = r.cap ? Math.min(100, Math.round((8 / r.cap) * 100)) : 0;
+          const tight = r.cap && r.cap <= 22;
           return `
             <tr>
               <td style="white-space:nowrap;"><strong>${night}</strong></td>
@@ -3674,9 +3787,9 @@
                 <div style="font-size:0.82rem;color:var(--ink-muted);">${r.alt} · ${r.openingHint}</div>
               </td>
               <td>
-                <strong class="num">${r.cap}</strong> מיטות (${sharePct}% מהבקתה ל-8)
+                ${r.capText || `<strong class="num">${r.cap}</strong> מיטות (${sharePct}% מהבקתה ל-8)`}
                 <div class="cap-bar-wrap">
-                  <div class="cap-bar ${tight ? 'tight' : ''}"><span style="width:${sharePct}%"></span></div>
+                  ${r.cap ? `<div class="cap-bar ${tight ? 'tight' : ''}"><span style="width:${sharePct}%"></span></div>` : ''}
                   <span style="font-size:0.78rem;color:var(--ink-muted);">${r.capNote}</span>
                 </div>
               </td>
@@ -3959,9 +4072,9 @@ ${sender}`;
         const msg = `היי כולם! עדכון לטור דה ביפורטיין (10–16 ביולי 2027, 8 מבוגרים) 🏔️
 בגלל שבקתות הרים מתמלאות מהר (ובמיוחד כי Croix du Bonhomme סגורה עד 2029 ויום הבסטיליה הוא ב-14/7), צריך לסגור 5 דברים כדי שאתחיל להזמין:
 
-1️⃣ משך וקצב: 7 ימי הליכה (כ-100 ק"מ), או 5 ימים (כ-70 ק"מ, 12–16/7)?
+1️⃣ משך וקצב: 7 ימי הליכה (כ-100 ק"מ), או 5–6 ימים (כ-70 עד 90 ק"מ)?
 2️⃣ לינה: כולם סבבה עם דורמיטורים משותפים בבקתות, או שמישהו מעדיף פרטי/אוהל איפה שיש?
-3️⃣ כיוון: א׳ קלאסי מ-Queige (ליד Les Saisies בסוף השבוע של Étape du Tour), ב׳ הפוך מ-Arêches, או ג׳ הקצר מ-Col du Joly ל-Queige (שתיהן עוקפות את העומס)? הכול באתר.
+3️⃣ כיוון: א׳ קלאסי מ-Queige (ליד Les Saisies בסוף השבוע של Étape du Tour), ב׳ הפוך מ-Arêches, ג׳ הקצר מ-Col du Joly ל-Queige (שתיהן עוקפות את העומס), או המסלול הישן שלנו (ד׳ מ-Queige, ה׳ מ-Lachat)? הכול באתר.
 4️⃣ טיסות: מעדיפים ז'נבה (GVA) או ליון (LYS)? ורוצים לילה נוסף בעמק לפני/אחרי?
 5️⃣ תזונה מיוחדת: צמחוני / טבעוני / ללא גלוטן / כשרות — כתבו לי שאודיע לבקתות מראש.
 
@@ -4084,20 +4197,24 @@ ${sender}`;
           gittaz: /(gittaz|גיטז|chapieux|שאפיו|nova|נובה|plan de la lai|פלאן דה לה ליי|gittes|roselend|רוזלנד)/,
           presset: /(presset|פרסט|pierra menta|פיארה)/,
           coire: /(coire|קואר|bresson|lac d ?amour|לאק דאמור)/,
-          arolles: /(arolles|ארול|alpage|אלפאז|saint guerin|סן גרן|גשר תלוי)/
+          arolles: /(arolles|ארול|alpage|אלפאז|saint guerin|סן גרן|גשר תלוי)/,
+          pierre: /(croix de pierre|קרואה דה פייר)/,
+          alpage: /(alpage|אלפאז)/
         };
         const dayLetters = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז'];
         const stageMatchers = dayLetters.slice(0, STAGES.length).map((l, i) => ({ id: i + 1, re: new RegExp(`(יום ${i + 1}|יום ${l} |${dayOf(i + 1)}/7|${dayOf(i + 1)} ביולי)`) }))
-          .concat(direction === 'short' ? [{ id: 1, re: /(joly|גולי|ג׳ולי)/ }] : [])
+          .concat(direction === 'short' ? [{ id: 1, re: /(joly|גולי|ג׳ולי)/ }] : isOld() ? [{ id: nightOf('gittaz'), re: /(joly|גולי|ג׳ולי)/ }] : [])
+          .concat(direction === 'lachat' ? [{ id: 1, re: /(lachat|לאשט)/ }] : [])
           .concat([{ id: peakDay(), re: /(grand fond|גרנד פונד)/ }])
           .concat(Object.keys(hutWords).filter(inRoute).map(k => ({ id: nightOf(k), re: hutWords[k] })));
 
-        // Huts where the short option does not sleep
-        if (direction === 'short' && /(lachat|לאשט|roselette|רוזלט)/.test(q)) {
+        // Huts where this option does not sleep
+        const noNight = { short: /(lachat|לאשט|roselette|רוזלט)/, old: /(roselette|רוזלט|coire|קואר|arolles|ארול)/, lachat: /(roselette|רוזלט|coire|קואר|arolles|ארול)/ }[direction];
+        if (noNight && noNight.test(q)) {
           intents.push({
             score: 50,
             build: () => ({
-              html: '<p>באפשרות ג׳ (5 ימים) <strong>לא ישנים בבקתה הזו</strong>. היא חלק מאפשרויות א׳ ו-ב׳. עברו לאחת מהן ושאלו שוב.</p>',
+              html: '<p>באפשרות ' + OPTIONS[direction].letter + ' <strong>לא ישנים בבקתה הזו</strong>. היא חלק מאפשרויות א׳ ו-ב׳. עברו לאחת מהן ושאלו שוב.</p>',
               actions: [
                 { label: 'הצג אפשרות א׳', run: () => setDirection('fwd') },
                 { label: 'הצג אפשרות ב׳', run: () => setDirection('rev') }
@@ -4111,16 +4228,20 @@ ${sender}`;
           intents.push({
             score: 9,
             build: () => ({
-              html: `<p><strong>שלוש אפשרויות:</strong></p>
+              html: `<p><strong>חמש אפשרויות:</strong></p>
                 <ul>
                   <li><strong>א׳ (קלאסי, מ-Queige):</strong> מעגל שלם, אבל ב-10–11/7 אתם ליד Les Saisies, שבה מסתיים Étape du Tour עם 16,000 רוכבים.</li>
                   <li><strong>ב׳ (הפוך, מ-Arêches):</strong> רחוקים משם ב-11/7, ומגיעים ל-Lachat יום אחרי שלב הטור דה פראנס (14/7). לא מעגל: צריך הסעה ל-Arêches.</li>
                   <li><strong>ג׳ (5 ימים, 12–16/7):</strong> מ-Col du Joly ל-Queige, כ-70 ק״מ: חמשת הימים האחרונים של א׳. מגיעים להתחלה במונית מ-Queige או ברכבל מ-Les Contamines.</li>
+                  <li><strong>ד׳ (המסלול הישן, 11–16/7):</strong> מ-Queige ל-Arêches, עם Gittaz במקום הבקתה הסגורה. יום 3 ארוך מאוד, כ-23 ק״מ.</li>
+                  <li><strong>ה׳ (המסלול הישן, 12–16/7):</strong> כמו ד׳, אבל מתחילים ב-Lachat ומגיעים אליה בכביש.</li>
                 </ul>`,
               actions: [
                 { label: 'הצג אפשרות א׳', run: () => { setDirection('fwd'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
                 { label: 'הצג אפשרות ב׳', run: () => { setDirection('rev'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
-                { label: 'הצג אפשרות ג׳', run: () => { setDirection('short'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
+                { label: 'הצג אפשרות ג׳', run: () => { setDirection('short'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+{ label: 'הצג אפשרות ד׳', run: () => { setDirection('old'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } },
+{ label: 'הצג אפשרות ה׳', run: () => { setDirection('lachat'); document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' }); } }
               ]
             })
           });
@@ -4164,7 +4285,7 @@ ${sender}`;
                 <p>החלופות ללילה ${nightOf('gittaz')} (${nightDate('gittaz')}), כולן מסומנות על המפה:</p>
                 <ul>
                   <li><strong>Refuge de la Gittaz:</strong> 40 מקומות, <strong>58 €</strong>, מזומן בלבד, ללא קליטה. אפשר לפנות עכשיו, אבל היום בינה לבין Presset ארוך (~17 ק״מ).</li>
-                  <li><strong>Plan de la Lai (FFCAM):</strong> עוברת ב-Crête des Gittes, והיום מול Presset קצר (~10 ק״מ), אבל היום מול Roselette ארוך (~18.5 ק״מ). 19 מיטות + יורט של 6, נפתחת בתחילת פברואר 2027.</li>
+                  <li><strong>Plan de la Lai (FFCAM):</strong> עוברת ב-Crête des Gittes, והיום מול Presset קצר (~10 ק״מ), אבל היום מהצד של Col du Bonhomme ארוך (~${LEG_STATS[STAGES.find(s => s.legLai && s.legLai !== 's4l').legLai][0]} ק״מ). 19 מיטות + יורט של 6, נפתחת בתחילת פברואר 2027.</li>
                   <li><strong>Chalet de Roselend:</strong> מלון ליד האגם (חדרים פרטיים).</li>
                 </ul>`,
               actions: [
@@ -4336,7 +4457,7 @@ ${sender}`;
           intents.push({
             score: transScore + 2,
             build: () => ({
-              html: `<p><strong>איך מגיעים</strong> (אפשרות א׳: מתחילים ומסיימים ב-Queige; אפשרות ב׳: מתחילים ב-Arêches ומסיימים ב-Queige; אפשרות ג׳: מונית מ-Queige ל-Col du Joly או רכבל מ-Les Contamines, סיום ב-Queige):</p>
+              html: `<p><strong>איך מגיעים</strong> (אפשרות א׳: מתחילים ומסיימים ב-Queige; אפשרות ב׳: מתחילים ב-Arêches ומסיימים ב-Queige; אפשרות ג׳: מונית מ-Queige ל-Col du Joly או רכבל מ-Les Contamines, סיום ב-Queige; אפשרויות ד׳ ו-ה׳: מתחילים ב-Queige או ב-Lachat ומסיימים ב-Arêches):</p>
                 <ul>
                   <li><strong>הכי נוח ל-8:</strong> מיניבוס / טרנספר פרטי משדה <strong>ז׳נבה (GVA)</strong> או <strong>ליון (LYS)</strong> ישירות ל-Queige או Beaufort (≈110–140 € לאדם הלוך-חזור).</li>
                   <li><strong>תחבורה ציבורית:</strong> רכבת SNCF ל-<strong>Albertville</strong>, ומשם קו <strong>Alti 21</strong> או שאטלי הקיץ <em>Navettes Nature</em> ביולי–אוגוסט.</li>
