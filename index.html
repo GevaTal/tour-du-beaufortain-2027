@@ -766,6 +766,23 @@
       border: 2px solid #FFFFFF;
       box-shadow: 0 1px 5px rgba(22, 36, 33, 0.35);
     }
+    /* Search box on the map */
+    .map-search { position: absolute; top: 64px; right: 12px; z-index: 1001; width: min(290px, calc(100% - 76px)); direction: rtl; font-family: inherit; }
+    .map-search form { display: flex; margin: 0; background: #fff; border: 2px solid var(--bg-deep); border-radius: 999px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+    .map-search form:focus-within { border-color: var(--lac); }
+    .map-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 8px 14px; font: inherit; font-size: 16px; color: var(--ink); }
+    .map-search input::-webkit-search-cancel-button { display: none; }
+    .map-search form button { flex: none; width: 40px; border: 0; background: none; font: inherit; font-size: 1.05rem; color: var(--ink-muted); cursor: pointer; }
+    .map-search-list { margin: 6px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); overflow-y: auto; }
+    .map-search-list li { padding: 7px 10px; border-radius: 8px; font-size: 0.9rem; line-height: 1.35; color: var(--ink); cursor: pointer; }
+    .map-search-list li small { display: block; color: var(--ink-muted); font-size: 0.78rem; }
+    .map-search-list li[aria-selected="true"], .map-search-list li[role="option"]:hover { background: #E3F0F3; }
+    .map-search-list li.note { cursor: default; color: var(--ink-muted); font-size: 0.78rem; }
+    .search-pin { width: 100%; height: 100%; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #E0004D; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+    .search-actions { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+    .search-actions button { border: 0; padding: 0; background: none; font: inherit; color: #0B57D0; text-decoration: underline; cursor: pointer; }
+    @media (max-height: 520px) { .big .map-search { top: 12px; right: 150px; width: min(290px, calc(100% - 214px)); } }
+    @media print { .map-search { display: none; } }
     /* Enlarged view: the map fills the screen, with the height chart always under it */
     .opt-switch { display: none; }
     .big-btn { position: absolute; top: 12px; right: 12px; z-index: 1000; direction: rtl; display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border: 2px solid #fff; border-radius: 999px; background: var(--bg-deep); color: #fff; font: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
@@ -1859,7 +1876,15 @@
           </div>
 
           <div class="map-grid">
-            <div id="map" aria-label="מפה טופוגרפית של טור דה ביפורטיין"><button type="button" class="big-btn" id="bigBtn" aria-pressed="false" title="מפה גדולה עם פרופיל הגבהים מתחתיה"><span id="bigBtnIcon" aria-hidden="true">⛶</span> <span id="bigBtnText">הגדלת המפה</span></button></div>
+            <div id="map" aria-label="מפה טופוגרפית של טור דה ביפורטיין"><button type="button" class="big-btn" id="bigBtn" aria-pressed="false" title="מפה גדולה עם פרופיל הגבהים מתחתיה"><span id="bigBtnIcon" aria-hidden="true">⛶</span> <span id="bigBtnText">הגדלת המפה</span></button>
+              <div class="map-search" id="mapSearch" hidden>
+                <form role="search">
+                  <input type="search" id="mapSearchInput" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="חיפוש שם או נ״צ" aria-label="חיפוש במפה לפי שם או נקודת ציון" role="combobox" aria-expanded="false" aria-controls="mapSearchList" aria-autocomplete="list">
+                  <button type="button" id="mapSearchClear" aria-label="ניקוי החיפוש" hidden>✕</button>
+                  <button type="submit" aria-label="חיפוש">🔍</button>
+                </form>
+                <ul class="map-search-list" id="mapSearchList" role="listbox" aria-label="תוצאות" hidden></ul>
+              </div></div>
 
             <aside class="map-sidebar">
               <div class="active-stage-box" id="activeStageBox"></div>
@@ -3082,6 +3107,209 @@
         }).bindTooltip('', { direction: 'top', offset: [0, -10], className: 'route-tip', permanent: true });
 
         renderMap();
+        initMapSearch();
+      }
+
+      // ================= MAP SEARCH =================
+      // Hebrew spellings for places we know; [name, Hebrew, lat, lon] where the place is not a point on the tracks
+      const PLACE_HE = {
+        'Queige': 'קייז׳ קז׳ קיז׳', 'Arêches': 'ארש ארעש', 'Refuge du Lachat': 'לאשט לשה לאשה', 'Refuge de la Croix de Pierre': 'קרואה דה פייר', 'Col du Joly': 'קול דו ז׳ולי ג׳ולי גולי',
+        'Refuge de la Roselette': 'רוזלט', 'Col de la Fenêtre': 'קול דה לה פנטר', 'Col du Bonhomme': 'קול דו בונום', 'Col de la Croix du Bonhomme': 'קרואה דו בונום', 'Crête des Gittes': 'קרט דה גיט רכס',
+        'Col de la Sauce': 'קול דה לה סוס', 'Refuge de la Gittaz': 'גיטז גיטאז', 'Refuge du Plan de la Lai': 'פלאן דה לה ליי', 'Cormet de Roselend': 'קורמה דה רוזלנד', 'Les Chapieux (Nova)': 'שאפיו נובה',
+        'Col du Grand Fond': 'קול דו גרנד פונד גראן פון', 'Refuge de Presset': 'פרסט פרסה', 'Col du Bresson': 'ברסון', 'Lac d’Amour': 'אגם לאק דאמור', 'Refuge de la Coire': 'קואר', 'Col du Coin': 'קול דו קואן',
+        'Cormet d’Arêches': 'קורמה ד׳ארש', 'Refuge de l’Alpage': 'אלפאז׳ אלפאז', 'Refuge des Arolles': 'ארול'
+      };
+      const PLACE_EXTRA = [
+        ['Refuge de la Croix de Pierre', '', 45.79514, 6.61064], ['Lac de Roselend', 'אגם רוזלנד', 45.6842, 6.6217], ['Pierra Menta', 'פיירה מנטה', 45.6381, 6.6514], ['Les Saisies', 'לה סזי סייזי', 45.7573, 6.5387],
+        ['Chalet de Roselend', 'רוזלנד מלון', 45.6949, 6.6336], ['Au Chalet du Berger', 'שאלה דו ברז׳ה', 45.6937, 6.6723], ['Refuge des Prés', 'רפוז׳ דה פרה', 45.7629, 6.7016], ['Refuge de Nant Borrant', 'נאן בוראן', 45.7785, 6.7143], ['Refuge de la Balme', 'באלם', 45.7575, 6.7111],
+        ['Les Contamines-Montjoie', 'לה קונטמין', 45.8214, 6.7292], ['Beaufort', 'בופור', 45.7190, 6.5730], ['Albertville', 'אלברוויל אלברטוויל', 45.6755, 6.3925], ['Hauteluce', 'הוטלוס', 45.7506, 6.5857],
+        ['Bourg-Saint-Maurice', 'בורג סן מוריס', 45.6185, 6.7695], ['Mont Blanc', 'מון בלאן', 45.8326, 6.8652], ['Genève Aéroport', 'ז׳נבה שדה תעופה', 46.2370, 6.1090], ['Chamonix', 'שאמוני', 45.9237, 6.8694], ['Courmayeur', 'קורמאייר', 45.7969, 6.9690]
+      ];
+      const PLACE_KINDS = {
+        alpine_hut: 'בקתה', wilderness_hut: 'בקתה', hotel: 'מלון', guest_house: 'אירוח', chalet: 'אירוח', camp_site: 'קמפינג', lake: 'אגם', water: 'אגם', reservoir: 'אגם', river: 'נהר', stream: 'נחל', waterfall: 'מפל', spring: 'מעיין',
+        peak: 'פסגה', saddle: 'מעבר הרים', mountain_pass: 'מעבר הרים', ridge: 'רכס', cliff: 'צוק', glacier: 'קרחון', viewpoint: 'תצפית', village: 'כפר', hamlet: 'כפרון', town: 'עיירה', city: 'עיר', locality: 'אזור',
+        bus_stop: 'תחנת אוטובוס', station: 'תחנה', parking: 'חניה', restaurant: 'מסעדה', cafe: 'בית קפה', bakery: 'מאפייה', supermarket: 'סופר', pharmacy: 'בית מרקחת', drinking_water: 'מי שתייה', guidepost: 'שלט שבילים', aerodrome: 'שדה תעופה', fuel: 'תחנת דלק', bank: 'בנק', atm: 'כספומט'
+      };
+      const IGN_KINDS = {
+        refuge: 'בקתה', 'hébergement de loisirs': 'אירוח', camping: 'קמפינג', col: 'מעבר הרים', sommet: 'פסגה', pic: 'פסגה', 'crête': 'רכס', rochers: 'סלעים', lac: 'אגם', 'retenue-barrage': 'אגם סכר', barrage: 'סכר', "cours d'eau": 'נחל', cascade: 'מפל', source: 'מעיין', glacier: 'קרחון',
+        parking: 'חניה', 'gare voyageurs uniquement': 'תחנת רכבת', 'arrêt voyageurs': 'תחנה', poste: 'דואר', mairie: 'עירייה', 'office de tourisme': 'לשכת תיירות', 'culte chrétien': 'כנסייה', commune: 'יישוב', quartier: 'שכונה', ruines: 'הריסות', 'lieu-dit habité': 'מקום מיושב', 'lieu-dit non habité': 'אזור', bois: 'יער', 'téléphérique, télécabine': 'רכבל'
+      };
+      const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').replace(/['’׳"״.()]/g, '').replace(/[-–,]/g, ' ').replace(/\s+/g, ' ').trim();
+
+      function knownPlaces() {
+        const found = new Map();
+        PLACE_EXTRA.forEach(([name, he, lat, lon]) => found.set(name, { name, he: he || PLACE_HE[name] || '', lat, lon }));
+        Object.values(TRACKS).forEach(tr => tr.forEach(([lat, lon, elev, raw]) => {
+          const name = raw && raw.replace(/ \(הבקתה סגורה\)/, '');
+          if (name && !found.has(name)) found.set(name, { name, he: PLACE_HE[name] || '', lat, lon, elev });
+        }));
+        return [...found.values()].map(p => ({ ...p, key: plain(p.name + ' ' + p.he) }));
+      }
+
+      // UTM (WGS84, northern half) to latitude and longitude
+      function utmToLatLon(zone, east, north) {
+        const a = 6378137, e2 = 0.00669438, k0 = 0.9996, ep = e2 / (1 - e2), x = east - 500000, deg = 180 / Math.PI;
+        const mu = north / k0 / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64)), e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+        const f = mu + (1.5 * e1 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + 21 * e1 * e1 / 16 * Math.sin(4 * mu) + 151 * e1 ** 3 / 96 * Math.sin(6 * mu);
+        const c = ep * Math.cos(f) ** 2, tn = Math.tan(f) ** 2, n = a / Math.sqrt(1 - e2 * Math.sin(f) ** 2), r = a * (1 - e2) / (1 - e2 * Math.sin(f) ** 2) ** 1.5, d = x / (n * k0);
+        const lat = f - n * Math.tan(f) / r * (d * d / 2 - (5 + 3 * tn + 10 * c - 4 * c * c - 9 * ep) * d ** 4 / 24);
+        const lon = (d - (1 + 2 * tn + c) * d ** 3 / 6) / Math.cos(f);
+        return [lat * deg, lon * deg + zone * 6 - 183];
+      }
+
+      // Coordinates in decimal degrees, degrees-minutes-seconds, UTM, or inside a Google Maps link. Returns [lat, lon], 'bad', or null when the text is not coordinates
+      function parseCoords(text) {
+        const s = text.trim(), ok = (a, b) => Math.abs(a) <= 90 && Math.abs(b) <= 180 ? [a, b] : 'bad';
+        if (/^https?:/i.test(s)) {
+          const u = s.replace(/%2C/gi, ',');
+          const m = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || u.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\+?(-?\d+\.\d+)/) || u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+          return m ? ok(+m[1], +m[2]) : 'bad';
+        }
+        const utm = s.match(/^(\d{1,2})\s*([N-X])\s*(\d{6})(?:\.\d+)?\s*m?\s*E?[\s,\/]+(\d{7})(?:\.\d+)?\s*m?\s*N?$/i);
+        if (utm) return +utm[1] >= 1 && +utm[1] <= 60 ? ok(...utmToLatLon(+utm[1], +utm[3], +utm[4])) : 'bad';
+        let c = s.replace(/^(נ\.?["״]?צ\.?|gps)\s*:?\s*/i, '').replace(/[−–]/g, '-').replace(/צפון|צ['׳]/g, 'N').replace(/מזרח|מז['׳]/g, 'E').replace(/ouest/gi, 'W').replace(/nord/gi, 'N').replace(/est/gi, 'E');
+        if (!/\d/.test(c) || /[^\d\s.,;:\/°º'’′"”″NSEWO()+-]/i.test(c)) return null;
+        c = c.replace(/[()]/g, ' ').replace(/O/gi, 'W');
+        if (!/\d\.\d/.test(c)) c = c.replace(/(\d),(\d)/g, '$1.$2');
+        const dirs = (c.match(/[NSEW]/gi) || []).map(x => x.toUpperCase()), nums = (c.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+        const half = nums.length / 2;
+        if (![1, 2, 3].includes(half)) return null;
+        // Whole numbers alone ("73 270") are not coordinates
+        if (half === 1 && !dirs.length && !/\d\.\d/.test(c)) return null;
+        if (half > 1 && !dirs.length && !/[°º]/.test(c)) return null;
+        const val = p => p.slice(1).some(x => x < 0 || x >= 60) ? NaN : (p[0] < 0 || Object.is(p[0], -0) ? -1 : 1) * (Math.abs(p[0]) + (p[1] || 0) / 60 + (p[2] || 0) / 3600);
+        let v = [val(nums.slice(0, half)), val(nums.slice(half))];
+        if (v.some(isNaN)) return 'bad';
+        if (dirs.length === 2) {
+          v = v.map((x, i) => /[SW]/.test(dirs[i]) ? -Math.abs(x) : x);
+          if (/[EW]/.test(dirs[0])) v.reverse();
+        } else if (v[0] > 4 && v[0] < 9 && v[1] > 43 && v[1] < 48) v.reverse(); // longitude typed first
+        return ok(v[0], v[1]);
+      }
+
+      function initMapSearch() {
+        const box = document.getElementById('mapSearch'), input = document.getElementById('mapSearchInput'), list = document.getElementById('mapSearchList'), clear = document.getElementById('mapSearchClear');
+        const known = knownPlaces(), layer = L.layerGroup().addTo(map);
+        let items = [], active = -1, timer, request, run = 0;
+        box.hidden = false;
+        L.DomEvent.disableClickPropagation(box);
+        L.DomEvent.disableScrollPropagation(box);
+
+        const close = () => { list.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+        const mark = i => {
+          active = i;
+          list.querySelectorAll('[role="option"]').forEach((li, n) => { li.setAttribute('aria-selected', n === i ? 'true' : 'false'); if (n === i) li.scrollIntoView({ block: 'nearest' }); });
+          if (i >= 0) input.setAttribute('aria-activedescendant', 'mapSearch' + i); else input.removeAttribute('aria-activedescendant');
+        };
+        const show = note => {
+          list.style.maxHeight = Math.max(90, document.getElementById('map').clientHeight - list.parentNode.offsetTop - 62) + 'px';
+          list.innerHTML = items.map((p, i) => `<li role="option" id="mapSearch${i}" aria-selected="false"><span dir="auto">${escapeHtml(p.name)}</span><small>${escapeHtml(p.info || '')}</small></li>`).join('') + (note ? `<li class="note" role="presentation">${note}</li>` : '');
+          list.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
+          list.scrollTop = 0;
+        };
+
+        function choose(p) {
+          run++; clearTimeout(timer); if (request) request.abort();
+          close(); input.blur();
+          layer.clearLayers();
+          const at = STAGES.map(s => locateOnStage(s.id, p.lat, p.lon)).filter(Boolean).sort((a, b) => a.off - b.off)[0];
+          const away = at.off < 1000 ? `${Math.round(at.off / 10) * 10} מ׳` : `${(at.off / 1000).toFixed(at.off < 10000 ? 1 : 0)} ק״מ`;
+          const near = at.off < 60 ? `על המסלול: יום ${at.sid}, ק״מ ${at.dayKm.toFixed(1)}` : `${away} מהמסלול בקו אווירי${at.off < 20000 ? ` (יום ${at.sid}, ק״מ ${at.dayKm.toFixed(1)})` : ''}`;
+          const coords = `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`;
+          const el = document.createElement('div');
+          el.innerHTML = `<h4 dir="auto">${escapeHtml(p.name)}</h4><div class="meta">${p.kind ? escapeHtml(p.kind) + '<br>' : ''}${p.elev ? `גובה: ${Math.round(p.elev).toLocaleString('en-US')} מ׳<br>` : ''}${near}<br>נ״צ: <span dir="ltr">${coords}</span>
+            <div class="search-actions"><a href="https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(5)},${p.lon.toFixed(5)}" target="_blank" rel="noopener">Google Maps ↗</a><button type="button" data-act="copy">העתקת נ״צ</button><button type="button" data-act="remove">הסרה</button></div></div>`;
+          el.querySelector('[data-act="copy"]').addEventListener('click', e => {
+            const b = e.currentTarget;
+            navigator.clipboard.writeText(coords).then(() => { b.textContent = 'הועתק ✓'; }, () => { b.textContent = 'ההעתקה נכשלה'; });
+          });
+          el.querySelector('[data-act="remove"]').addEventListener('click', reset);
+          map.setView([p.lat, p.lon], Math.max(map.getZoom(), at.off < 20000 ? 14 : 12), { animate: false });
+          const icon = L.divIcon({ html: '<div class="search-pin"></div>', className: '', iconSize: [28, 28], iconAnchor: [14, 33], popupAnchor: [0, -30] });
+          // Keep the popup clear of the search box and the button above it
+          L.marker([p.lat, p.lon], { icon, zIndexOffset: 1000, title: p.name }).addTo(layer).bindPopup(el, { autoPanPaddingTopLeft: [10, 115], autoPanPaddingBottomRight: [10, 20] }).openPopup();
+        }
+        function reset() { run++; clearTimeout(timer); if (request) request.abort(); input.value = ''; clear.hidden = true; items = []; close(); layer.clearLayers(); }
+
+        async function getJson(url, ctl) {
+          const res = await fetch(url, { signal: ctl.signal });
+          if (!res.ok) throw new Error(res.status);
+          return res.json();
+        }
+        // Returns once the results (ours, then the online ones) are in
+        async function search(wait) {
+          const mine = ++run, text = input.value.trim(), q = plain(text);
+          clearTimeout(timer); if (request) request.abort();
+          clear.hidden = !input.value;
+          items = [];
+          if (!text) { close(); return; }
+          const at = parseCoords(text);
+          if (at) {
+            if (at === 'bad') { show('לא מצאנו נ״צ תקין. לדוגמה: <span dir="ltr">45.7221, 6.7187</span>. בקישור מקוצר של Google Maps, פתחו אותו והעתיקו את הנ״צ.'); return; }
+            items = [{ name: `${at[0].toFixed(5)}, ${at[1].toFixed(5)}`, info: 'נקודת ציון', kind: 'נקודת ציון', lat: at[0], lon: at[1] }];
+            show(); return;
+          }
+          const words = q.split(' ').filter(Boolean);
+          if (!words.length) { close(); return; }
+          const score = p => p.key.startsWith(q) ? 0 : p.key.includes(' ' + q) ? 1 : 2;
+          const ours = known.filter(p => words.every(w => p.key.includes(w))).sort((a, b) => score(a) - score(b)).slice(0, 5).map(p => ({ ...p, info: 'מהמסלול והסביבה' }));
+          items = ours;
+          if (q.length < 3) { show(ours.length ? '' : 'הקלידו לפחות 3 אותיות'); return; }
+          // The online services know French names only
+          if (!/^[a-z0-9]/.test(q) || /[א-ת]/.test(q)) { show(ours.length ? '' : 'לא מכירים את השם הזה בעברית. נסו לכתוב אותו בצרפתית, או להזין נ״צ.'); return; }
+          show('מחפש עוד…');
+          if (wait) await new Promise(r => { timer = setTimeout(r, wait); });
+          if (mine !== run) return;
+          let note = 'חיפוש: © IGN Géoplateforme';
+          request = new AbortController();
+          const ctl = request, limit = setTimeout(() => ctl.abort(), 8000);
+          try {
+            const near = p => p.name && metersBetween(p.lat, p.lon, 45.72, 6.65) < 60000;
+            let more = (await getJson(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(text)}&index=poi,address&lat=45.72&lon=6.65&limit=15`, ctl)).features.map(f => {
+              const o = f.properties, [lon, lat] = f.geometry.coordinates, poi = o._type === 'poi';
+              const kind = poi ? (o.category || []).map(c => IGN_KINDS[c]).find(Boolean) || '' : 'כתובת', city = [].concat(o.city || [])[0];
+              return { name: poi ? o.toponym : o.label, kind, lat, lon, poi, info: [kind, poi && city].filter(Boolean).join(' · ') };
+            }).filter(near).sort((x, y) => y.poi - x.poi);
+            if (!more.length && !ours.length) {
+              note = 'חיפוש: Photon · © OpenStreetMap';
+              more = (await getJson(`https://photon.komoot.io/api/?q=${encodeURIComponent(text)}&lat=45.72&lon=6.65&zoom=10&limit=10`, ctl)).features.map(f => {
+                const o = f.properties, [lon, lat] = f.geometry.coordinates, kind = PLACE_KINDS[o.osm_value] || '';
+                return { name: o.name, kind, lat, lon, info: [kind, o.city && o.city !== o.name ? o.city : o.county].filter(Boolean).join(' · ') };
+              }).filter(p => p.name && metersBetween(p.lat, p.lon, 45.72, 6.65) < 120000);
+            }
+            if (mine !== run) return;
+            const picked = active >= 0 ? active : -1;
+            more.forEach(p => { if (items.length < 9 && !items.some(k => plain(k.name) === plain(p.name) && metersBetween(k.lat, k.lon, p.lat, p.lon) < 600)) items = items.concat(p); });
+            if (!items.length) note = 'לא נמצא מקום כזה באזור. נסו לכתוב את השם בצרפתית, או להזין נ״צ.';
+            show(note); if (picked >= 0) mark(picked);
+          } catch (e) {
+            if (mine !== run) return;
+            show(ours.length ? 'החיפוש המקוון לא זמין. מוצגים רק מקומות מהמסלול.' : 'החיפוש המקוון לא זמין כרגע. אפשר להזין נ״צ, או שם של בקתה או מעבר מהמסלול.');
+          } finally { clearTimeout(limit); }
+        }
+
+        input.addEventListener('input', () => search(450));
+        input.addEventListener('focus', () => { if (input.value && items.length) { show(); } });
+        input.addEventListener('keydown', e => {
+          e.stopPropagation(); // Escape here closes the list, not the big map
+          if (e.key === 'Escape') { if (list.hidden) input.blur(); else close(); }
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length) {
+            e.preventDefault();
+            if (list.hidden) show();
+            mark((active + (e.key === 'ArrowDown' ? 1 : active < 0 ? 0 : -1) + items.length) % items.length);
+          }
+        });
+        box.querySelector('form').addEventListener('submit', async e => {
+          e.preventDefault();
+          if (active >= 0 && items[active]) { choose(items[active]); return; }
+          if (!items.length) await search(0);
+          if (items.length) choose(items[0]);
+        });
+        list.addEventListener('mousedown', e => e.preventDefault());
+        list.addEventListener('click', e => { const li = e.target.closest('[role="option"]'); if (li) choose(items[[...list.querySelectorAll('[role="option"]')].indexOf(li)]); });
+        clear.addEventListener('click', () => { reset(); input.focus(); });
+        document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
+        map.on('mousedown', close);
       }
 
       function makeIcon(html, cls, size) {
